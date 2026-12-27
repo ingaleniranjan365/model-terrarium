@@ -277,3 +277,78 @@ backward pass on the corrupted run: (clean output − corrupted output) · d(met
 Data: `results.json` from the run (the Mac's research-runs folder, 20261226-1600). Also run the same day:
 `experiments/export_backward_ioi.py`, one training-style backward pass on the IOI sentence (loss 3.64; " Mary" at
 68%), drawn as the cover of the training blog post.
+
+## 27 Dec 2026: reproductions of how models learn
+
+Three frontier-lab results about training, reproduced from scratch on the Intel Mac's CPU (`experiments/superposition.py`,
+`induction_heads.py`, `grokking.py`). All three held.
+
+### Toy models of superposition (Elhage et al., Anthropic, 2022)
+
+20 features squeezed into 5 dimensions, one model per feature density, 10,000 steps each (34 s in all).
+
+| Feature density | Represented (of 20) | In superposition | Features per dimension |
+|---|---|---|---|
+| 1 (dense) | 5 | 0 | 1.00 |
+| 0.3 | 10 | 10 | 2.02 |
+| 0.1 | 13 | 13 | 2.85 |
+| 0.03 | 17 | 17 | 3.98 |
+| 0.01 | 20 | 20 | 5.47 |
+
+With dense features the model keeps exactly the 5 most important, at right angles, like PCA. As features get sparser it
+packs in more than it has dimensions, sharing space between features that are rarely active together. With 5 features
+in 2 dimensions and sparse inputs, the features sit on a pentagon: gaps of 71° to 73° between neighbours and a
+dimensionality of 0.39 to 0.41 each (a regular pentagon: 72° and 0.4).
+
+![20 features into 5 dimensions](results/2026-12-27/superposition.png)
+![5 features into 2 dimensions](results/2026-12-27/pentagon.png)
+
+### Induction heads form in a phase change (Olsson et al., Anthropic, 2022)
+
+A 2-layer attention-only transformer trained from scratch, 3 seeds, 6,000 steps each (19 min). Sequences are random
+tokens with one stretch copied to a random later place, so copying is the only way to predict anything and position
+can't stand in for it.
+
+| Seed | Fastest rise of the induction score | Copied-token loss across that window | Induction head (score) | Previous-token head (score) |
+|---|---|---|---|---|
+| 0 | steps 1,000–1,050 | 4.03 → 0.86 | 1.1 (0.86) | 0.1 (0.95) |
+| 1 | steps 1,000–1,050 | 4.03 → 0.92 | 1.1 (0.84) | 0.2 (0.80) |
+| 2 | steps 1,050–1,100 | 4.02 → 0.97 | 1.0 (0.81) | 0.0 (0.89) |
+
+For about 900 steps nothing happens to the copied tokens. Then, in a window of about 100 steps, all three runs learn
+to copy, and a previous-token head in layer 0 and an induction head in layer 1 appear at the same moment: the two-head
+circuit forms as a unit. Switching off heads one at a time (seed 0): without the previous-token head, copying is gone
+(copied-token loss 0.20 → 4.53, chance is 4.56); without the strongest induction head, the loss only doubles (0.44),
+because the other layer-1 heads partly take over. So the layer-0 head is a single point of failure and the layer-1 job
+is shared.
+
+![Loss and head scores over training, three seeds](results/2026-12-27/induction.png)
+
+### Grokking and its progress measures (Power et al., OpenAI, 2022; Nanda et al., 2023)
+
+A one-layer transformer on (a + b) mod 113, trained on 30% of all pairs with weight decay 1.0, full batch, 25,000
+steps (70 min).
+
+| Milestone | Step |
+|---|---|
+| Train accuracy reaches 99% | 250 |
+| Restricted loss (key frequencies only) falls below 1.0 | 2,500 |
+| Test loss falls below 1.0 | 6,750 |
+| Test accuracy reaches 99% | 7,500 |
+
+The model memorises the training pairs by step 250 and only generalises 30 times later. Meanwhile the embedding
+concentrates on five frequencies (49, 21, 31, 1 and 51), which end up carrying 90% of its size, against 10% at the
+start. Keeping only those frequencies in the logits (restricted loss) works by step 2,500, more than 4,000 steps before
+test loss falls, while removing them (excluded loss, on training pairs) gets steadily worse: the general algorithm
+builds up gradually inside a model that still looks like it is only memorising, and weight decay then removes the
+memorised parts (the weight norm falls from about 56 to 35).
+
+![Loss, accuracy and Fourier concentration over training](results/2026-12-27/grokking.png)
+
+### Caveats
+
+- Laptop scale and synthetic data: one seed for superposition and grokking, three for induction heads. The papers
+  sweep many settings.
+- Thresholds (0.5 for "represented", 0.1 for "in superposition", 0.5 for an induction score) are these scripts' choices.
+- The first Mac runs of the induction-head and grokking scripts failed because TransformerLens put the models on the
+  GPU while the data stayed on the CPU; the scripts now pin the CPU.
