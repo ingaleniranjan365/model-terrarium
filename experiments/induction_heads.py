@@ -29,7 +29,7 @@ import torch.nn.functional as F
 def make_model(vocab, ctx, seed):
     from transformer_lens import HookedTransformer, HookedTransformerConfig
     cfg = HookedTransformerConfig(n_layers=2, d_model=64, n_heads=4, d_head=16, n_ctx=ctx, d_vocab=vocab, attn_only=True,
-                                  normalization_type="LN", positional_embedding_type="standard", seed=seed)
+                                  normalization_type="LN", positional_embedding_type="standard", seed=seed, device="cpu")
     return HookedTransformer(cfg)
 
 
