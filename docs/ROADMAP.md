@@ -38,6 +38,20 @@ Make what happens inside a language model as easy to inspect as a request in a d
   al., 2025), and the right inductive biases help (Liu et al., 2026). The aim: reproduce that at laptop scale and use
   traces and interventions to test whether a law is present.
 
+## Reproducing frontier-lab results (started 27 Dec 2026)
+
+How models learn, checked at laptop scale with modeltrace's habits (an intervention and a control for every claim).
+Each is an experiment in `experiments/`, run on the Mac's queue; results go in `RESULTS.md`.
+
+| Experiment | Paper | What it checks |
+|---|---|---|
+| `superposition.py` | Toy Models of Superposition (Elhage et al., Anthropic, 2022) | More features than dimensions once features are sparse; the pentagon geometry |
+| `induction_heads.py` | In-context Learning and Induction Heads (Olsson et al., Anthropic, 2022) | Induction heads and a previous-token head form together in a sudden phase change; ablation shows which heads carry it |
+| `grokking.py` | Grokking (Power et al., OpenAI, 2022); Progress Measures for Grokking (Nanda et al., 2023) | Memorise first, generalise much later; Fourier key frequencies; restricted and excluded loss as progress measures |
+
+Next candidates: weight-sparse transformers with small circuits (Gao et al., OpenAI, 2025) at toy scale, and the
+induction-head formation watched through modeltrace's OpenTelemetry export, one trace per checkpoint.
+
 ## Principles
 
 - Observe first.
