@@ -352,3 +352,26 @@ memorised parts (the weight norm falls from about 56 to 35).
 - Thresholds (0.5 for "represented", 0.1 for "in superposition", 0.5 for an induction score) are these scripts' choices.
 - The first Mac runs of the induction-head and grokking scripts failed because TransformerLens put the models on the
   GPU while the data stayed on the CPU; the scripts now pin the CPU.
+
+## 27 Dec 2026: weight-sparse circuits (Gao et al., OpenAI, 2025), at toy scale
+
+**Claim:** transformers trained with most weights at zero solve tasks with much smaller circuits than dense ones (the
+paper: about 16×). **Setup:** `experiments/weight_sparse.py`. Two 2-layer attention-only transformers on the copying
+task from the induction-head experiment, 6,000 steps: one dense, one keeping only the largest 10% of each attention
+matrix. A model's circuit is what's left after removing weights smallest-first until the copied-token loss rises by 0.3.
+Seeds 0 and 1 ran on the Mac (24 min); the matched-loss row was run afterwards in the cloud workspace with seed 0.
+
+| Seed | Model | Copied-token loss | Circuit (attention weights) | Loss with only the circuit removed |
+|---|---|---|---|---|
+| 0 | dense | 0.25 | 22,402 of 32,768 | 5.30 |
+| 0 | sparse | 0.59 | 3,052 of 3,272 non-zero | 5.32 |
+| 1 | dense | 0.30 | 21,717 of 32,768 | 5.25 |
+| 1 | sparse | 0.59 | 3,003 of 3,272 non-zero | 5.40 |
+| 0 | dense, pruned to the sparse model's circuit loss (0.87) | 0.25 | 20,343 | 5.29 |
+
+- **The sparse model's copying circuit is 7.2–7.3× smaller**, and **6.6× with both circuits at the same loss**. Removing
+  only the circuit's weights breaks copying in every model (loss above chance, 4.56), so the circuits are necessary.
+- **The sparse model is worse at the task:** copied-token loss 0.59 against 0.25–0.30. The paper compares at matched
+  loss; the matched row above is the closest this run gets, comparing circuits at equal loss, not models of equal loss.
+- **Smaller than the paper's 16×.** Magnitude pruning is a crude search (the paper learns node masks), so both circuit
+  sizes are upper bounds; the dense model in particular can't be pruned far by magnitude alone.

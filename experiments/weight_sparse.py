@@ -124,6 +124,13 @@ def main():
                          "copied_loss": round(base, 4), "budget": round(budget, 4), "circuit_weights": kept,
                          "circuit_loss": round(final, 4), "loss_without_circuit": round(without, 4)})
             print(rows[-1], flush=True)
+            if not sparse:
+                dense_model = model
+        d, sp = rows[-2], rows[-1]
+        kept, final, without = prune_to_circuit(dense_model, test, tmask, sp["budget"])
+        rows.append({**d, "model": "dense, pruned to the sparse model's loss", "budget": sp["budget"], "circuit_weights": kept,
+                     "circuit_loss": round(final, 4), "loss_without_circuit": round(without, 4)})
+        print(rows[-1], flush=True)
     res = {"meta": {"seconds": round(time.time() - t0, 1), "steps": steps, "seeds": seeds, "keep": 0.1,
                     "torch": torch.__version__, "machine": platform.machine()}, "rows": rows}
     json.dump(res, open(out / "results.json", "w"), indent=2)
@@ -135,11 +142,13 @@ def main():
          "| Seed | Model | Non-zero attention weights | Copied-token loss | Circuit size (weights) | Circuit's loss | Loss with only the circuit removed |",
          "|---|---|---|---|---|---|---|"]
     L += [f"| {r['seed']} | {r['model']} | {r['nonzero']:,} of {r['attention_weights']:,} | {r['copied_loss']} | {r['circuit_weights']:,} | {r['circuit_loss']} | {r['loss_without_circuit']} |" for r in rows]
-    ratios = []
+    ratios, matched = [], []
     for s in range(seeds):
-        d = next(r for r in rows if r["seed"] == s and r["model"] == "dense"); sp = next(r for r in rows if r["seed"] == s and r["model"] == "sparse")
-        ratios.append(d["circuit_weights"] / max(1, sp["circuit_weights"]))
-    L += ["", f"Dense circuit ÷ sparse circuit: {', '.join(f'{x:.1f}×' for x in ratios)} (the paper: about 16× on its tasks, "
+        sr = [r for r in rows if r["seed"] == s]
+        ratios.append(sr[0]["circuit_weights"] / max(1, sr[1]["circuit_weights"]))
+        matched.append(sr[2]["circuit_weights"] / max(1, sr[1]["circuit_weights"]))
+    L += ["", f"Dense circuit ÷ sparse circuit: {', '.join(f'{x:.1f}×' for x in ratios)} with each pruned to its own loss; "
+          f"{', '.join(f'{x:.1f}×' for x in matched)} with both pruned to the same loss (the paper: about 16× on its tasks, "
           "with node-level pruning on much larger models).", "", "## Caveats", "",
           "- Pruning here is by weight magnitude, a much cruder search than the paper's learned node masks; it gives an upper "
           "bound on circuit size for both models.",
