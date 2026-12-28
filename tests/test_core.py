@@ -92,4 +92,30 @@ for i, (s, L) in enumerate(zip(layers, t.layers)):
         assert len(s.events) == len(L["features"]) and isinstance(s.events[0].attributes["attribution"], float)
         assert len(a0["modeltrace.features"]) == len(L["features"])
 assert root.end_time == root.start_time + len(t.layers) * export.SPAN_NS
+
+# estimated timing from a benchmark file: each layer span lasts that layer's mean, back to back, root covers them
+import json as _json, os as _os, tempfile as _tf  # noqa: E401,E402
+fake = {"model": "tiny", "machine": "x86_64", "n_prompts": 3,
+        "layers": [{"layer": L["layer"], "mean_ms": 2.0 + i} for i, L in enumerate(t.layers)]}
+mem2 = InMemorySpanExporter()
+export.to_otel(t, exporter=mem2, model="tiny", timings=fake)
+sp2 = {s.name: s for s in mem2.get_finished_spans()}
+root2, lay2 = sp2["forward"], [sp2[f"layer {L['layer']}"] for L in t.layers]
+assert root2.attributes["modeltrace.timing"] == "estimated"
+assert root2.attributes["modeltrace.timing_source"] == "benchmark mean over 3 prompts, tiny, x86_64 CPU"
+cursor = root2.start_time
+for i, s in enumerate(lay2):
+    assert s.attributes["modeltrace.timing"] == "estimated"
+    assert s.start_time == cursor and s.end_time - s.start_time == int((2.0 + i) * 1e6), (i, s.start_time, cursor)
+    cursor = s.end_time
+assert root2.end_time == cursor
+# the same timings read from a path, and found through $MODELTRACE_TIMINGS with "auto"
+with _tf.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+    _json.dump(fake, fh)
+assert export.load_timings(fh.name) == fake
+_os.environ["MODELTRACE_TIMINGS"] = fh.name
+assert export.load_timings("auto") == fake
+_os.environ["MODELTRACE_TIMINGS"] = fh.name + ".missing"
+assert export.load_timings("auto") is None and export.load_timings(None) is None
+del _os.environ["MODELTRACE_TIMINGS"]
 print("ALL OK (modeltrace core)")

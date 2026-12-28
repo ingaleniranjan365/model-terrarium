@@ -57,6 +57,31 @@ def to_dict(t: Trace) -> dict:
 
 
 SPAN_NS = 1_000_000  # synthetic duration of one layer span: 1 ms
+DEFAULT_TIMINGS = Path.home() / ".modeltrace" / "layer_timings.json"
+
+
+def load_timings(timings) -> dict | None:
+    """Benchmark layer timings, as written by experiments/time_layers.py: a dict, a path to its JSON, "auto" (the file
+    named by $MODELTRACE_TIMINGS, else ~/.modeltrace/layer_timings.json, if either exists), or None (no timings).
+    The numbers are averages over a benchmark run, not this request's measured time."""
+    if timings is None or isinstance(timings, dict):
+        return timings
+    if timings == "auto":
+        env = os.environ.get("MODELTRACE_TIMINGS")
+        path = Path(env) if env else DEFAULT_TIMINGS
+        return json.loads(path.read_text()) if path.is_file() else None
+    return json.loads(Path(timings).read_text())
+
+
+def _durations(t: Trace, timings: dict | None) -> tuple[list[int], str, str | None]:
+    """Nanoseconds per layer span, the timing kind, and where the numbers came from."""
+    if not timings:
+        return [SPAN_NS] * len(t.layers), "synthetic", None
+    means = {int(L["layer"]): float(L["mean_ms"]) for L in timings["layers"]}
+    durs = [max(1, int(means.get(int(L["layer"]), 1.0) * 1e6)) for L in t.layers]
+    src = timings.get("source") or (f"benchmark mean over {timings.get('n_prompts', '?')} prompts, "
+                                    f"{timings.get('model', '?')}, {timings.get('machine', '?')} CPU")
+    return durs, "estimated", src
 
 
 def parent_context(parent):
@@ -81,7 +106,7 @@ def _provider(service: str, model: str, endpoint: str | None, exporter):
 
 
 def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: str = "modeltrace", model: str = "",
-            exporter=None, parent=None, top: int | None = None) -> str:
+            exporter=None, parent=None, top: int | None = None, timings=None) -> str:
     """One trace per prompt: a root span for the forward pass and a child span per layer. Returns the trace id (hex),
     to find it in Jaeger or Grafana.
 
@@ -89,32 +114,40 @@ def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: s
     `.activation`, `.attribution`, `.label`, ranked by |attribution|, plus `modeltrace.top_feature.*` and
     `modeltrace.attribution_sum`) and as one event per feature. The older `modeltrace.features` string list is kept.
 
-    Timing is synthetic (`modeltrace.timing = "synthetic"`): layer i spans [start + i ms, start + (i+1) ms] and the
-    root covers them, because per-layer compute time isn't measured. Span lengths mean nothing; order does.
+    Timing: per-layer compute time isn't measured for the request. With `timings` (a dict, a JSON path or "auto"; see
+    `load_timings`), each layer span lasts that layer's mean time from a benchmark run (`modeltrace.timing =
+    "estimated"`, `modeltrace.timing_source` says which benchmark). Without it, every layer span lasts 1 ms
+    (`modeltrace.timing = "synthetic"`): span lengths mean nothing, only their order does. Spans run back to back in
+    layer order and the root covers them.
 
     `parent` (an OpenTelemetry Context or a W3C traceparent string) puts the root span under an application's span,
     so a request trace and the model's internals show up as one trace. `exporter` replaces OTLP (e.g. in tests)."""
     provider = _provider(service, model, endpoint, exporter)
     tracer = provider.get_tracer("modeltrace")
     start = time.time_ns()
-    n = len(t.layers)
+    durs, kind, source = _durations(t, load_timings(timings))
+    starts = [start + sum(durs[:i]) for i in range(len(durs))]
     root = tracer.start_span("forward", context=parent_context(parent), start_time=start)
     root.set_attribute("modeltrace.prompt", t.prompt)
     root.set_attribute("modeltrace.target", t.target)
     root.set_attribute("modeltrace.prediction", [f"{tok!r} {p}" for tok, p in t.prediction])
-    root.set_attribute("modeltrace.timing", "synthetic")
+    root.set_attribute("modeltrace.timing", kind)
+    if source:
+        root.set_attribute("modeltrace.timing_source", source)
     if t.prediction:
         root.set_attribute("modeltrace.top_prediction", t.prediction[0][0])
         root.set_attribute("modeltrace.top_prediction_prob", float(t.prediction[0][1]))
     from opentelemetry import trace as ot
     ctx = ot.set_span_in_context(root)
     for i, L in enumerate(t.layers):
-        s = tracer.start_span(f"layer {L['layer']}", context=ctx, start_time=start + i * SPAN_NS)
+        s = tracer.start_span(f"layer {L['layer']}", context=ctx, start_time=starts[i])
         s.set_attribute("modeltrace.layer", L["layer"])
         s.set_attribute("modeltrace.hook", L["hook"])
         s.set_attribute("modeltrace.active_features", L["active"])
         s.set_attribute("modeltrace.unexplained_variance", L["unexplained_variance"])
-        s.set_attribute("modeltrace.timing", "synthetic")
+        s.set_attribute("modeltrace.timing", kind)
+        if source:
+            s.set_attribute("modeltrace.timing_source", source)
         feats = sorted(L["features"], key=lambda f: -abs(f.attribution))[:top]
         s.set_attribute("modeltrace.features", [
             f"{f.key()} act={f.activation} attr={f.attribution}" + (f" | {f.label}" if f.label else "") for f in feats])
@@ -131,9 +164,9 @@ def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: s
                 s.set_attribute(f"modeltrace.feature.{r}.label", f.label)
             s.add_event(f.key(), {"layer": int(f.layer), "id": int(f.id), "activation": float(f.activation),
                                   "attribution": float(f.attribution), "label": f.label or "", "label_is": "hypothesis"},
-                        timestamp=start + i * SPAN_NS)
-        s.end(end_time=start + (i + 1) * SPAN_NS)
+                        timestamp=starts[i])
+        s.end(end_time=starts[i] + durs[i])
     tid = format(root.get_span_context().trace_id, "032x")
-    root.end(end_time=start + max(n, 1) * SPAN_NS)
+    root.end(end_time=start + (sum(durs) if durs else SPAN_NS))
     provider.shutdown()
     return tid

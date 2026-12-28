@@ -25,8 +25,12 @@ Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse a
   layer span carries its features as typed, searchable attributes (`modeltrace.feature.<rank>.id`, `.activation`,
   `.attribution`, `.label`, ranked by push; `modeltrace.top_feature.*`; `modeltrace.attribution_sum`;
   `modeltrace.unexplained_variance`) and as one event per feature, so Jaeger or Grafana can search and filter on the
-  numbers. Span timing is synthetic (1 ms per layer, tagged `modeltrace.timing = "synthetic"`): order is real, lengths
-  are not. Pass a W3C `traceparent` (or an OpenTelemetry context) as `parent` to put the model's spans under an
+  numbers. Span lengths are estimates, not measured per request: give `to_otel` a `timings` file from
+  [experiments/time_layers.py](experiments/time_layers.py) (mean per-layer CPU time over 100 prompts) and each layer
+  span lasts that layer's benchmark mean, tagged `modeltrace.timing = "estimated"` with a `modeltrace.timing_source`
+  saying where the numbers came from. The CLI picks the file up from `$MODELTRACE_TIMINGS` or
+  `~/.modeltrace/layer_timings.json`. Without one (or with `--timings none`) every layer gets 1 ms, tagged
+  `"synthetic"`: order is real, lengths are not. Pass a W3C `traceparent` (or an OpenTelemetry context) as `parent` to put the model's spans under an
   application's request span. Or JSON.
 - **Link store (`modeltrace links`).** Records many prompts into one SQLite file as linked objects: each run's answer,
   every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from

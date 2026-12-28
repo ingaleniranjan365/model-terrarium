@@ -30,6 +30,10 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--top", type=int, default=8, help="features per layer (trace) or in total (prove)")
         p.add_argument("--offline", action="store_true", help="no Neuronpedia labels except cached ones")
     sub.choices["trace"].add_argument("--otlp", help="also send the trace to this OTLP endpoint, e.g. http://localhost:4318")
+    sub.choices["trace"].add_argument("--timings", default="auto",
+                                      help="layer timings JSON from experiments/time_layers.py for estimated span lengths "
+                                           "(default: $MODELTRACE_TIMINGS or ~/.modeltrace/layer_timings.json if present; "
+                                           "'none' for synthetic 1 ms spans)")
     sub.choices["prove"].add_argument("--features", help="L:id,L:id to switch off (default: the trace's top by attribution)")
     a = ap.parse_args(argv)
 
@@ -39,7 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "trace":
         out = export.to_dict(t)
         if a.otlp:
-            out["otel_trace_id"] = export.to_otel(t, a.otlp, model=a.preset)
+            out["otel_trace_id"] = export.to_otel(t, a.otlp, model=a.preset,
+                                                     timings=None if a.timings == "none" else a.timings)
         json.dump(out, sys.stdout, indent=2, default=str)
         print()
         return 0
