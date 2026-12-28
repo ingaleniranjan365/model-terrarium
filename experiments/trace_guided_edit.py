@@ -325,6 +325,7 @@ def main() -> None:
         check[kind] = {"pearson_mean": _corr(est_mean, real_mean), "spearman_mean": _spearman(est_mean, real_mean),
                        "spearman_abs": _spearman(est_abs, real_abs),
                        "top10_overlap": len(set(_topk(est_abs, 10)) & set(_topk(real_abs, 10))),
+                       "points": [[round(x, 5), round(y, 5)] for x, y in zip(est_abs, real_abs)],
                        "top": [{"head": f"{i // nH}.{i % nH}", "est": round(est_mean[i], 4),
                                 "real": round(real_mean[i], 4)} for i in _topk(real_abs, 10)]}
     log(f"score check in {time.time() - t1:.0f}s:",
