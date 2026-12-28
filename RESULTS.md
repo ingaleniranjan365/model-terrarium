@@ -17,6 +17,7 @@ Longer write-ups: [docs/reports/](docs/reports/README.md).
 - [27 Dec 2026: reproductions of how models learn](#27-dec-2026-reproductions-of-how-models-learn)
 - [27 Dec 2026: weight-sparse circuits (Gao et al., OpenAI, 2025), at toy scale](#27-dec-2026-weight-sparse-circuits-gao-et-al-openai-2025-at-toy-scale)
 - [28 Dec 2026: head 0.9 was a zero-ablation artefact](#28-dec-2026-head-09-was-a-zero-ablation-artefact)
+- [28 Dec 2026: trace-guided edits, cheaper or more accurate](#28-dec-2026-trace-guided-edits-cheaper-or-more-accurate)
 
 ## 23 Dec 2026: first traces on GPT-2 small
 
@@ -416,3 +417,32 @@ published circuit. `experiments/ioi_head_checks.py` measured all 144 heads five 
 
 Full report: [docs/reports/2026-12-28-ioi-head-0-9.md](docs/reports/2026-12-28-ioi-head-0-9.md). Run outputs:
 `results/2026-12-28/`.
+
+## 28 Dec 2026: trace-guided edits, cheaper or more accurate
+
+**Setup:** `experiments/trace_guided_edit.py` (r26), `trace_guided_steer.py` (r27), `trace_guided_latency.py` (r28).
+GPT-2 small, Intel Mac CPU. Train splits choose what to change, and held-out splits measure the result:
+- IOI: 200 prompts from 4 templates never used to choose;
+- capitals: 19 new countries, and new wordings;
+- wikitext-2 perplexity.
+
+Trace scores are (activation − mean) · gradient (`modeltrace.edit`), checked against real mean ablation for all 144
+heads: Spearman 0.98 on both tasks.
+
+| Change | Chosen by traces | Blind baseline |
+|---|---|---|
+| remove 30% of heads | IOI 100%, capitals 33%, perplexity 99 | random: 77%, 23%, 132; weight size: 30%, 0%, 735 |
+| remove 25% of MLP neurons | IOI 100%, capitals 38%, perplexity 102 (1.12× faster) | random: 30%, 0%, 1,069 |
+| fine-tune 2 MLP layers (new countries) | most involved: 0% → 98% | random 2 layers: 99%; least involved: 100%; whole model: 94% but perplexity 248,641 |
+| steer at one layer (new countries) | trace direction: 0% → 93%, IOI 62% if always on | answer-token direction: 88%; random: 0–39% |
+
+Before any change: IOI 100%, capitals 38% (0% in the train wordings), perplexity 76.
+
+- **Cheaper:** trace scores pick what to remove far better than random or weight size. The gains are small, though:
+  5–9% fewer weights, at most 1.14× faster on a CPU, and perplexity up 30% or more.
+- **More accurate:** the capitals failure was wording; GPT-2 knew them. Any 2 MLP layers fixed it, so the traces'
+  choice of layers didn't matter here. Full fine-tuning at the same learning rate wrecked the model. Steering with
+  the traced direction worked without training, but has to be switched on only for these questions.
+
+Full report: [docs/reports/2026-12-28-trace-guided-edits.md](docs/reports/2026-12-28-trace-guided-edits.md). Run
+outputs: `results/2026-12-28-trace-guided-*/`.

@@ -94,6 +94,10 @@ and the rest for engineers who already read distributed traces.
 - **A surprise that turned out to be the method.** Zeroing made a layer-0 head look decisive; mean ablation showed
   it isn't, and brought back the paper's circuit. The link store now uses mean ablation and same-layer controls
   ([report](docs/reports/2026-12-28-ioi-head-0-9.md)).
+- **Using traces to change the model.** Trace scores choose which heads and neurons GPT-2 small can lose far
+  better than chance or weight size, though the savings are small. A traced steering direction fixed capital-city
+  recall without training. Fine-tuning any two MLP layers fixed it too, so where the traces pointed didn't matter
+  for that failure ([report](docs/reports/2026-12-28-trace-guided-edits.md)).
 - **Four results on how models learn, reproduced on a laptop CPU:** superposition, induction heads forming in a
   phase change, grokking, and smaller circuits in weight-sparse models
   ([results, 27 Dec](RESULTS.md#27-dec-2026-reproductions-of-how-models-learn)).

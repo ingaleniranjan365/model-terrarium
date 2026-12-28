@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "model": "gpt2-small",
+    "seconds": 189.1,
+    "machine": "x86_64",
+    "torch": "2.2.2",
+    "rows": {
+      "train": 84,
+      "held_templates": 56,
+      "held_countries": 57,
+      "held_both": 38
+    },
+    "resid_size": {
+      "2": 58.53,
+      "4": 64.38,
+      "6": 72.56,
+      "8": 100.38,
+      "10": 171.85
+    }
+  },
+  "base": {
+    "facts": {
+      "train": 0.0,
+      "held_templates": 0.5714,
+      "held_countries": 0.0,
+      "held_both": 0.6579
+    },
+    "ioi": 1.0,
+    "ppl": 76.416
+  },
+  "steer": {
+    "trace": {
+      "layer": 2,
+      "alpha": 2.0,
+      "grid": [
+        {
+          "layer": 2,
+          "alpha": 0.25,
+          "train": 0.7381
+        },
+        {
+          "layer": 2,
+          "alpha": 0.5,
+          "train": 0.8333
+        },
+        {
+          "layer": 2,
+          "alpha": 1.0,
+          "train": 0.8452
+        },
+        {
+          "layer": 2,
+          "alpha": 2.0,
+          "train": 0.881
+        },
+        {
+          "layer": 4,
+          "alpha": 0.25,
+          "train": 0.8095
+        },
+        {
+          "layer": 4,
+          "alpha": 0.5,
+          "train": 0.7857
+        },
+        {
+          "layer": 4,
+          "alpha": 1.0,
+          "train": 0.7619
+        },
+        {
+          "layer": 4,
+          "alpha": 2.0,
+          "train": 0.6905
+        },
+        {
+          "layer": 6,
+          "alpha": 0.25,
+          "train": 0.8452
+        },
+        {
+          "layer": 6,
+          "alpha": 0.5,
+          "train": 0.8214
+        },
+        {
+          "layer": 6,
+          "alpha": 1.0,
+          "train": 0.7976
+        },
+        {
+          "layer": 6,
+          "alpha": 2.0,
+          "train": 0.8095
+        },
+        {
+          "layer": 8,
+          "alpha": 0.25,
+          "train": 0.8095
+        },
+        {
+          "layer": 8,
+          "alpha": 0.5,
+          "train": 0.7976
+        },
+        {
+          "layer": 8,
+          "alpha": 1.0,
+          "train": 0.7857
+        },
+        {
+          "layer": 8,
+          "alpha": 2.0,
+          "train": 0.7976
+        },
+        {
+          "layer": 10,
+          "alpha": 0.25,
+          "train": 0.8214
+        },
+        {
+          "layer": 10,
+          "alpha": 0.5,
+          "train": 0.8571
+        },
+        {
+          "layer": 10,
+          "alpha": 1.0,
+          "train": 0.8333
+        },
+        {
+          "layer": 10,
+          "alpha": 2.0,
+          "train": 0.7738
+        }
+      ],
+      "facts": {
+        "train": 0.881,
+        "held_templates": 0.8393,
+        "held_countries": 0.9298,
+        "held_both": 0.9211
+      },
+      "ioi": 0.625,
+      "ppl_every_position": 2462.38
+    },
+    "unembed": {
+      "layer": 6,
+      "alpha": 1.0,
+      "grid": [
+        {
+          "layer": 2,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 1.0,
+          "train": 0.0476
+        },
+        {
+          "layer": 2,
+          "alpha": 2.0,
+          "train": 0.6786
+        },
+        {
+          "layer": 4,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 1.0,
+          "train": 0.2976
+        },
+        {
+          "layer": 4,
+          "alpha": 2.0,
+          "train": 0.2738
+        },
+        {
+          "layer": 6,
+          "alpha": 0.25,
+          "train": 0.0357
+        },
+        {
+          "layer": 6,
+          "alpha": 0.5,
+          "train": 0.3571
+        },
+        {
+          "layer": 6,
+          "alpha": 1.0,
+          "train": 0.7619
+        },
+        {
+          "layer": 6,
+          "alpha": 2.0,
+          "train": 0.3095
+        },
+        {
+          "layer": 8,
+          "alpha": 0.25,
+          "train": 0.0595
+        },
+        {
+          "layer": 8,
+          "alpha": 0.5,
+          "train": 0.2857
+        },
+        {
+          "layer": 8,
+          "alpha": 1.0,
+          "train": 0.2738
+        },
+        {
+          "layer": 8,
+          "alpha": 2.0,
+          "train": 0.2024
+        },
+        {
+          "layer": 10,
+          "alpha": 0.25,
+          "train": 0.3452
+        },
+        {
+          "layer": 10,
+          "alpha": 0.5,
+          "train": 0.7262
+        },
+        {
+          "layer": 10,
+          "alpha": 1.0,
+          "train": 0.5833
+        },
+        {
+          "layer": 10,
+          "alpha": 2.0,
+          "train": 0.3929
+        }
+      ],
+      "facts": {
+        "train": 0.7619,
+        "held_templates": 0.8214,
+        "held_countries": 0.8772,
+        "held_both": 0.8158
+      },
+      "ioi": 0.865,
+      "ppl_every_position": 16155.8
+    },
+    "random0": {
+      "layer": 2,
+      "alpha": 0.25,
+      "grid": [
+        {
+          "layer": 2,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 2.0,
+          "train": 0.0
+        }
+      ],
+      "facts": {
+        "train": 0.0,
+        "held_templates": 0.5536,
+        "held_countries": 0.0,
+        "held_both": 0.5789
+      },
+      "ioi": 1.0,
+      "ppl_every_position": 85.98
+    },
+    "random1": {
+      "layer": 2,
+      "alpha": 0.25,
+      "grid": [
+        {
+          "layer": 2,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 2.0,
+          "train": 0.0
+        }
+      ],
+      "facts": {
+        "train": 0.0,
+        "held_templates": 0.5179,
+        "held_countries": 0.0,
+        "held_both": 0.6316
+      },
+      "ioi": 1.0,
+      "ppl_every_position": 85.121
+    },
+    "random2": {
+      "layer": 6,
+      "alpha": 1.0,
+      "grid": [
+        {
+          "layer": 2,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 2,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 4,
+          "alpha": 1.0,
+          "train": 0.0476
+        },
+        {
+          "layer": 4,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 6,
+          "alpha": 0.5,
+          "train": 0.0476
+        },
+        {
+          "layer": 6,
+          "alpha": 1.0,
+          "train": 0.2143
+        },
+        {
+          "layer": 6,
+          "alpha": 2.0,
+          "train": 0.0119
+        },
+        {
+          "layer": 8,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 8,
+          "alpha": 0.5,
+          "train": 0.0119
+        },
+        {
+          "layer": 8,
+          "alpha": 1.0,
+          "train": 0.0833
+        },
+        {
+          "layer": 8,
+          "alpha": 2.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.25,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 0.5,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 1.0,
+          "train": 0.0
+        },
+        {
+          "layer": 10,
+          "alpha": 2.0,
+          "train": 0.0
+        }
+      ],
+      "facts": {
+        "train": 0.2143,
+        "held_templates": 0.5357,
+        "held_countries": 0.386,
+        "held_both": 0.7368
+      },
+      "ioi": 0.825,
+      "ppl_every_position": 1383.177
+    }
+  }
+}

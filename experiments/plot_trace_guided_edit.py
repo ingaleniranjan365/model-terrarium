@@ -1,6 +1,6 @@
 """Charts for the trace-guided edits report, from trace_guided_edit.py's results.json.
 
-usage: python experiments/plot_trace_guided_edit.py results.json out_dir
+usage: python experiments/plot_trace_guided_edit.py results.json out_dir [latency_results.json [steer_results.json]]
 """
 import json
 import statistics
@@ -61,20 +61,49 @@ def main() -> None:
         fig.savefig(out / f"prune-{kind}.png", dpi=150)
         plt.close(fig)
 
-    # cost: weights and CPU time against held-out task accuracy, for trace-ranked removal
-    fig, ax = plt.subplots(figsize=(6.2, 3.8))
-    for kind, mk in (("head", "o"), ("neuron", "s"), ("layer", "^")):
-        rows = [c for c in r["curves"][kind] if c["method"] == "trace_task"]
-        ax.scatter([c["ms"] for c in rows], [(c["ioi"]["acc"] + c["facts"]) / 2 for c in rows], marker=mk,
-                   label=f"{kind}s removed (trace scores)", s=28)
-    ex = [e for e in r["exits"] if "ms" in e]
-    ax.scatter([e["ms"] for e in ex], [(e["ioi"]["acc"] + e["facts"]) / 2 for e in ex], marker="x", color="k",
-               label="early exit (fewer layers run)")
-    ax.scatter([b["ms"]], [(b["ioi"]["acc"] + b["facts"]) / 2], marker="*", s=140, color="#c0392b", label="full model")
-    ax.set_xlabel("CPU time for one 64-token pass (ms)")
-    ax.set_ylabel("mean held-out accuracy (IOI, capitals)")
-    ax.grid(alpha=0.25); ax.legend(fontsize=7.5)
-    fig.tight_layout(); fig.savefig(out / "cost.png", dpi=150); plt.close(fig)
+    # cost: clean interleaved timings (trace_guided_latency.py) when given, against held-out accuracy
+    if len(sys.argv) > 3:
+        lat = json.load(open(sys.argv[3]))["rows"]
+        fig, ax = plt.subplots(figsize=(8.6, 4.6))
+        ys = list(range(len(lat)))[::-1]
+        for y, row in zip(ys, lat):
+            full = row["variant"] == "full model"
+            ax.barh(y, row["speedup_8x128"] - 1, left=1, color="#c0392b" if full else "#1f6f8b", height=0.6)
+            ax.text(max(row["speedup_8x128"], 1) + 0.004, y, f"IOI {row['ioi']:.0%}, capitals {row['capitals']:.0%}",
+                    va="center", fontsize=7.5)
+        ax.set_yticks(ys); ax.set_yticklabels([row["variant"] for row in lat], fontsize=8)
+        ax.set_xlim(0.99, 1.25)
+        ax.set_xlabel("CPU speed-up on 8 x 128 tokens (median of 15 interleaved rounds)")
+        ax.set_title("How much faster the trace-guided variants are, and what they keep", fontsize=10)
+        ax.grid(alpha=0.25, axis="x")
+        fig.tight_layout(); fig.savefig(out / "cost.png", dpi=150); plt.close(fig)
+
+    # steering (trace_guided_steer.py) when given
+    if len(sys.argv) > 4:
+        st_ = json.load(open(sys.argv[4]))
+        rows = [("none", st_["base"]["facts"], st_["base"]["ioi"], st_["base"]["ppl"])]
+        for name in ("trace", "unembed", "random0", "random1", "random2"):
+            x = st_["steer"][name]
+            rows.append((name, x["facts"], x["ioi"], x["ppl_every_position"]))
+        cells2 = [("train", "train"), ("held_countries", "new countries"), ("held_templates", "new wording"),
+                  ("held_both", "both new")]
+        fig, axs = plt.subplots(1, 2, figsize=(12, 4.3), gridspec_kw={"width_ratios": [3, 1.4]})
+        cols = ["#444444", "#1f6f8b", "#d17a22", "#bbbbbb", "#aaaaaa", "#999999"]
+        labs = ["no steering", "trace direction", "answer-token direction", "random 1", "random 2", "random 3"]
+        w = 0.13
+        for j, (name, f, ioi, pp) in enumerate(rows):
+            for i, (c, _) in enumerate(cells2):
+                axs[0].bar(i + (j - 2.5) * w, f[c], w * 0.92, color=cols[j], label=labs[j] if i == 0 else None)
+        axs[0].set_xticks(range(len(cells2))); axs[0].set_xticklabels([c[1] for c in cells2])
+        axs[0].set_ylabel("capitals accuracy"); axs[0].legend(fontsize=7, ncol=6, loc="upper center", bbox_to_anchor=(0.5, -0.1))
+        axs[0].set_title("Steering on capitals questions (layer and scale chosen on train)", fontsize=10)
+        axs[0].grid(alpha=0.25, axis="y")
+        axs[1].bar(range(len(rows)), [r_[2] for r_ in rows], color=cols)
+        axs[1].set_xticks(range(len(rows))); axs[1].set_xticklabels(["none", "trace", "answer", "r1", "r2", "r3"],
+                                                                    fontsize=8)
+        axs[1].set_ylim(0, 1.05); axs[1].set_title("side effect: IOI accuracy if always on", fontsize=10)
+        axs[1].grid(alpha=0.25, axis="y")
+        fig.tight_layout(); fig.savefig(out / "steering.png", dpi=150); plt.close(fig)
 
     # fine-tuning arms
     arms = ["most_involved", "least_involved", "random", "full"]
@@ -102,9 +131,12 @@ def main() -> None:
         axs[1].bar(j, statistics.mean(vals), 0.7, color=["#1f6f8b", "#9bbcc9", "#888888", "#d17a22"][j])
     axs[1].axhline(b["ppl"], color="k", ls="--", lw=1)
     axs[1].set_xticks(range(len(arms))); axs[1].set_xticklabels([a.replace("_", "\n") for a in arms], fontsize=8)
-    axs[1].set_title("perplexity after (side effect)", fontsize=10); axs[1].grid(alpha=0.25, axis="y")
-    lo = min(b["ppl"], min(f["ppl"] for f in r["finetune"]))
-    axs[1].set_ylim(lo * 0.95, max(f["ppl"] for f in r["finetune"]) * 1.03)
+    axs[1].set_yscale("log")
+    for j, arm in enumerate(arms):
+        v = statistics.mean(f["ppl"] for f in r["finetune"] if f["arm"] == arm)
+        axs[1].text(j, v * 1.15, f"{v:,.0f}", ha="center", fontsize=8)
+    axs[1].set_title("perplexity after, log scale (dashed: before)", fontsize=10); axs[1].grid(alpha=0.25, axis="y")
+    axs[1].set_ylim(30, max(f["ppl"] for f in r["finetune"]) * 4)
     fig.tight_layout(); fig.savefig(out / "finetune.png", dpi=150); plt.close(fig)
 
     # score check: estimated vs real mean-ablation effect, per head

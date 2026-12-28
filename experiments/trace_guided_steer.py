@@ -1,7 +1,7 @@
 """Steering GPT-2 small toward capital cities with a direction taken from traces, against two controls.
 
 Follow-up to trace_guided_edit.py, same splits (same seeds and filters). There, GPT-2 small got 0% of the train
-capitals prompts ("The capital of France is" -> it predicts a generic word, not " Paris") while getting most of the
+capitals prompts ("The capital of France is" -> its top next token is not " Paris") while getting most of the
 held-out wordings right, so its steering step (correct minus wrong prompts) had no correct prompts to use. Here the
 direction comes from the trace itself:
 
