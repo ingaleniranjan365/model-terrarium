@@ -18,6 +18,7 @@ Longer write-ups: [docs/reports/](docs/reports/README.md).
 - [27 Dec 2026: weight-sparse circuits (Gao et al., OpenAI, 2025), at toy scale](#27-dec-2026-weight-sparse-circuits-gao-et-al-openai-2025-at-toy-scale)
 - [28 Dec 2026: head 0.9 was a zero-ablation artefact](#28-dec-2026-head-09-was-a-zero-ablation-artefact)
 - [28 Dec 2026: trace-guided edits, cheaper or more accurate](#28-dec-2026-trace-guided-edits-cheaper-or-more-accurate)
+- [28 Dec 2026, evening: mixture of experts](#28-dec-2026-evening-mixture-of-experts)
 
 ## 23 Dec 2026: first traces on GPT-2 small
 
@@ -446,3 +447,29 @@ Before any change: IOI 100%, capitals 38% (0% in the train wordings), perplexity
 
 Full report: [docs/reports/2026-12-28-trace-guided-edits.md](docs/reports/2026-12-28-trace-guided-edits.md). Run
 outputs: `results/2026-12-28-trace-guided-*/`.
+
+## 28 Dec 2026, evening: mixture of experts
+
+**Setup:** `experiments/moe_gpt2.py` (r29), `moe_tiny.py` (r30), `moe_granite.py` (r31), `moe_gpt2_finetune.py`
+(r32); `modeltrace.moe`. Intel Mac CPU, torch 2.2.2. Question: can a model keep all its weights and use only some per
+token?
+
+| Experiment | Result |
+|---|---|
+| GPT-2 small run as 32 experts per layer, linear router, no training | perplexity 69.5 → 139 at 50% of each MLP, 287 at 31%; a perfect router: 115 and 213 |
+| the same share removed for every token instead | 358 at 50%, 937 at 31% |
+| grouping neurons into experts | co-activation (139) beat trace scores (164) and random (215), at 50% |
+| CPU time, GPT-2 experts | 1.30× faster at 9% of the MLP, slower than dense from 31% up |
+| tiny MoE (8 experts, top-2) vs dense, trained from scratch, 3 seeds | held-out loss 3.00 vs 3.08 (same compute) and 2.94 (same weights) |
+| Granite 1B-A400M, 6 instead of 8 experts per token | capitals 94.9% and name swaps 100% unchanged, perplexity 14.4 → 15.9, 1.18× faster |
+| Granite, 4 experts | perplexity 29.1, capitals 38% |
+| Granite experts in the link store (24 capital prompts) | experts 20.28 and 22.19 recur; switching them off confirmed 29 of 29 times |
+
+- Sparsity per token works when the model is trained with it (the tiny MoE, Granite down to 6 experts) and costs a
+  lot when added afterwards (GPT-2, Granite's adaptive routing).
+- Choosing per token beats removing the same share for good, by a wide margin.
+- Some experts are always on (in GPT-2 and in Granite), like DeepSeekMoE's shared experts.
+- No cloud used. A plan for OLMoE-1B-7B on a spot VM (under $2) is in the report.
+
+Full report: [docs/reports/2026-12-28-mixture-of-experts.md](docs/reports/2026-12-28-mixture-of-experts.md). Run
+outputs: `results/2026-12-28-moe-*/`.

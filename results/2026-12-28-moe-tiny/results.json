@@ -1,0 +1,2354 @@
+{
+ "source": "TinyStories",
+ "steps": 1500,
+ "batch_tokens": 2048,
+ "tokens_per_run": 3072000,
+ "seeds": 3,
+ "summary": {
+  "dense-512": {
+   "held_mean": 3.0786,
+   "held_sd": 0.0453,
+   "seeds": [
+    3.1164,
+    3.0909,
+    3.0284
+   ],
+   "ms_per_step": 273.7,
+   "total": 1858304,
+   "active": 1858304,
+   "mlp": 526848
+  },
+  "moe-8x256": {
+   "held_mean": 3.0016,
+   "held_sd": 0.0212,
+   "seeds": [
+    2.9793,
+    3.0038,
+    3.0216
+   ],
+   "ms_per_step": 336.5,
+   "total": 3441408,
+   "active": 1862400,
+   "mlp": 2109952
+  },
+  "dense-2048": {
+   "held_mean": 2.9412,
+   "held_sd": 0.0838,
+   "seeds": [
+    3.0212,
+    2.9484,
+    2.8541
+   ],
+   "ms_per_step": 425.0,
+   "total": 3437312,
+   "active": 3437312,
+   "mlp": 2105856
+  }
+ },
+ "runs": [
+  {
+   "kind": "dense-512",
+   "seed": 0,
+   "final_held": 3.1164,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0249,
+     "held": 9.0061,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.3602,
+     "held": 4.21,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.8628,
+     "held": 3.7968,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.7046,
+     "held": 3.4866,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.5611,
+     "held": 3.294,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 3.2236,
+     "held": 3.1792,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 3.1878,
+     "held": 3.1164,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 278.5,
+   "total": 1858304,
+   "mlp": 526848,
+   "active": 1858304
+  },
+  {
+   "kind": "moe-8x256",
+   "seed": 0,
+   "final_held": 2.9793,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0452,
+     "held": 9.031,
+     "aux": 1.3427
+    },
+    {
+     "step": 250,
+     "train": 4.2214,
+     "held": 4.1293,
+     "aux": 1.1177
+    },
+    {
+     "step": 500,
+     "train": 3.7642,
+     "held": 3.7092,
+     "aux": 1.1196
+    },
+    {
+     "step": 750,
+     "train": 3.6146,
+     "held": 3.3859,
+     "aux": 1.1028
+    },
+    {
+     "step": 1000,
+     "train": 3.4554,
+     "held": 3.1744,
+     "aux": 1.101
+    },
+    {
+     "step": 1250,
+     "train": 3.1242,
+     "held": 3.0488,
+     "aux": 1.1007
+    },
+    {
+     "step": 1500,
+     "train": 3.0694,
+     "held": 2.9793,
+     "aux": 1.085
+    }
+   ],
+   "ms_per_step": 343.4,
+   "total": 3441408,
+   "mlp": 2109952,
+   "active": 1862400
+  },
+  {
+   "kind": "dense-2048",
+   "seed": 0,
+   "final_held": 3.0212,
+   "curve": [
+    {
+     "step": 1,
+     "train": 8.9875,
+     "held": 8.9483,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.1863,
+     "held": 4.0757,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.7363,
+     "held": 3.6933,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.6068,
+     "held": 3.4096,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.4965,
+     "held": 3.21,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 3.152,
+     "held": 3.09,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 3.0946,
+     "held": 3.0212,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 410.2,
+   "total": 3437312,
+   "mlp": 2105856,
+   "active": 3437312
+  },
+  {
+   "kind": "dense-512",
+   "seed": 1,
+   "final_held": 3.0909,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0147,
+     "held": 8.9965,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.2896,
+     "held": 4.1973,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.8761,
+     "held": 3.8045,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.6604,
+     "held": 3.4701,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.5424,
+     "held": 3.2743,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 3.1999,
+     "held": 3.1593,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 3.1698,
+     "held": 3.0909,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 264.6,
+   "total": 1858304,
+   "mlp": 526848,
+   "active": 1858304
+  },
+  {
+   "kind": "moe-8x256",
+   "seed": 1,
+   "final_held": 3.0038,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0363,
+     "held": 9.0274,
+     "aux": 1.4016
+    },
+    {
+     "step": 250,
+     "train": 4.26,
+     "held": 4.1248,
+     "aux": 1.1355
+    },
+    {
+     "step": 500,
+     "train": 3.7477,
+     "held": 3.7133,
+     "aux": 1.0832
+    },
+    {
+     "step": 750,
+     "train": 3.6002,
+     "held": 3.3699,
+     "aux": 1.098
+    },
+    {
+     "step": 1000,
+     "train": 3.4433,
+     "held": 3.1735,
+     "aux": 1.0946
+    },
+    {
+     "step": 1250,
+     "train": 3.1296,
+     "held": 3.0644,
+     "aux": 1.1083
+    },
+    {
+     "step": 1500,
+     "train": 3.0711,
+     "held": 3.0038,
+     "aux": 1.0943
+    }
+   ],
+   "ms_per_step": 350.0,
+   "total": 3441408,
+   "mlp": 2109952,
+   "active": 1862400
+  },
+  {
+   "kind": "dense-2048",
+   "seed": 1,
+   "final_held": 2.9484,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0182,
+     "held": 8.9768,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.184,
+     "held": 4.0962,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.6899,
+     "held": 3.6548,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.5294,
+     "held": 3.3333,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.4011,
+     "held": 3.1282,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 3.0647,
+     "held": 3.0073,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 3.0286,
+     "held": 2.9484,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 435.6,
+   "total": 3437312,
+   "mlp": 2105856,
+   "active": 3437312
+  },
+  {
+   "kind": "dense-512",
+   "seed": 2,
+   "final_held": 3.0284,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0409,
+     "held": 9.0295,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.2714,
+     "held": 4.1467,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.7845,
+     "held": 3.7315,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.6392,
+     "held": 3.3986,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.5122,
+     "held": 3.2036,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 3.1592,
+     "held": 3.0984,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 3.0993,
+     "held": 3.0284,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 278.1,
+   "total": 1858304,
+   "mlp": 526848,
+   "active": 1858304
+  },
+  {
+   "kind": "moe-8x256",
+   "seed": 2,
+   "final_held": 3.0216,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0539,
+     "held": 9.0499,
+     "aux": 1.4871
+    },
+    {
+     "step": 250,
+     "train": 4.2364,
+     "held": 4.1266,
+     "aux": 1.1352
+    },
+    {
+     "step": 500,
+     "train": 3.7901,
+     "held": 3.755,
+     "aux": 1.1387
+    },
+    {
+     "step": 750,
+     "train": 3.6242,
+     "held": 3.4071,
+     "aux": 1.1317
+    },
+    {
+     "step": 1000,
+     "train": 3.4959,
+     "held": 3.215,
+     "aux": 1.1005
+    },
+    {
+     "step": 1250,
+     "train": 3.1458,
+     "held": 3.0948,
+     "aux": 1.0917
+    },
+    {
+     "step": 1500,
+     "train": 3.0945,
+     "held": 3.0216,
+     "aux": 1.0759
+    }
+   ],
+   "ms_per_step": 316.0,
+   "total": 3441408,
+   "mlp": 2109952,
+   "active": 1862400
+  },
+  {
+   "kind": "dense-2048",
+   "seed": 2,
+   "final_held": 2.8541,
+   "curve": [
+    {
+     "step": 1,
+     "train": 9.0219,
+     "held": 8.9913,
+     "aux": 0.0
+    },
+    {
+     "step": 250,
+     "train": 4.0858,
+     "held": 4.0003,
+     "aux": 0.0
+    },
+    {
+     "step": 500,
+     "train": 3.5972,
+     "held": 3.5618,
+     "aux": 0.0
+    },
+    {
+     "step": 750,
+     "train": 3.4174,
+     "held": 3.2138,
+     "aux": 0.0
+    },
+    {
+     "step": 1000,
+     "train": 3.3009,
+     "held": 3.0191,
+     "aux": 0.0
+    },
+    {
+     "step": 1250,
+     "train": 2.9837,
+     "held": 2.9118,
+     "aux": 0.0
+    },
+    {
+     "step": 1500,
+     "train": 2.9399,
+     "held": 2.8541,
+     "aux": 0.0
+    }
+   ],
+   "ms_per_step": 429.1,
+   "total": 3437312,
+   "mlp": 2105856,
+   "active": 3437312
+  }
+ ],
+ "inside": {
+  "layers": [
+   {
+    "layer": 0,
+    "load": [
+     0.1971,
+     0.1069,
+     0.1738,
+     0.067,
+     0.147,
+     0.0392,
+     0.113,
+     0.1559
+    ],
+    "first_choice": [
+     0.1917,
+     0.1232,
+     0.1406,
+     0.0582,
+     0.1613,
+     0.022,
+     0.1394,
+     0.1637
+    ],
+    "router_entropy": 0.8163,
+    "max_entropy": 2.0794,
+    "experts": [
+     {
+      "expert": 0,
+      "load": 0.1971,
+      "top_tokens": [
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " candy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "uffy",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " bunny",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " cake",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " Spot",
+        "share_routed": 1.0,
+        "count": 16
+       },
+       {
+        "token": " Sue",
+        "share_routed": 1.0,
+        "count": 29
+       }
+      ]
+     },
+     {
+      "expert": 1,
+      "load": 0.1069,
+      "top_tokens": [
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " give",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " eat",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " more",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " took",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " get",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " do",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " something",
+        "share_routed": 1.0,
+        "count": 8
+       }
+      ]
+     },
+     {
+      "expert": 2,
+      "load": 0.1738,
+      "top_tokens": [
+       {
+        "token": " hill",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " idea",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " every",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " garden",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " learned",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " box",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " about",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 3,
+      "load": 0.067,
+      "top_tokens": [
+       {
+        "token": "oot",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " Buzz",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " Fl",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " climb",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " watch",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " give",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " eat",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 4,
+      "load": 0.147,
+      "top_tokens": [
+       {
+        "token": "oot",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " R",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " nail",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Buzz",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " cow",
+        "share_routed": 1.0,
+        "count": 10
+       }
+      ]
+     },
+     {
+      "expert": 5,
+      "load": 0.0392,
+      "top_tokens": [
+       {
+        "token": " let",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "One",
+        "share_routed": 1.0,
+        "count": 25
+       },
+       {
+        "token": " But",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": " One",
+        "share_routed": 1.0,
+        "count": 22
+       },
+       {
+        "token": " \"",
+        "share_routed": 1.0,
+        "count": 67
+       },
+       {
+        "token": " little",
+        "share_routed": 0.952,
+        "count": 40
+       },
+       {
+        "token": " And",
+        "share_routed": 0.889,
+        "count": 8
+       },
+       {
+        "token": " The",
+        "share_routed": 0.882,
+        "count": 45
+       }
+      ]
+     },
+     {
+      "expert": 6,
+      "load": 0.113,
+      "top_tokens": [
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " as",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " when",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": "?\"",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": "Once",
+        "share_routed": 1.0,
+        "count": 40
+       },
+       {
+        "token": "!\"",
+        "share_routed": 1.0,
+        "count": 20
+       },
+       {
+        "token": ".\"",
+        "share_routed": 1.0,
+        "count": 29
+       },
+       {
+        "token": "!",
+        "share_routed": 1.0,
+        "count": 15
+       }
+      ]
+     },
+     {
+      "expert": 7,
+      "load": 0.1559,
+      "top_tokens": [
+       {
+        "token": " Mia",
+        "share_routed": 1.0,
+        "count": 19
+       },
+       {
+        "token": " learned",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " tried",
+        "share_routed": 1.0,
+        "count": 18
+       },
+       {
+        "token": " how",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " find",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " liked",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " came",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " got",
+        "share_routed": 1.0,
+        "count": 16
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "layer": 1,
+    "load": [
+     0.0872,
+     0.1025,
+     0.0979,
+     0.0914,
+     0.2041,
+     0.1498,
+     0.1344,
+     0.1328
+    ],
+    "first_choice": [
+     0.0568,
+     0.1364,
+     0.1267,
+     0.0833,
+     0.1915,
+     0.085,
+     0.1661,
+     0.1543
+    ],
+    "router_entropy": 0.9022,
+    "max_entropy": 2.0794,
+    "experts": [
+     {
+      "expert": 0,
+      "load": 0.0872,
+      "top_tokens": [
+       {
+        "token": " R",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " treasure",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " candy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Fl",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " bunny",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": "y",
+        "share_routed": 1.0,
+        "count": 8
+       }
+      ]
+     },
+     {
+      "expert": 1,
+      "load": 0.1025,
+      "top_tokens": [
+       {
+        "token": "uffy",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " Sue",
+        "share_routed": 1.0,
+        "count": 29
+       },
+       {
+        "token": " Lucy",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " every",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " let",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "Tim",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " And",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " Mia",
+        "share_routed": 1.0,
+        "count": 19
+       }
+      ]
+     },
+     {
+      "expert": 2,
+      "load": 0.0979,
+      "top_tokens": [
+       {
+        "token": " Fl",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " best",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " an",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": " new",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": "I",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " their",
+        "share_routed": 1.0,
+        "count": 18
+       },
+       {
+        "token": "'t",
+        "share_routed": 1.0,
+        "count": 19
+       },
+       {
+        "token": " I",
+        "share_routed": 1.0,
+        "count": 17
+       }
+      ]
+     },
+     {
+      "expert": 3,
+      "load": 0.0914,
+      "top_tokens": [
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": "?\"",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": "!\"",
+        "share_routed": 1.0,
+        "count": 20
+       },
+       {
+        "token": ".\"",
+        "share_routed": 1.0,
+        "count": 29
+       },
+       {
+        "token": " time",
+        "share_routed": 1.0,
+        "count": 50
+       },
+       {
+        "token": "!",
+        "share_routed": 1.0,
+        "count": 15
+       },
+       {
+        "token": " so",
+        "share_routed": 1.0,
+        "count": 26
+       },
+       {
+        "token": " \"",
+        "share_routed": 1.0,
+        "count": 67
+       }
+      ]
+     },
+     {
+      "expert": 4,
+      "load": 0.2041,
+      "top_tokens": [
+       {
+        "token": "oot",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " nail",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Buzz",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " treasure",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " candy",
+        "share_routed": 1.0,
+        "count": 8
+       }
+      ]
+     },
+     {
+      "expert": 5,
+      "load": 0.1498,
+      "top_tokens": [
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " about",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " as",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " when",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " from",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": "One",
+        "share_routed": 1.0,
+        "count": 25
+       },
+       {
+        "token": " see",
+        "share_routed": 1.0,
+        "count": 13
+       },
+       {
+        "token": " all",
+        "share_routed": 1.0,
+        "count": 44
+       }
+      ]
+     },
+     {
+      "expert": 6,
+      "load": 0.1344,
+      "top_tokens": [
+       {
+        "token": " couldn",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " more",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " took",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " get",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " got",
+        "share_routed": 1.0,
+        "count": 16
+       },
+       {
+        "token": " something",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " started",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " would",
+        "share_routed": 1.0,
+        "count": 21
+       }
+      ]
+     },
+     {
+      "expert": 7,
+      "load": 0.1328,
+      "top_tokens": [
+       {
+        "token": " nail",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Buzz",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " climb",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " hill",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " rock",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " watch",
+        "share_routed": 1.0,
+        "count": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "layer": 2,
+    "load": [
+     0.1188,
+     0.1415,
+     0.131,
+     0.084,
+     0.0848,
+     0.1464,
+     0.1469,
+     0.1467
+    ],
+    "first_choice": [
+     0.1287,
+     0.1434,
+     0.1361,
+     0.1113,
+     0.0557,
+     0.1232,
+     0.1403,
+     0.1614
+    ],
+    "router_entropy": 0.9026,
+    "max_entropy": 2.0794,
+    "experts": [
+     {
+      "expert": 0,
+      "load": 0.1188,
+      "top_tokens": [
+       {
+        "token": " R",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " nail",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " cow",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": "uffy",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " bunny",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " Spot",
+        "share_routed": 1.0,
+        "count": 16
+       },
+       {
+        "token": " Sue",
+        "share_routed": 1.0,
+        "count": 29
+       }
+      ]
+     },
+     {
+      "expert": 1,
+      "load": 0.1415,
+      "top_tokens": [
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " treasure",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " idea",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " pretty",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " garden",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " best",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " box",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " small",
+        "share_routed": 1.0,
+        "count": 11
+       }
+      ]
+     },
+     {
+      "expert": 2,
+      "load": 0.131,
+      "top_tokens": [
+       {
+        "token": "I",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": "One",
+        "share_routed": 1.0,
+        "count": 25
+       },
+       {
+        "token": " One",
+        "share_routed": 1.0,
+        "count": 22
+       },
+       {
+        "token": "Once",
+        "share_routed": 1.0,
+        "count": 40
+       },
+       {
+        "token": " little",
+        "share_routed": 1.0,
+        "count": 42
+       },
+       {
+        "token": " The",
+        "share_routed": 1.0,
+        "count": 51
+       },
+       {
+        "token": " his",
+        "share_routed": 1.0,
+        "count": 66
+       },
+       {
+        "token": " \"",
+        "share_routed": 1.0,
+        "count": 67
+       }
+      ]
+     },
+     {
+      "expert": 3,
+      "load": 0.084,
+      "top_tokens": [
+       {
+        "token": " find",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " got",
+        "share_routed": 1.0,
+        "count": 16
+       },
+       {
+        "token": " found",
+        "share_routed": 1.0,
+        "count": 27
+       },
+       {
+        "token": "I",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " started",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " would",
+        "share_routed": 1.0,
+        "count": 21
+       },
+       {
+        "token": " did",
+        "share_routed": 1.0,
+        "count": 15
+       },
+       {
+        "token": " make",
+        "share_routed": 1.0,
+        "count": 10
+       }
+      ]
+     },
+     {
+      "expert": 4,
+      "load": 0.0848,
+      "top_tokens": [
+       {
+        "token": "oot",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " R",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Fl",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " climb",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " watch",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " eat",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 5,
+      "load": 0.1464,
+      "top_tokens": [
+       {
+        "token": " climb",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " watch",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " give",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " idea",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " eat",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " learned",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 6,
+      "load": 0.1469,
+      "top_tokens": [
+       {
+        "token": " treasure",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " hill",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " cake",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " Lucy",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " garden",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " Mia",
+        "share_routed": 1.0,
+        "count": 19
+       },
+       {
+        "token": " box",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " tried",
+        "share_routed": 1.0,
+        "count": 18
+       }
+      ]
+     },
+     {
+      "expert": 7,
+      "load": 0.1467,
+      "top_tokens": [
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " would",
+        "share_routed": 1.0,
+        "count": 21
+       },
+       {
+        "token": " named",
+        "share_routed": 1.0,
+        "count": 58
+       },
+       {
+        "token": "?\"",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": " but",
+        "share_routed": 1.0,
+        "count": 33
+       },
+       {
+        "token": "!\"",
+        "share_routed": 1.0,
+        "count": 20
+       },
+       {
+        "token": ".\"",
+        "share_routed": 1.0,
+        "count": 29
+       },
+       {
+        "token": "!",
+        "share_routed": 1.0,
+        "count": 15
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "layer": 3,
+    "load": [
+     0.1859,
+     0.1028,
+     0.1206,
+     0.0757,
+     0.0999,
+     0.122,
+     0.166,
+     0.1271
+    ],
+    "first_choice": [
+     0.1781,
+     0.0959,
+     0.1085,
+     0.1067,
+     0.1053,
+     0.108,
+     0.1482,
+     0.1492
+    ],
+    "router_entropy": 1.0077,
+    "max_entropy": 2.0794,
+    "experts": [
+     {
+      "expert": 0,
+      "load": 0.1859,
+      "top_tokens": [
+       {
+        "token": "oot",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " R",
+        "share_routed": 1.0,
+        "count": 12
+       },
+       {
+        "token": " nail",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "igator",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Buzz",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " cow",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " treasure",
+        "share_routed": 1.0,
+        "count": 8
+       }
+      ]
+     },
+     {
+      "expert": 1,
+      "load": 0.1028,
+      "top_tokens": [
+       {
+        "token": "?\"",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": "!\"",
+        "share_routed": 1.0,
+        "count": 20
+       },
+       {
+        "token": ".\"",
+        "share_routed": 1.0,
+        "count": 29
+       },
+       {
+        "token": ".",
+        "share_routed": 1.0,
+        "count": 600
+       },
+       {
+        "token": " One",
+        "share_routed": 0.955,
+        "count": 21
+       },
+       {
+        "token": " looked",
+        "share_routed": 0.929,
+        "count": 13
+       },
+       {
+        "token": " asked",
+        "share_routed": 0.917,
+        "count": 11
+       },
+       {
+        "token": " \"",
+        "share_routed": 0.806,
+        "count": 54
+       }
+      ]
+     },
+     {
+      "expert": 2,
+      "load": 0.1206,
+      "top_tokens": [
+       {
+        "token": " T",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " Fl",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " let",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " learned",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " tried",
+        "share_routed": 1.0,
+        "count": 18
+       },
+       {
+        "token": " how",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " about",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " find",
+        "share_routed": 1.0,
+        "count": 11
+       }
+      ]
+     },
+     {
+      "expert": 3,
+      "load": 0.0757,
+      "top_tokens": [
+       {
+        "token": " who",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": "I",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " would",
+        "share_routed": 1.0,
+        "count": 21
+       },
+       {
+        "token": " I",
+        "share_routed": 1.0,
+        "count": 17
+       },
+       {
+        "token": " they",
+        "share_routed": 1.0,
+        "count": 51
+       },
+       {
+        "token": " she",
+        "share_routed": 1.0,
+        "count": 44
+       },
+       {
+        "token": " he",
+        "share_routed": 1.0,
+        "count": 54
+       },
+       {
+        "token": " They",
+        "share_routed": 1.0,
+        "count": 68
+       }
+      ]
+     },
+     {
+      "expert": 4,
+      "load": 0.0999,
+      "top_tokens": [
+       {
+        "token": " very",
+        "share_routed": 1.0,
+        "count": 38
+       },
+       {
+        "token": " so",
+        "share_routed": 1.0,
+        "count": 26
+       },
+       {
+        "token": " \"",
+        "share_routed": 1.0,
+        "count": 67
+       },
+       {
+        "token": " a",
+        "share_routed": 1.0,
+        "count": 243
+       },
+       {
+        "token": "\n",
+        "share_routed": 0.996,
+        "count": 265
+       },
+       {
+        "token": " the",
+        "share_routed": 0.987,
+        "count": 309
+       },
+       {
+        "token": " named",
+        "share_routed": 0.983,
+        "count": 57
+       },
+       {
+        "token": " The",
+        "share_routed": 0.902,
+        "count": 46
+       }
+      ]
+     },
+     {
+      "expert": 5,
+      "load": 0.122,
+      "top_tokens": [
+       {
+        "token": " icy",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " idea",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": "y",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " pretty",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " every",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " best",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " small",
+        "share_routed": 1.0,
+        "count": 11
+       },
+       {
+        "token": " more",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 6,
+      "load": 0.166,
+      "top_tokens": [
+       {
+        "token": " climb",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " ate",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " watch",
+        "share_routed": 1.0,
+        "count": 8
+       },
+       {
+        "token": " give",
+        "share_routed": 1.0,
+        "count": 10
+       },
+       {
+        "token": " eat",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " played",
+        "share_routed": 1.0,
+        "count": 27
+       },
+       {
+        "token": " tried",
+        "share_routed": 1.0,
+        "count": 18
+       },
+       {
+        "token": " couldn",
+        "share_routed": 1.0,
+        "count": 9
+       }
+      ]
+     },
+     {
+      "expert": 7,
+      "load": 0.1271,
+      "top_tokens": [
+       {
+        "token": " And",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " because",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " as",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": " when",
+        "share_routed": 1.0,
+        "count": 9
+       },
+       {
+        "token": "One",
+        "share_routed": 1.0,
+        "count": 25
+       },
+       {
+        "token": " But",
+        "share_routed": 1.0,
+        "count": 14
+       },
+       {
+        "token": " One",
+        "share_routed": 1.0,
+        "count": 22
+       },
+       {
+        "token": " upon",
+        "share_routed": 1.0,
+        "count": 40
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "top1_inference": {
+   "top2_loss": 2.9793,
+   "top1_loss": 3.0542,
+   "dense512_mean": 3.0786
+  },
+  "expert_effects": {
+   "tokens": 2048,
+   "loss_sum": 5959.802,
+   "experts": [
+    {
+     "layer": 0,
+     "expert": 0,
+     "loss_increase": 160.832,
+     "push": -36.072,
+     "same_layer_others_mean": 186.891
+    },
+    {
+     "layer": 0,
+     "expert": 1,
+     "loss_increase": 187.299,
+     "push": -13.891,
+     "same_layer_others_mean": 183.11
+    },
+    {
+     "layer": 0,
+     "expert": 2,
+     "loss_increase": 189.982,
+     "push": -2.673,
+     "same_layer_others_mean": 182.727
+    },
+    {
+     "layer": 0,
+     "expert": 3,
+     "loss_increase": 67.016,
+     "push": -1.074,
+     "same_layer_others_mean": 200.294
+    },
+    {
+     "layer": 0,
+     "expert": 4,
+     "loss_increase": 118.593,
+     "push": -59.869,
+     "same_layer_others_mean": 192.926
+    },
+    {
+     "layer": 0,
+     "expert": 5,
+     "loss_increase": 172.072,
+     "push": -16.659,
+     "same_layer_others_mean": 185.286
+    },
+    {
+     "layer": 0,
+     "expert": 6,
+     "loss_increase": 350.193,
+     "push": -18.123,
+     "same_layer_others_mean": 159.84
+    },
+    {
+     "layer": 0,
+     "expert": 7,
+     "loss_increase": 223.085,
+     "push": 33.076,
+     "same_layer_others_mean": 177.998
+    },
+    {
+     "layer": 1,
+     "expert": 0,
+     "loss_increase": 30.322,
+     "push": 0.93,
+     "same_layer_others_mean": 80.241
+    },
+    {
+     "layer": 1,
+     "expert": 1,
+     "loss_increase": 69.335,
+     "push": 4.386,
+     "same_layer_others_mean": 74.668
+    },
+    {
+     "layer": 1,
+     "expert": 2,
+     "loss_increase": 43.611,
+     "push": -4.553,
+     "same_layer_others_mean": 78.343
+    },
+    {
+     "layer": 1,
+     "expert": 3,
+     "loss_increase": 101.062,
+     "push": 18.976,
+     "same_layer_others_mean": 70.136
+    },
+    {
+     "layer": 1,
+     "expert": 4,
+     "loss_increase": 25.797,
+     "push": -15.236,
+     "same_layer_others_mean": 80.888
+    },
+    {
+     "layer": 1,
+     "expert": 5,
+     "loss_increase": 75.26,
+     "push": 2.969,
+     "same_layer_others_mean": 73.822
+    },
+    {
+     "layer": 1,
+     "expert": 6,
+     "loss_increase": 167.722,
+     "push": 17.496,
+     "same_layer_others_mean": 60.613
+    },
+    {
+     "layer": 1,
+     "expert": 7,
+     "loss_increase": 78.902,
+     "push": 15.074,
+     "same_layer_others_mean": 73.301
+    },
+    {
+     "layer": 2,
+     "expert": 0,
+     "loss_increase": 62.566,
+     "push": 3.354,
+     "same_layer_others_mean": 56.679
+    },
+    {
+     "layer": 2,
+     "expert": 1,
+     "loss_increase": 39.173,
+     "push": -9.263,
+     "same_layer_others_mean": 60.021
+    },
+    {
+     "layer": 2,
+     "expert": 2,
+     "loss_increase": 59.214,
+     "push": 11.09,
+     "same_layer_others_mean": 57.158
+    },
+    {
+     "layer": 2,
+     "expert": 3,
+     "loss_increase": 97.329,
+     "push": 4.186,
+     "same_layer_others_mean": 51.713
+    },
+    {
+     "layer": 2,
+     "expert": 4,
+     "loss_increase": 55.904,
+     "push": 24.724,
+     "same_layer_others_mean": 57.631
+    },
+    {
+     "layer": 2,
+     "expert": 5,
+     "loss_increase": 34.409,
+     "push": -0.194,
+     "same_layer_others_mean": 60.701
+    },
+    {
+     "layer": 2,
+     "expert": 6,
+     "loss_increase": 28.179,
+     "push": -1.367,
+     "same_layer_others_mean": 61.591
+    },
+    {
+     "layer": 2,
+     "expert": 7,
+     "loss_increase": 82.545,
+     "push": 16.813,
+     "same_layer_others_mean": 53.825
+    },
+    {
+     "layer": 3,
+     "expert": 0,
+     "loss_increase": 104.635,
+     "push": 14.956,
+     "same_layer_others_mean": 57.053
+    },
+    {
+     "layer": 3,
+     "expert": 1,
+     "loss_increase": 33.497,
+     "push": 7.578,
+     "same_layer_others_mean": 67.215
+    },
+    {
+     "layer": 3,
+     "expert": 2,
+     "loss_increase": 54.093,
+     "push": 5.99,
+     "same_layer_others_mean": 64.273
+    },
+    {
+     "layer": 3,
+     "expert": 3,
+     "loss_increase": 76.051,
+     "push": -7.044,
+     "same_layer_others_mean": 61.136
+    },
+    {
+     "layer": 3,
+     "expert": 4,
+     "loss_increase": 66.471,
+     "push": -6.314,
+     "same_layer_others_mean": 62.505
+    },
+    {
+     "layer": 3,
+     "expert": 5,
+     "loss_increase": 32.667,
+     "push": -2.136,
+     "same_layer_others_mean": 67.334
+    },
+    {
+     "layer": 3,
+     "expert": 6,
+     "loss_increase": 68.915,
+     "push": 29.791,
+     "same_layer_others_mean": 62.156
+    },
+    {
+     "layer": 3,
+     "expert": 7,
+     "loss_increase": 67.676,
+     "push": 2.273,
+     "same_layer_others_mean": 62.333
+    }
+   ],
+   "pearson_push_vs_measured": -0.1679
+  }
+ },
+ "machine": {
+  "platform": "macOS-15.4.1-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "torch": "2.2.2",
+  "threads": 6
+ },
+ "seconds": 4699
+}

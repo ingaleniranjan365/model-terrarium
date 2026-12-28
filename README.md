@@ -105,6 +105,11 @@ and the rest for engineers who already read distributed traces.
   better than chance or weight size, though the savings are small. A traced steering direction fixed capital-city
   recall without training. Fine-tuning any two MLP layers fixed it too, so where the traces pointed didn't matter
   for that failure ([report](docs/reports/2026-12-28-trace-guided-edits.md)).
+- **Mixture of experts: keep every weight, run only some.** A small MoE trained from scratch beat a dense model of
+  the same compute, and Granite 1B-A400M runs 6 of its 8 experts per token with its tests unchanged. Split into
+  experts after training, GPT-2 small loses a lot, though choosing per token still beats removing for good. In the
+  link store, two Granite experts drive capital-city recall across countries
+  ([report](docs/reports/2026-12-28-mixture-of-experts.md)).
 - **Four results on how models learn, reproduced on a laptop CPU:** superposition, induction heads forming in a
   phase change, grokking, and smaller circuits in weight-sparse models
   ([results, 27 Dec](RESULTS.md#27-dec-2026-reproductions-of-how-models-learn)).

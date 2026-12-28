@@ -20,6 +20,8 @@ Make what happens inside a language model as easy to inspect as a request in a d
 - Presets: GPT-2 small (`gpt2-small-res-jb` SAEs) and Gemma 2 2B (Gemma Scope).
 - `links` (28 Dec 2026): a SQLite store of runs, components (heads, neurons, features) and links (pushes toward,
   reads, confirmed by), with queries across prompts. First version; see below for what it lacks.
+- Experts as link-store components (28 Dec 2026), and `modeltrace.moe`: split a GPT-2 style model's MLPs into
+  experts with a learned router and run only the chosen ones.
 - `links view` (28 Dec 2026): the link store as one self-contained HTML page: components ranked across runs, every
   run where one mattered, and one run's linked objects as a diagram, with the evidence numbers shown.
 - Mean ablation and same-layer controls in the link store (28 Dec 2026), after zero ablation made a layer-0 head look
@@ -39,14 +41,22 @@ Make what happens inside a language model as easy to inspect as a request in a d
      kind it was made for, and measure the side effects at several scales;
    - full fine-tuning at a lower learning rate, as a fairer baseline;
    - weight-level pruning scored with traces, against SparseGPT and Wanda.
-4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
+4. **Follow-ups to the mixture-of-experts report** ([report](reports/2026-12-28-mixture-of-experts.md)):
+   - OLMoE-1B-7B (64 experts, open data) on a spot VM: the same fewer-experts sweep and expert link store;
+   - grouped matrix-multiply kernels for experts, so the speed results measure the idea and not a Python loop;
+   - always-on experts kept as shared experts, the rest routed, in the GPT-2 split;
+   - a ReLU version of GPT-2 small (fine-tuned) before splitting, to test whether sparse activations are what made
+     MoEfication work in the papers.
+5. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
-5. **Release 0.1 on PyPI,** with a licence file.
+6. **Release 0.1 on PyPI.**
 
 Done from the earlier list: first results on known cases (factual recall, the name-swap circuit, checked against
 the literature), patching across prompts (clean vs corrupted, and attribution patching for every head in one
 backward pass), and the link store's viewer, and using traces to change a model against blind baselines (pruning, fine-tuning and
-steering on GPT-2 small, [report](reports/2026-12-28-trace-guided-edits.md)).
+steering on GPT-2 small, [report](reports/2026-12-28-trace-guided-edits.md)), and mixture of experts (GPT-2 split into
+experts, a tiny MoE trained from scratch, and Granite 1B-A400M's experts in the link store,
+[report](reports/2026-12-28-mixture-of-experts.md)).
 
 ## Then: two research directions
 

@@ -45,10 +45,11 @@ def gpt2(res, out):
         ax.set_xlabel("MLP neurons run per token (%)")
         if logy:
             ax.set_yscale("log")
-    axes[0].legend(fontsize=7.5, frameon=False, loc="upper right")
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=3, fontsize=8, frameon=False)
     fig.suptitle(f"GPT-2 small with its MLPs run as {res['experts']} experts: keep every weight, run a share per token",
                  x=0.01, ha="left", fontsize=11, color=INK)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(out / "gpt2-experts.png"); plt.close(fig)
 
     t = res["timing"]
@@ -109,9 +110,9 @@ def granite(res, out):
     for ax, key, title in ((axes[0], "ppl", "Held-out perplexity"), (axes[1], "facts", "Capitals accuracy")):
         ax.plot([r["experts_per_token"] for r, _ in tk], [r[key] for r, _ in tk], "-o", color=C["coactivation"], label="top-k")
         ax.plot([r["experts_per_token"] for r, _ in tp], [r[key] for r, _ in tp], "s", color=C["trace"], label="adaptive top-p")
-        for r, _ in tp:
+        for i, (r, _) in enumerate(tp):
             ax.annotate(f"p={r['p']}", (r["experts_per_token"], r[key]), fontsize=7, color=C["trace"],
-                        xytext=(4, 4), textcoords="offset points")
+                        xytext=[(4, 4), (-34, 8), (4, -12)][i % 3], textcoords="offset points")
         ax.set_xlabel("experts run per token (of 32; trained with 8)")
         ax.set_title(title, fontsize=10, loc="left", color=INK)
     axes[0].set_yscale("log"); axes[0].legend(fontsize=8, frameon=False)
@@ -140,9 +141,9 @@ def granite(res, out):
 def main():
     g, t, gr, out = (Path(x) for x in sys.argv[1:5])
     out.mkdir(parents=True, exist_ok=True)
-    gpt2(json.loads((g / "results.json").read_text()), out)
-    tiny(json.loads((t / "results.json").read_text()), out)
-    granite(json.loads((gr / "results.json").read_text()), out)
+    for fn, d in ((gpt2, g), (tiny, t), (granite, gr)):
+        if (d / "results.json").exists():
+            fn(json.loads((d / "results.json").read_text()), out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
