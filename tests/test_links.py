@@ -1,0 +1,71 @@
+"""The cross-prompt link store on a tiny random model: no downloads."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from modeltrace import links  # noqa: E402
+from modeltrace.testing import tiny_lens  # noqa: E402
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter  # noqa: E402
+
+lens = tiny_lens()
+m = lens.model
+db = Path(tempfile.mkdtemp()) / "runs.sqlite"
+store = links.Store(str(db))
+
+prompts = [" a b c d a b", " e f g e f", " h i j h i j", " k l m n k l"]
+ids = [links.record(store, lens, p, wrong=" a", model_name="tiny", top=4, neurons=6, prove_top=2, controls=4,
+                    features=True) for p in prompts]
+assert ids == [1, 2, 3, 4], ids
+
+n_heads = m.cfg.n_layers * m.cfg.n_heads
+count = lambda q, *a: store.db.execute(q, a).fetchone()[0]  # noqa: E731
+assert count("SELECT COUNT(*) FROM runs") == 4
+# every head gets a push per run, ranked 1..n
+assert count("SELECT COUNT(*) FROM links l JOIN components c ON c.id=l.component_id WHERE l.kind='pushes_toward' AND c.kind='head'") == 4 * n_heads
+assert count("SELECT MIN(rank) FROM links WHERE kind='pushes_toward'") == 1
+assert count("SELECT COUNT(DISTINCT component_id) FROM links l JOIN components c ON c.id=l.component_id WHERE c.kind='head'") == n_heads
+# reads: shares in [0, 1] on tokens that exist; confirmed_by: controls and a p-value
+for r in store.db.execute("SELECT * FROM links WHERE kind='reads'"):
+    assert 0 <= r["value"] <= 1 and r["token"] is not None and r["token_pos"] >= 0
+ev = store.db.execute("SELECT * FROM links WHERE kind='confirmed_by'").fetchall()
+assert len(ev) >= 4 * 2 and all(e["controls"] and 0 < e["p_value"] <= 1 and e["verdict"] for e in ev)
+assert count("SELECT COUNT(*) FROM components WHERE kind='feature'") > 0
+
+# the push of a head estimates the drop from zeroing it: check the first-order estimate against the real drop on one
+# head with a tiny effect scale (a linear check would be exact only for a linear model, so only the sign is asserted
+# where the drop is clearly non-zero)
+run1 = store.run_view(1)
+assert run1["metric"] == "logit_diff" and run1["components"]["head"][0]["rank"] == 1
+for c in run1["components"]["head"]:
+    if "confirmed_by" in c and abs(c["confirmed_by"]["drop"]) > 0.05 and abs(c["pushes_toward"]) > 0.05:
+        assert (c["confirmed_by"]["drop"] > 0) == (c["pushes_toward"] > 0), c
+
+top = store.top_components("head", top=3)
+assert top and top[0]["top_runs"] >= top[-1]["top_runs"] and top[0]["runs"] == 4
+spec = top[0]["name"]
+rows = store.runs_for(spec, top=3)
+assert rows and all(r["rank"] <= 3 or r["drop_"] is not None for r in rows)
+assert links.parse("head 9.9") == ("head", 9, 9) and links.parse("feature L8:1234") == ("feature", 8, 1234)
+
+# OpenTelemetry: one root span and one span per top component
+exp = InMemorySpanExporter()
+tid = store.to_otel(1, exporter=exp, top=3)
+spans = exp.get_finished_spans()
+assert len(tid) == 32 and spans[-1].name == "answer" and any(s.name.startswith("head ") for s in spans)
+assert any("modeltrace.ablation.verdict" in s.attributes for s in spans)
+store.close()
+
+# the query CLI works on the file
+out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "top", "--db", str(db)], capture_output=True,
+                     text=True, cwd=Path(__file__).resolve().parents[1] / "src")
+assert out.returncode == 0, out.stderr
+assert json.loads(out.stdout)[0]["name"].startswith("head ")
+out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "run", "2", "--db", str(db)], capture_output=True,
+                     text=True, cwd=Path(__file__).resolve().parents[1] / "src")
+assert out.returncode == 0 and json.loads(out.stdout)["id"] == 2, out.stderr
+print("ALL OK (links)")

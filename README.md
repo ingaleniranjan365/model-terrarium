@@ -23,12 +23,22 @@ Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse a
   removing it does clearly more damage than the control.
 - **Export.** One OpenTelemetry trace per prompt: a root span for the forward pass and a child span per layer, with
   that layer's features as attributes and events. Or JSON.
+- **Link store (`modeltrace links`).** Records many prompts into one SQLite file as linked objects: each run's answer,
+  every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from
+  the predicting token), and zero-ablation evidence for the top heads and neurons against random controls. Then you
+  can ask questions that span prompts: which heads decided the answer most often, every run where head 9.9 mattered,
+  one run as a linked view (or as an OpenTelemetry trace). It is a first version: pushes are first-order estimates,
+  ablation is zero ablation one component at a time, and it does not yet compare runs over time or across models.
 
 ```bash
 uv sync
 uv run modeltrace trace "The Eiffel Tower is in the city of"
 uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5
 uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger, Grafana...
+uv run modeltrace links record "When Mary and John went to the store, John gave a drink to" --wrong " John" --db runs.sqlite
+uv run modeltrace links batch prompts.tsv --db runs.sqlite      # one prompt per line, optional tab-separated answer and wrong token
+uv run modeltrace links top --db runs.sqlite                     # heads that decided the answer most often
+uv run modeltrace links component "head 9.9" --db runs.sqlite    # every run where it mattered
 ```
 
 Models and SAEs download from Hugging Face on first use: GPT-2 small and `gpt2-small-res-jb`, about 2 GB. A

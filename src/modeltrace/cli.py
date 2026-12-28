@@ -1,5 +1,6 @@
 """modeltrace trace "The Eiffel Tower is in"      # what fired, layer by layer, and what pushed the prediction
-modeltrace prove "The Eiffel Tower is in" --top 5   # switch the top features off: does the prediction drop?"""
+modeltrace prove "The Eiffel Tower is in" --top 5   # switch the top features off: does the prediction drop?
+modeltrace links --help                             # store what drove answers across many prompts, and query it"""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +15,10 @@ def _layers(s: str | None):
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["links"]:
+        from . import links
+        return links.main(argv[1:])
     ap = argparse.ArgumentParser(prog="modeltrace", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("trace", "prove"):

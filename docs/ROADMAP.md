@@ -17,13 +17,18 @@ Make what happens inside a language model as easy to inspect as a request in a d
 - `prove`: switch features off and compare with random controls.
 - OpenTelemetry export (one span per layer) and JSON.
 - Presets: GPT-2 small (`gpt2-small-res-jb` SAEs) and Gemma 2 2B (Gemma Scope).
+- `links` (28 Dec 2026): a SQLite store of runs, components (heads, neurons, features) and links (pushes toward,
+  reads, confirmed by), with queries across prompts. First version; see below for what it lacks.
 
 ## Next
 
 1. **First results on GPT-2 small:** known cases (factual recall; the indirect-object task), checked against what the
    literature reports.
 2. **Patching across prompts** (clean vs corrupted), next to feature ablation.
-3. **Many-prompt views:** feature activity as metrics, with a Grafana dashboard.
+3. **Many-prompt views:** feature activity as metrics, with a Grafana dashboard. The link store is the first piece.
+   Still missing: comparing the same component across model versions or checkpoints, mean ablation and path patching
+   as stronger evidence, links between components (head A's output read by head B), and a viewer for the linked
+   objects.
 4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
 5. **Release 0.1 on PyPI.**
