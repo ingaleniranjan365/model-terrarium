@@ -22,7 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="modeltrace", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("trace", "prove"):
-        p = sub.add_parser(name)
+        p = sub.add_parser(name, help="what fired at each layer and what pushed the prediction" if name == "trace"
+                           else "switch features off and compare with random controls")
         p.add_argument("prompt")
         p.add_argument("--preset", default="gpt2-small", choices=sorted(core.PRESETS) + ["tiny"],
                        help="model and SAEs (tiny: a random model with no download, for trying the commands)")
@@ -30,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--target", help="the next token to explain (default: the model's top prediction)")
         p.add_argument("--top", type=int, default=8, help="features per layer (trace) or in total (prove)")
         p.add_argument("--offline", action="store_true", help="no Neuronpedia labels except cached ones")
+    sub.add_parser("links", help="store what drove answers across many prompts, and query it (modeltrace links --help)")
     sub.choices["trace"].add_argument("--otlp", help="also send the trace to this OTLP endpoint, e.g. http://localhost:4318")
     sub.choices["trace"].add_argument("--timings", default="auto",
                                       help="layer timings JSON from experiments/time_layers.py for estimated span lengths "

@@ -2,78 +2,124 @@
 
 ![GPT-2 small, every layer and every attention head, real activations](media/gpt2-every-layer.gif)
 
-*GPT-2 small reading "When Mary and John went to the store, John gave a drink to". Each column is one of its 12 layers: the 12 small squares are that layer's 12 attention heads (who each token looks at), the amber band is its MLP neurons firing, and the bottom band is the residual stream. On the right, its answer: " Mary", 68%. Real activations, drawn by [experiments/render_every_layer.py](experiments/render_every_layer.py) from [experiments/export_walkthrough_ioi.py](experiments/export_walkthrough_ioi.py). Full-size still: [media/gpt2-every-layer.png](media/gpt2-every-layer.png).*
+*GPT-2 small reading "When Mary and John went to the store, John gave a drink to". Each column is one of its 12 layers:
+the 12 small squares are that layer's attention heads, the amber band is its MLP neurons firing, and the bottom band
+is the residual stream. On the right, its answer: " Mary", 68%. Real activations
+([render_every_layer.py](experiments/render_every_layer.py)).*
 
-Observability for what happens inside a language model: for each prompt, a trace of the readable features that fired
-at each layer, sent as OpenTelemetry spans, so Jaeger or Grafana can show a forward pass like a request. And a causal
-check of what actually mattered.
+**Observability for what happens inside a language model.** For each prompt, modeltrace records which readable
+features fired at each layer and how hard each one pushed the model toward its answer. It then checks the
+explanation by switching those parts off, against random controls. The result goes out as OpenTelemetry spans, so
+Jaeger or Grafana can show a forward pass like a request, and into a store you can query across many prompts.
 
-Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse autoencoders, on a laptop CPU.
+It runs on a laptop CPU, on GPT-2 small with its open sparse autoencoders. Status: early, started 23 Dec 2026.
 
-## What it does
+## Try it in a minute, with no download
 
-- **Trace.** It runs the prompt once and reads the residual stream at each layer. It splits that into
-  sparse-autoencoder (SAE) features and ranks them two ways:
-  - **activation:** how strongly each feature fired;
-  - **attribution:** how much it pushed the model towards its prediction.
-
-  Each feature gets Neuronpedia's description, marked as a hypothesis.
-- **Prove.** It switches the top features off, reruns the prompt, and measures how far the prediction drops. As a
-  control, it does the same with as many random active features. A feature only counts as an explanation when
-  removing it does clearly more damage than the control.
-- **Export.** One OpenTelemetry trace per prompt: a root span for the forward pass and a child span per layer. Each
-  layer span carries its features as typed, searchable attributes (`modeltrace.feature.<rank>.id`, `.activation`,
-  `.attribution`, `.label`, ranked by push; `modeltrace.top_feature.*`; `modeltrace.attribution_sum`;
-  `modeltrace.unexplained_variance`) and as one event per feature, so Jaeger or Grafana can search and filter on the
-  numbers. Span lengths are estimates, not measured per request: give `to_otel` a `timings` file from
-  [experiments/time_layers.py](experiments/time_layers.py) (mean per-layer CPU time over 100 prompts) and each layer
-  span lasts that layer's benchmark mean, tagged `modeltrace.timing = "estimated"` with a `modeltrace.timing_source`
-  saying where the numbers came from. The CLI picks the file up from `$MODELTRACE_TIMINGS` or
-  `~/.modeltrace/layer_timings.json`. Without one (or with `--timings none`) every layer gets 1 ms, tagged
-  `"synthetic"`: order is real, lengths are not. Pass a W3C `traceparent` (or an OpenTelemetry context) as `parent` to put the model's spans under an
-  application's request span. Or JSON.
-- **Link store (`modeltrace links`).** Records many prompts into one SQLite file as linked objects: each run's answer,
-  every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from
-  the predicting token), and ablation evidence for the top heads and neurons against random controls from the same
-  layer. Ablation is zeroing by default, or mean ablation over reference prompts (`means=links.means_from(model,
-  prompts)`), which is fairer to early components: see
-  [why head 0.9 looked decisive and wasn't](docs/reports/2026-12-28-ioi-head-0-9.md). Then you
-  can ask questions that span prompts: which heads decided the answer most often, every run where head 9.9 mattered,
-  one run as a linked view (or as an OpenTelemetry trace). `modeltrace links view` writes the store as one static
-  HTML page, with the data embedded and nothing fetched: components ranked across runs (how often each was a top push,
-  its mean push, how often the switch-off proof held), every run where one component mattered (its push, the token it
-  read most, the drop when switched off next to the random controls), and one run's prompt, top components and answer
-  as a diagram. It is a first version: pushes are first-order estimates, ablation is one component at a time, and it
-  does not yet compare runs over time or across models.
+The `tiny` preset is a small random model with random sparse autoencoders, so every command runs anywhere. Its
+numbers mean nothing; it's for trying the commands.
 
 ```bash
-uv sync
-uv run modeltrace trace "The Eiffel Tower is in the city of"
-uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5
-uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger, Grafana...
-uv run modeltrace links record "When Mary and John went to the store, John gave a drink to" --wrong " John" --db runs.sqlite
-uv run modeltrace links batch prompts.tsv --db runs.sqlite      # one prompt per line, optional tab-separated answer and wrong token
-uv run modeltrace links top --db runs.sqlite                     # heads that decided the answer most often
-uv run modeltrace links component "head 9.9" --db runs.sqlite    # every run where it mattered
-uv run modeltrace links view --db runs.sqlite --out viewer.html  # one static page to browse the store
+git clone https://github.com/ingaleniranjan365/modeltrace && cd modeltrace
+uv sync                                                                    # Python 3.11 or 3.12
+uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --offline
+uv run modeltrace prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
 ```
 
-Models and SAEs download from Hugging Face on first use: GPT-2 small and `gpt2-small-res-jb`, about 2 GB. A
-`gemma-2-2b` preset uses Google DeepMind's Gemma Scope SAEs.
+## On a real model
+
+The first run downloads GPT-2 small and its sparse autoencoders (`gpt2-small-res-jb`), about 2 GB, from Hugging Face.
+
+```bash
+uv run modeltrace trace "The Eiffel Tower is in the city of"            # what fired, layer by layer, and what pushed
+uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5    # switch the top features off: does it drop?
+uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger or Grafana
+uv run modeltrace links batch prompts.tsv --db runs.sqlite --means-from refs.txt   # many prompts, one store
+uv run modeltrace links view --db runs.sqlite --out viewer.html                    # browse it as one page
+```
+
+More: [running locally](docs/RUNNING.md), including Intel Macs, and [every command and option](docs/CLI.md).
+
+## What you get
+
+**1. A trace.** For one answer, at every layer, which features fired and how hard each one pushed toward the answer.
+Here GPT-2 small says " London" for the Eiffel Tower, narrowly over " Paris". The features doing the pushing are
+generic "a city goes here" features, not Paris-specific ones.
+
+![Per layer, how hard the features pushed toward " London"](docs/media/trace-eiffel.png)
+
+**2. A proof.** Explanations are hypotheses until an intervention backs them. `prove` switches the top features off
+for real, reruns the prompt, and does the same with random active features as a control. Above, switching off the
+five marked features drops " London" from 0.081 to 0.007, and " Paris" becomes the top answer. Switching off random
+features made " London" rise slightly.
+
+**3. Head and neuron scores.** The same push, for the model's own parts: all 144 attention heads and every MLP
+neuron. On 32 name-swap prompts, the heads that matter are the circuit a 2022 paper found by hand
+([Wang et al.](https://arxiv.org/abs/2211.00593)).
+
+![Which of GPT-2 small's 144 heads matter, mean-ablated](docs/media/ioi-heads.png)
+
+**4. OpenTelemetry.** One trace per prompt: a root span for the forward pass and a span per layer, with each layer's
+features as typed, searchable tags. Span lengths are estimates from a benchmark, or a flat 1 ms, and are tagged as
+such. Pass a W3C `traceparent` to put the model's spans under your application's request span.
+
+![The trace as OpenTelemetry spans, laid out like Jaeger](docs/media/otel-trace.png)
+
+**5. A link store, with a viewer.** `modeltrace links` records many prompts into one SQLite file as linked objects:
+runs, heads, neurons and features, with the evidence for each link. Ask questions across prompts: which heads
+decided the answer most often, or every run where head 9.9 mattered. `links view` writes the store as one static
+HTML page.
+
+![The link store viewer: heads ranked across 32 runs, and how often the switch-off proof held](docs/media/viewer.png)
+
+![One run in the viewer: the prompt, what each head read, the top heads and neurons, and the answer](docs/media/viewer-run.png)
+
+## How it works
+
+![The prompt runs once; hooks read each layer; SAEs split it into features; one backward pass gives every part a push; four outputs](docs/media/architecture.svg)
+
+New to interpretability? [docs/CONCEPTS.md](docs/CONCEPTS.md) explains features, sparse autoencoders, push, proof
+and the rest for engineers who already read distributed traces.
+
+## What it has found so far
+
+- **GPT-2 small says London for the Eiffel Tower because a generic city prior wins.** Removing the "city goes here"
+  features makes Paris the top answer ([results, 23 Dec](RESULTS.md#23-dec-2026-first-traces-on-gpt-2-small)).
+- **The indirect-object circuit, recovered by patching,** matches the published one
+  ([results](RESULTS.md#23-dec-2026-evening-the-indirect-object-circuit-by-patching)).
+- **A surprise that turned out to be the method.** Zeroing made a layer-0 head look decisive; mean ablation showed
+  it isn't, and brought back the paper's circuit. The link store now uses mean ablation and same-layer controls
+  ([report](docs/reports/2026-12-28-ioi-head-0-9.md)).
+- **Four results on how models learn, reproduced on a laptop CPU:** superposition, induction heads forming in a
+  phase change, grokking, and smaller circuits in weight-sparse models
+  ([results, 27 Dec](RESULTS.md#27-dec-2026-reproductions-of-how-models-learn)).
+
+Everything is dated in [RESULTS.md](RESULTS.md), including what didn't work. Longer write-ups are in
+[docs/reports/](docs/reports/README.md).
+
+## Docs
+
+| | |
+|---|---|
+| [Concepts](docs/CONCEPTS.md) | what a trace shows: features, SAEs, push, proof, heads and neurons, the link store, OpenTelemetry |
+| [Running locally](docs/RUNNING.md) | install, the tiny preset, real models, Intel Macs, experiments, tests |
+| [CLI](docs/CLI.md) | every command and option |
+| [Reports](docs/reports/README.md) | one question each, with method, numbers and limits |
+| [Results](RESULTS.md) | the dated log of every run |
+| [Roadmap](docs/ROADMAP.md) | what exists, what's next |
+| [Video](docs/media/README.md) | a short narrated explainer |
 
 ## Principles
 
 These carry over from [prodproxy](https://github.com/ingaleniranjan365/prodproxy) and
 [otel-attach](https://github.com/ingaleniranjan365/otel-attach):
 
-- **Read-only by default.** Hooks only read. Switching features off happens only in `prove`, and the result says so.
+- **Read-only by default.** Hooks only read. Switching parts off happens only in `prove` and the link store's
+  proofs, and the result says so.
 - **Prove, don't assert.** An explanation counts when an intervention backs it, compared with a random control.
-- **Honest labels.** Feature names are hypotheses, and every result reports how much of each layer the SAE fails to
+- **Honest labels.** Feature names are hypotheses, and every trace reports how much of each layer the SAE fails to
   explain (`unexplained_variance`).
 - **Runs on a laptop.** Small open models, CPU only.
-
-New to interpretability? [docs/CONCEPTS.md](docs/CONCEPTS.md) explains what a trace shows, for engineers. Plans: [docs/ROADMAP.md](docs/ROADMAP.md). Reports on
-specific questions: [docs/reports/](docs/reports/).
 
 ## Where it's going
 

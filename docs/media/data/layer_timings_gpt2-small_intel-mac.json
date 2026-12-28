@@ -1,0 +1,94 @@
+{
+  "model": "gpt2-small",
+  "machine": "x86_64",
+  "torch": "2.2.2",
+  "device": "cpu",
+  "n_prompts": 100,
+  "tokens_per_prompt": 6.9,
+  "layers": [
+    {
+      "layer": 0,
+      "mean_ms": 5.4413,
+      "p50_ms": 5.4001,
+      "p95_ms": 6.9754
+    },
+    {
+      "layer": 1,
+      "mean_ms": 5.2386,
+      "p50_ms": 5.1265,
+      "p95_ms": 6.9799
+    },
+    {
+      "layer": 2,
+      "mean_ms": 5.2393,
+      "p50_ms": 5.1259,
+      "p95_ms": 6.9715
+    },
+    {
+      "layer": 3,
+      "mean_ms": 5.3242,
+      "p50_ms": 5.2169,
+      "p95_ms": 7.0079
+    },
+    {
+      "layer": 4,
+      "mean_ms": 5.1741,
+      "p50_ms": 5.1455,
+      "p95_ms": 6.4621
+    },
+    {
+      "layer": 5,
+      "mean_ms": 5.1825,
+      "p50_ms": 5.0476,
+      "p95_ms": 6.6331
+    },
+    {
+      "layer": 6,
+      "mean_ms": 5.136,
+      "p50_ms": 5.0475,
+      "p95_ms": 6.6051
+    },
+    {
+      "layer": 7,
+      "mean_ms": 5.1047,
+      "p50_ms": 5.06,
+      "p95_ms": 6.4661
+    },
+    {
+      "layer": 8,
+      "mean_ms": 5.0221,
+      "p50_ms": 4.9539,
+      "p95_ms": 6.2409
+    },
+    {
+      "layer": 9,
+      "mean_ms": 5.2473,
+      "p50_ms": 4.9706,
+      "p95_ms": 6.6686
+    },
+    {
+      "layer": 10,
+      "mean_ms": 5.0652,
+      "p50_ms": 5.0697,
+      "p95_ms": 6.099
+    },
+    {
+      "layer": 11,
+      "mean_ms": 5.0928,
+      "p50_ms": 5.035,
+      "p95_ms": 6.4886
+    }
+  ],
+  "embed": {
+    "mean_ms": 0.4709,
+    "p50_ms": 0.441,
+    "p95_ms": 0.6877
+  },
+  "unembed": {
+    "mean_ms": 14.5254,
+    "p50_ms": 14.1739,
+    "p95_ms": 18.0963
+  },
+  "total_ms": 77.2644,
+  "source": "benchmark mean over 100 prompts, gpt2-small, x86_64 CPU"
+}

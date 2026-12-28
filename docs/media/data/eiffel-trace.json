@@ -1,0 +1,1061 @@
+{
+ "meta": {
+  "preset": "gpt2-small",
+  "torch": "2.2.2",
+  "machine": "x86_64",
+  "python": "3.11.11",
+  "load_seconds": 896.0
+ },
+ "source": "experiments/first_traces.py, run 23 Dec 2026 on an Intel Mac CPU",
+ "result": {
+  "prompt": "The Eiffel Tower is in the city of",
+  "expected": " Paris",
+  "predicted": " London",
+  "prediction": [
+   [
+    " London",
+    0.0805
+   ],
+   [
+    " Paris",
+    0.0687
+   ],
+   [
+    " Amsterdam",
+    0.0314
+   ],
+   [
+    " New",
+    0.0258
+   ],
+   [
+    " Berlin",
+    0.0248
+   ]
+  ],
+  "trace": {
+   "prompt": "The Eiffel Tower is in the city of",
+   "tokens": [
+    "<|endoftext|>",
+    "The",
+    " E",
+    "iff",
+    "el",
+    " Tower",
+    " is",
+    " in",
+    " the",
+    " city",
+    " of"
+   ],
+   "prediction": [
+    [
+     " London",
+     0.0805
+    ],
+    [
+     " Paris",
+     0.0687
+    ],
+    [
+     " Amsterdam",
+     0.0314
+    ],
+    [
+     " New",
+     0.0258
+    ],
+    [
+     " Berlin",
+     0.0248
+    ]
+   ],
+   "target": " London",
+   "note": "feature labels are Neuronpedia's generated explanations: hypotheses until `prove` tests them",
+   "layers": [
+    {
+     "layer": 0,
+     "hook": "blocks.0.hook_resid_pre",
+     "active": 13,
+     "unexplained_variance": 0.0005,
+     "features": [
+      {
+       "layer": 0,
+       "id": 20259,
+       "activation": 2.1329,
+       "attribution": -0.3329,
+       "label": "mention of health-related topics, particularly regarding blood pressure and circulation in the brain"
+      },
+      {
+       "layer": 0,
+       "id": 15603,
+       "activation": 0.513,
+       "attribution": 0.0478,
+       "label": "names related to a specific company or design firm"
+      },
+      {
+       "layer": 0,
+       "id": 16488,
+       "activation": 0.1097,
+       "attribution": -0.0319,
+       "label": "text related to medical procedures or investigations"
+      },
+      {
+       "layer": 0,
+       "id": 18458,
+       "activation": 0.2241,
+       "attribution": 0.0244,
+       "label": "words related to fires and celebrations"
+      },
+      {
+       "layer": 0,
+       "id": 24182,
+       "activation": 0.3515,
+       "attribution": 0.023,
+       "label": "technical or programming-related terms"
+      },
+      {
+       "layer": 0,
+       "id": 7550,
+       "activation": 0.1679,
+       "attribution": 0.02,
+       "label": "names of specific individuals or locations"
+      },
+      {
+       "layer": 0,
+       "id": 20998,
+       "activation": 0.2196,
+       "attribution": 0.0137,
+       "label": "phrases related to technology and scientific terms"
+      },
+      {
+       "layer": 0,
+       "id": 23457,
+       "activation": 0.1225,
+       "attribution": 0.0095,
+       "label": "technical jargon and terms related to procedures and processes"
+      },
+      {
+       "layer": 0,
+       "id": 19064,
+       "activation": 0.6424,
+       "attribution": 0.002,
+       "label": "mentions of political and military actions, particularly related to strikes and attacks"
+      }
+     ]
+    },
+    {
+     "layer": 1,
+     "hook": "blocks.1.hook_resid_pre",
+     "active": 10,
+     "unexplained_variance": 0.0071,
+     "features": [
+      {
+       "layer": 1,
+       "id": 10480,
+       "activation": 25.4162,
+       "attribution": -0.1886,
+       "label": "keywords related to specific geographical locations or political entities"
+      },
+      {
+       "layer": 1,
+       "id": 12915,
+       "activation": 0.6531,
+       "attribution": 0.0182,
+       "label": "names of universities, focusing on universities located in different states or regions"
+      },
+      {
+       "layer": 1,
+       "id": 17359,
+       "activation": 1.2472,
+       "attribution": -0.0144,
+       "label": "phrases related to taking control or responsibility"
+      },
+      {
+       "layer": 1,
+       "id": 10652,
+       "activation": 1.025,
+       "attribution": 0.0142,
+       "label": "phrases related to time and events"
+      },
+      {
+       "layer": 1,
+       "id": 608,
+       "activation": 0.4374,
+       "attribution": 0.0121,
+       "label": "references to real estate developments and construction projects in urban areas"
+      },
+      {
+       "layer": 1,
+       "id": 20217,
+       "activation": 1.3879,
+       "attribution": 0.0082,
+       "label": "news-related information like countries, organizations, events, and political figures"
+      },
+      {
+       "layer": 1,
+       "id": 4581,
+       "activation": 0.2217,
+       "attribution": 0.0077,
+       "label": "names of cities"
+      },
+      {
+       "layer": 1,
+       "id": 20408,
+       "activation": 0.1536,
+       "attribution": -0.0018,
+       "label": "phrases referring to specific events or historical facts"
+      },
+      {
+       "layer": 1,
+       "id": 4878,
+       "activation": 0.4205,
+       "attribution": 0.0005,
+       "label": "address-related information, such as \"address,\" \"looking address,\" and \"zip code.\""
+      }
+     ]
+    },
+    {
+     "layer": 2,
+     "hook": "blocks.2.hook_resid_pre",
+     "active": 13,
+     "unexplained_variance": 0.0096,
+     "features": [
+      {
+       "layer": 2,
+       "id": 13293,
+       "activation": 23.0144,
+       "attribution": -0.4824,
+       "label": "phrases related to political or governmental events"
+      },
+      {
+       "layer": 2,
+       "id": 24214,
+       "activation": 3.376,
+       "attribution": 0.0825,
+       "label": "universities and colleges names"
+      },
+      {
+       "layer": 2,
+       "id": 9715,
+       "activation": 1.7802,
+       "attribution": -0.0559,
+       "label": "phrases related to comparison or belonging"
+      },
+      {
+       "layer": 2,
+       "id": 14608,
+       "activation": 2.0122,
+       "attribution": -0.0341,
+       "label": "locations or geographical references"
+      },
+      {
+       "layer": 2,
+       "id": 14370,
+       "activation": 0.6143,
+       "attribution": 0.0247,
+       "label": "references to specific locations or events, especially with dates"
+      },
+      {
+       "layer": 2,
+       "id": 14550,
+       "activation": 1.3766,
+       "attribution": 0.0187,
+       "label": "phrases related to political events and developments"
+      },
+      {
+       "layer": 2,
+       "id": 22699,
+       "activation": 1.0803,
+       "attribution": -0.0161,
+       "label": "mentions of specific groups of people or entities"
+      },
+      {
+       "layer": 2,
+       "id": 20213,
+       "activation": 0.3144,
+       "attribution": -0.0102,
+       "label": "phrases or clauses containing a specific preposition or conjunction"
+      },
+      {
+       "layer": 2,
+       "id": 18204,
+       "activation": 0.5006,
+       "attribution": 0.0087,
+       "label": "Text snippets related to administrative or formal content like authorship, publications, and events"
+      }
+     ]
+    },
+    {
+     "layer": 3,
+     "hook": "blocks.3.hook_resid_pre",
+     "active": 26,
+     "unexplained_variance": 0.0187,
+     "features": [
+      {
+       "layer": 3,
+       "id": 639,
+       "activation": 12.3337,
+       "attribution": -0.5384,
+       "label": "dates in history"
+      },
+      {
+       "layer": 3,
+       "id": 17963,
+       "activation": 3.0492,
+       "attribution": -0.3897,
+       "label": "terms related to power dynamics, conflicts, and opposition"
+      },
+      {
+       "layer": 3,
+       "id": 7580,
+       "activation": 14.7432,
+       "attribution": 0.3887,
+       "label": "references to specific locations or cities"
+      },
+      {
+       "layer": 3,
+       "id": 467,
+       "activation": 2.2024,
+       "attribution": -0.223,
+       "label": "technical terms or words related to computer systems and networks"
+      },
+      {
+       "layer": 3,
+       "id": 8521,
+       "activation": 1.5313,
+       "attribution": -0.2161,
+       "label": "mentions of legal or political terms and phrases"
+      },
+      {
+       "layer": 3,
+       "id": 15585,
+       "activation": 1.5318,
+       "attribution": -0.1689,
+       "label": "phrases related to physical actions and locations"
+      },
+      {
+       "layer": 3,
+       "id": 13661,
+       "activation": 1.6697,
+       "attribution": -0.121,
+       "label": "prepositional phrases beginning with 'of' followed by an object"
+      },
+      {
+       "layer": 3,
+       "id": 11617,
+       "activation": 0.6522,
+       "attribution": -0.0649,
+       "label": "names of countries"
+      },
+      {
+       "layer": 3,
+       "id": 3295,
+       "activation": 2.2222,
+       "attribution": 0.0297,
+       "label": "phrases related to the concept of 'passing' such as the passing of time, the passing of individuals, or the passing of information"
+      }
+     ]
+    },
+    {
+     "layer": 4,
+     "hook": "blocks.4.hook_resid_pre",
+     "active": 28,
+     "unexplained_variance": 0.0225,
+     "features": [
+      {
+       "layer": 4,
+       "id": 1102,
+       "activation": 19.7846,
+       "attribution": 0.6951,
+       "label": "places or locations"
+      },
+      {
+       "layer": 4,
+       "id": 2418,
+       "activation": 7.9781,
+       "attribution": -0.4928,
+       "label": "prepositional phrases starting with 'of'"
+      },
+      {
+       "layer": 4,
+       "id": 19299,
+       "activation": 2.3557,
+       "attribution": -0.3007,
+       "label": "reasons or justifications for various actions or situations"
+      },
+      {
+       "layer": 4,
+       "id": 3567,
+       "activation": 2.45,
+       "attribution": -0.2733,
+       "label": "prepositions followed by verbs related to actions or processes"
+      },
+      {
+       "layer": 4,
+       "id": 3687,
+       "activation": 3.4078,
+       "attribution": -0.211,
+       "label": "locations and landmarks"
+      },
+      {
+       "layer": 4,
+       "id": 20103,
+       "activation": 7.3102,
+       "attribution": 0.1937,
+       "label": "the names of various cities"
+      },
+      {
+       "layer": 4,
+       "id": 18839,
+       "activation": 2.0978,
+       "attribution": -0.1326,
+       "label": "numeric ranges or lists"
+      },
+      {
+       "layer": 4,
+       "id": 6171,
+       "activation": 1.1028,
+       "attribution": -0.0694,
+       "label": "terms related to government actions and policies"
+      },
+      {
+       "layer": 4,
+       "id": 13417,
+       "activation": 2.1575,
+       "attribution": 0.0126,
+       "label": "phrases related to control or power dynamics, specifically involving the concept of placing control or responsibility in someone's hands"
+      },
+      {
+       "layer": 4,
+       "id": 22920,
+       "activation": 3.8301,
+       "attribution": 0.0071,
+       "label": "phrases related to creating or shaping a world or environment"
+      }
+     ]
+    },
+    {
+     "layer": 5,
+     "hook": "blocks.5.hook_resid_pre",
+     "active": 29,
+     "unexplained_variance": 0.0345,
+     "features": [
+      {
+       "layer": 5,
+       "id": 16728,
+       "activation": 12.4495,
+       "attribution": 0.9361,
+       "label": "mentions of specific cities followed by government-related text"
+      },
+      {
+       "layer": 5,
+       "id": 14236,
+       "activation": 5.7305,
+       "attribution": -0.7433,
+       "label": "phrases related to destruction or conflict"
+      },
+      {
+       "layer": 5,
+       "id": 17012,
+       "activation": 22.462,
+       "attribution": 0.4475,
+       "label": "locations or places indicated by the word 'town'"
+      },
+      {
+       "layer": 5,
+       "id": 2011,
+       "activation": 3.3242,
+       "attribution": -0.4471,
+       "label": "topics related to urban development and changes in infrastructure"
+      },
+      {
+       "layer": 5,
+       "id": 4462,
+       "activation": 8.1624,
+       "attribution": 0.3495,
+       "label": "references to specific cities or locations"
+      },
+      {
+       "layer": 5,
+       "id": 14411,
+       "activation": 1.1479,
+       "attribution": -0.1968,
+       "label": "references to economic concepts or business-related terms"
+      },
+      {
+       "layer": 5,
+       "id": 16625,
+       "activation": 1.8341,
+       "attribution": -0.178,
+       "label": "phrases related to laws and legal contexts, specifically regarding state and federal laws"
+      },
+      {
+       "layer": 5,
+       "id": 155,
+       "activation": 1.4118,
+       "attribution": -0.1708,
+       "label": "locations and settings mentioned in a text"
+      },
+      {
+       "layer": 5,
+       "id": 21667,
+       "activation": 4.9108,
+       "attribution": -0.1026,
+       "label": "references to different fictional or real-life worlds"
+      },
+      {
+       "layer": 5,
+       "id": 22472,
+       "activation": 2.5939,
+       "attribution": 0.0235,
+       "label": "prepositional phrases starting with \"in the\" that refer to a significant scope or scale"
+      }
+     ]
+    },
+    {
+     "layer": 6,
+     "hook": "blocks.6.hook_resid_pre",
+     "active": 40,
+     "unexplained_variance": 0.0429,
+     "features": [
+      {
+       "layer": 6,
+       "id": 10688,
+       "activation": 9.8272,
+       "attribution": 0.728,
+       "label": "phrases related to specific cities"
+      },
+      {
+       "layer": 6,
+       "id": 4653,
+       "activation": 15.3102,
+       "attribution": 0.4554,
+       "label": "phrases related to specific cities or locations"
+      },
+      {
+       "layer": 6,
+       "id": 19308,
+       "activation": 6.4,
+       "attribution": 0.3893,
+       "label": "mentions of specific groups of people, particularly citizens of different places"
+      },
+      {
+       "layer": 6,
+       "id": 19740,
+       "activation": 2.109,
+       "attribution": -0.2324,
+       "label": "phrases related to progress or improvements in a particular situation over time"
+      },
+      {
+       "layer": 6,
+       "id": 2640,
+       "activation": 3.5671,
+       "attribution": -0.2125,
+       "label": "instances where the concept of pushing boundaries or limits is mentioned"
+      },
+      {
+       "layer": 6,
+       "id": 23518,
+       "activation": 4.3429,
+       "attribution": 0.2109,
+       "label": "references to various government entities and actions"
+      },
+      {
+       "layer": 6,
+       "id": 23227,
+       "activation": 1.6962,
+       "attribution": -0.1834,
+       "label": "proper nouns or names"
+      },
+      {
+       "layer": 6,
+       "id": 21663,
+       "activation": 1.827,
+       "attribution": -0.1682,
+       "label": "technical terms and specific names related to different fields like sports, technology, and entertainment"
+      },
+      {
+       "layer": 6,
+       "id": 20717,
+       "activation": 2.4272,
+       "attribution": -0.0957,
+       "label": "the phrase \"Land of\" followed by various proper nouns"
+      },
+      {
+       "layer": 6,
+       "id": 14815,
+       "activation": 6.0228,
+       "attribution": -0.0923,
+       "label": "words related to broad abstract concepts or themes such as \"world of fantasy\" or \"world of professional wrestling\""
+      },
+      {
+       "layer": 6,
+       "id": 14344,
+       "activation": 28.83,
+       "attribution": 0.0719,
+       "label": "locations or places"
+      }
+     ]
+    },
+    {
+     "layer": 7,
+     "hook": "blocks.7.hook_resid_pre",
+     "active": 41,
+     "unexplained_variance": 0.0373,
+     "features": [
+      {
+       "layer": 7,
+       "id": 22064,
+       "activation": 30.3995,
+       "attribution": 2.2661,
+       "label": "phrases related to specific cities or locations"
+      },
+      {
+       "layer": 7,
+       "id": 9621,
+       "activation": 5.9765,
+       "attribution": -0.4257,
+       "label": "proper nouns or names specifically related to entities or individuals"
+      },
+      {
+       "layer": 7,
+       "id": 13219,
+       "activation": 28.8423,
+       "attribution": -0.2797,
+       "label": "the names of different towns or cities"
+      },
+      {
+       "layer": 7,
+       "id": 5833,
+       "activation": 3.6366,
+       "attribution": 0.2432,
+       "label": "mentions of political leaders, mayors, governors, and their associated locations or titles"
+      },
+      {
+       "layer": 7,
+       "id": 5344,
+       "activation": 4.1967,
+       "attribution": -0.1992,
+       "label": "prepositions indicating location or possession"
+      },
+      {
+       "layer": 7,
+       "id": 18372,
+       "activation": 3.2713,
+       "attribution": -0.1827,
+       "label": "references to data collection or specific years and events"
+      },
+      {
+       "layer": 7,
+       "id": 20757,
+       "activation": 2.0462,
+       "attribution": 0.1654,
+       "label": "specific geographical locations within a larger region"
+      },
+      {
+       "layer": 7,
+       "id": 13533,
+       "activation": 2.5767,
+       "attribution": 0.1614,
+       "label": "references to geographical locations, specifically bodies of water like the Gulf of Mexico"
+      },
+      {
+       "layer": 7,
+       "id": 11229,
+       "activation": 4.7049,
+       "attribution": -0.1448,
+       "label": "locations or addresses"
+      },
+      {
+       "layer": 7,
+       "id": 10529,
+       "activation": 4.8577,
+       "attribution": -0.0107,
+       "label": "phrases related to fantasy worlds"
+      }
+     ]
+    },
+    {
+     "layer": 8,
+     "hook": "blocks.8.hook_resid_pre",
+     "active": 42,
+     "unexplained_variance": 0.0424,
+     "features": [
+      {
+       "layer": 8,
+       "id": 11149,
+       "activation": 30.1315,
+       "attribution": 1.9367,
+       "label": "phrases related to specific cities"
+      },
+      {
+       "layer": 8,
+       "id": 5856,
+       "activation": 34.1087,
+       "attribution": -1.0642,
+       "label": "locations or places"
+      },
+      {
+       "layer": 8,
+       "id": 2194,
+       "activation": 9.5313,
+       "attribution": 0.5143,
+       "label": "words related to governments or governmental actions"
+      },
+      {
+       "layer": 8,
+       "id": 18994,
+       "activation": 2.6934,
+       "attribution": 0.1152,
+       "label": "phrases related to locations, particularly the Gulf of Mexico"
+      },
+      {
+       "layer": 8,
+       "id": 17465,
+       "activation": 1.326,
+       "attribution": 0.1126,
+       "label": "references to locations, particularly those to the south of a specified area"
+      },
+      {
+       "layer": 8,
+       "id": 19794,
+       "activation": 2.2413,
+       "attribution": -0.091,
+       "label": "phrases related to limits or boundaries"
+      },
+      {
+       "layer": 8,
+       "id": 8628,
+       "activation": 0.7521,
+       "attribution": 0.0861,
+       "label": "cities and locations"
+      },
+      {
+       "layer": 8,
+       "id": 15820,
+       "activation": 1.3954,
+       "attribution": 0.085,
+       "label": "geographic locations, with a focus on regions such as North, West, Central, East, and South"
+      },
+      {
+       "layer": 8,
+       "id": 21062,
+       "activation": 5.4374,
+       "attribution": -0.068,
+       "label": "place names"
+      },
+      {
+       "layer": 8,
+       "id": 22852,
+       "activation": 3.6236,
+       "attribution": -0.0481,
+       "label": "URLs"
+      },
+      {
+       "layer": 8,
+       "id": 1288,
+       "activation": 3.4975,
+       "attribution": 0.0223,
+       "label": "phrases that describe or mention different realms, environments, or fields"
+      }
+     ]
+    },
+    {
+     "layer": 9,
+     "hook": "blocks.9.hook_resid_pre",
+     "active": 40,
+     "unexplained_variance": 0.0503,
+     "features": [
+      {
+       "layer": 9,
+       "id": 21252,
+       "activation": 33.1864,
+       "attribution": 1.9981,
+       "label": "mentions of specific cities and locations within documents"
+      },
+      {
+       "layer": 9,
+       "id": 12355,
+       "activation": 33.3267,
+       "attribution": -0.9516,
+       "label": "town names"
+      },
+      {
+       "layer": 9,
+       "id": 18662,
+       "activation": 4.563,
+       "attribution": 0.3821,
+       "label": "mentions of capital cities, typically followed by a comma and the city name."
+      },
+      {
+       "layer": 9,
+       "id": 13371,
+       "activation": 2.7897,
+       "attribution": 0.22,
+       "label": "locations within cities or towns"
+      },
+      {
+       "layer": 9,
+       "id": 6846,
+       "activation": 3.1101,
+       "attribution": 0.1336,
+       "label": "phrases referring to \"people of\" or \"citizens of\" specific countries, regions, or cities."
+      },
+      {
+       "layer": 9,
+       "id": 17403,
+       "activation": 1.776,
+       "attribution": 0.1251,
+       "label": "security- and defense-related terms and organizations"
+      },
+      {
+       "layer": 9,
+       "id": 13640,
+       "activation": 6.346,
+       "attribution": -0.1236,
+       "label": "phrases related to specific locations or nations"
+      },
+      {
+       "layer": 9,
+       "id": 1083,
+       "activation": 1.9299,
+       "attribution": 0.1234,
+       "label": "locations described by cardinal directions, specifically \"east of.\""
+      },
+      {
+       "layer": 9,
+       "id": 17991,
+       "activation": 4.9768,
+       "attribution": -0.048,
+       "label": "dates and locations mentioned in texts"
+      },
+      {
+       "layer": 9,
+       "id": 18069,
+       "activation": 5.3141,
+       "attribution": -0.0363,
+       "label": "terms related to different worlds or domains such as politics, entertainment, education, and sports"
+      },
+      {
+       "layer": 9,
+       "id": 2412,
+       "activation": 4.7855,
+       "attribution": 0.0332,
+       "label": "locations or geographical information"
+      }
+     ]
+    },
+    {
+     "layer": 10,
+     "hook": "blocks.10.hook_resid_pre",
+     "active": 28,
+     "unexplained_variance": 0.0548,
+     "features": [
+      {
+       "layer": 10,
+       "id": 14031,
+       "activation": 31.7756,
+       "attribution": 1.8464,
+       "label": "references to different cities"
+      },
+      {
+       "layer": 10,
+       "id": 1944,
+       "activation": 36.451,
+       "attribution": -1.2354,
+       "label": "locations or places within a town"
+      },
+      {
+       "layer": 10,
+       "id": 22278,
+       "activation": 7.4117,
+       "attribution": 0.3919,
+       "label": "locations within cities"
+      },
+      {
+       "layer": 10,
+       "id": 4877,
+       "activation": 4.9063,
+       "attribution": 0.3743,
+       "label": "major cities around the world and tech hubs"
+      },
+      {
+       "layer": 10,
+       "id": 15442,
+       "activation": 4.7154,
+       "attribution": -0.1296,
+       "label": "phrases related to the concept of a specific location or place, especially emphasizing its qualities or characteristics"
+      },
+      {
+       "layer": 10,
+       "id": 10500,
+       "activation": 3.8047,
+       "attribution": -0.129,
+       "label": "locations or directions"
+      },
+      {
+       "layer": 10,
+       "id": 2654,
+       "activation": 4.4591,
+       "attribution": 0.1228,
+       "label": "locations such as cities or countries"
+      },
+      {
+       "layer": 10,
+       "id": 1716,
+       "activation": 1.7816,
+       "attribution": 0.0701,
+       "label": "phrases related to governmental actions or policies"
+      },
+      {
+       "layer": 10,
+       "id": 3675,
+       "activation": 3.5316,
+       "attribution": 0.0538,
+       "label": "locations"
+      }
+     ]
+    },
+    {
+     "layer": 11,
+     "hook": "blocks.11.hook_resid_pre",
+     "active": 36,
+     "unexplained_variance": 0.0278,
+     "features": [
+      {
+       "layer": 11,
+       "id": 11177,
+       "activation": 42.558,
+       "attribution": 1.9625,
+       "label": "references to specific cities"
+      },
+      {
+       "layer": 11,
+       "id": 11791,
+       "activation": 30.9677,
+       "attribution": -0.6378,
+       "label": "locations mentioned in news articles"
+      },
+      {
+       "layer": 11,
+       "id": 12023,
+       "activation": 9.1331,
+       "attribution": 0.6031,
+       "label": "proper nouns of cities or locations"
+      },
+      {
+       "layer": 11,
+       "id": 23909,
+       "activation": 7.394,
+       "attribution": -0.2133,
+       "label": "names of streets and locations"
+      },
+      {
+       "layer": 11,
+       "id": 6131,
+       "activation": 14.2102,
+       "attribution": -0.1867,
+       "label": "locations and geographical terms"
+      },
+      {
+       "layer": 11,
+       "id": 18364,
+       "activation": 5.05,
+       "attribution": 0.1753,
+       "label": "locations or cities that may be related to travel or events"
+      },
+      {
+       "layer": 11,
+       "id": 21508,
+       "activation": 5.7773,
+       "attribution": -0.1544,
+       "label": "quantitative comparisons of quantities"
+      },
+      {
+       "layer": 11,
+       "id": 5369,
+       "activation": 8.9944,
+       "attribution": 0.1502,
+       "label": "locations or addresses"
+      },
+      {
+       "layer": 11,
+       "id": 1892,
+       "activation": 7.3454,
+       "attribution": 0.1437,
+       "label": "phrases related to urban settings and city activities"
+      },
+      {
+       "layer": 11,
+       "id": 7055,
+       "activation": 6.7124,
+       "attribution": -0.1165,
+       "label": "language related to coding, especially error messaging"
+      }
+     ]
+    }
+   ]
+  },
+  "proof": {
+   "target": " London",
+   "features": [
+    "L7:22064",
+    "L9:21252",
+    "L11:11177",
+    "L8:11149",
+    "L10:14031"
+   ],
+   "probability_before": 0.0805,
+   "probability_after": 0.0074,
+   "top_token_after": " Paris",
+   "drop": 0.0731,
+   "control_drop_mean": -0.0424,
+   "controls": 10,
+   "verdict": "causal: removing these features lowers the prediction much more than removing random ones"
+  },
+  "top_features": [
+   {
+    "layer": 7,
+    "id": 22064,
+    "activation": 30.3995,
+    "attribution": 2.2661,
+    "label": "phrases related to specific cities or locations",
+    "key": "L7:22064"
+   },
+   {
+    "layer": 9,
+    "id": 21252,
+    "activation": 33.1864,
+    "attribution": 1.9981,
+    "label": "mentions of specific cities and locations within documents",
+    "key": "L9:21252"
+   },
+   {
+    "layer": 11,
+    "id": 11177,
+    "activation": 42.558,
+    "attribution": 1.9625,
+    "label": "references to specific cities",
+    "key": "L11:11177"
+   },
+   {
+    "layer": 8,
+    "id": 11149,
+    "activation": 30.1315,
+    "attribution": 1.9367,
+    "label": "phrases related to specific cities",
+    "key": "L8:11149"
+   },
+   {
+    "layer": 10,
+    "id": 14031,
+    "activation": 31.7756,
+    "attribution": 1.8464,
+    "label": "references to different cities",
+    "key": "L10:14031"
+   }
+  ],
+  "seconds": 142.8
+ }
+}

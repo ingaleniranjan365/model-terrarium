@@ -14,6 +14,7 @@ Make what happens inside a language model as easy to inspect as a request in a d
 ## Now
 
 - `trace`: SAE features per layer, ranked by activation and by attribution, with Neuronpedia labels as hypotheses.
+- A `tiny` preset (28 Dec 2026): a random model with random SAEs, so every command and test runs with no download.
 - `prove`: switch features off and compare with random controls.
 - OpenTelemetry export (one span per layer) and JSON.
 - Presets: GPT-2 small (`gpt2-small-res-jb` SAEs) and Gemma 2 2B (Gemma Scope).
@@ -22,20 +23,24 @@ Make what happens inside a language model as easy to inspect as a request in a d
 - `links view` (28 Dec 2026): the link store as one self-contained HTML page: components ranked across runs, every
   run where one mattered, and one run's linked objects as a diagram, with the evidence numbers shown.
 - Mean ablation and same-layer controls in the link store (28 Dec 2026), after zero ablation made a layer-0 head look
-  decisive on IOI ([report](reports/2026-12-28-ioi-head-0-9.md)).
+  decisive on IOI ([report](reports/2026-12-28-ioi-head-0-9.md)); `links batch --means-from` on the command line.
 
 ## Next
 
-1. **First results on GPT-2 small:** known cases (factual recall; the indirect-object task), checked against what the
-   literature reports.
-2. **Patching across prompts** (clean vs corrupted), next to feature ablation.
-3. **Many-prompt views:** feature activity as metrics, with a Grafana dashboard. The link store is the first piece.
-   Still missing: comparing the same component across model versions or checkpoints, path patching to separate a
-   component's direct and indirect effects, and links between components (head A's output read by head B). The viewer for the linked
-   objects is done (`links view`).
+1. **Path patching** to separate a component's direct and indirect effects, and links between components (head A's
+   output read by head B) in the link store. Single-component ablation misses backups that take over: name mover 9.9
+   has the biggest direct push on name-swap prompts, yet mean-ablating it costs little.
+2. **Compare across versions:** the same component across model checkpoints or fine-tunes, in the link store and as
+   OpenTelemetry metrics, with a Grafana dashboard.
+3. **Use traces to change a model,** and check it against blind baselines: prune what traces say doesn't matter, fix
+   what they blame, steer with a direction they find (`experiments/trace_guided_edit.py`, `trace_guided_steer.py`).
 4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
-5. **Release 0.1 on PyPI.**
+5. **Release 0.1 on PyPI,** with a licence file.
+
+Done from the earlier list: first results on known cases (factual recall, the name-swap circuit, checked against
+the literature), patching across prompts (clean vs corrupted, and attribution patching for every head in one
+backward pass), and the link store's viewer.
 
 ## Then: two research directions
 
@@ -57,9 +62,10 @@ Each is an experiment in `experiments/`, run on the Mac's queue; results go in `
 | `superposition.py` | Toy Models of Superposition (Elhage et al., Anthropic, 2022) | More features than dimensions once features are sparse; the pentagon geometry |
 | `induction_heads.py` | In-context Learning and Induction Heads (Olsson et al., Anthropic, 2022) | Induction heads and a previous-token head form together in a sudden phase change; ablation shows which heads carry it |
 | `grokking.py` | Grokking (Power et al., OpenAI, 2022); Progress Measures for Grokking (Nanda et al., 2023) | Memorise first, generalise much later; Fourier key frequencies; restricted and excluded loss as progress measures |
+| `weight_sparse.py` | Weight-sparse transformers have interpretable circuits (Gao et al., OpenAI, 2025) | Sparse-weight models need smaller circuits for the same task: 6.6–7.3× here, about 16× in the paper |
 
-Next candidates: weight-sparse transformers with small circuits (Gao et al., OpenAI, 2025) at toy scale, and the
-induction-head formation watched through modeltrace's OpenTelemetry export, one trace per checkpoint.
+Next candidate: the induction-head formation watched through modeltrace's OpenTelemetry export, one trace per
+checkpoint.
 
 ## Principles
 

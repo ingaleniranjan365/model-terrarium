@@ -2,6 +2,22 @@
 
 Dated, including what didn't work. Feature labels are Neuronpedia's generated explanations: hypotheses.
 
+Longer write-ups: [docs/reports/](docs/reports/README.md).
+
+**Contents**
+
+- [23 Dec 2026: first traces on GPT-2 small](#23-dec-2026-first-traces-on-gpt-2-small)
+- [23 Dec 2026, evening: the indirect-object circuit by patching](#23-dec-2026-evening-the-indirect-object-circuit-by-patching)
+- [23 Dec 2026, evening: stronger proofs](#23-dec-2026-evening-stronger-proofs)
+- [23 Dec 2026, night: IOI again, with a cleaner corruption](#23-dec-2026-night-ioi-again-with-a-cleaner-corruption)
+- [23 Dec 2026, night: where GPT-2 small recalls a landmark's city](#23-dec-2026-night-where-gpt-2-small-recalls-a-landmarks-city)
+- [23 Dec 2026, night: head 9.8](#23-dec-2026-night-head-98)
+- [24 Dec 2026: heads 9.8 and 8.11, mean-ablation and what they write](#24-dec-2026-heads-98-and-811-mean-ablation-and-what-they-write)
+- [26 Dec 2026: attribution patching, one backward pass for every head](#26-dec-2026-attribution-patching-one-backward-pass-for-every-head)
+- [27 Dec 2026: reproductions of how models learn](#27-dec-2026-reproductions-of-how-models-learn)
+- [27 Dec 2026: weight-sparse circuits (Gao et al., OpenAI, 2025), at toy scale](#27-dec-2026-weight-sparse-circuits-gao-et-al-openai-2025-at-toy-scale)
+- [28 Dec 2026: head 0.9 was a zero-ablation artefact](#28-dec-2026-head-09-was-a-zero-ablation-artefact)
+
 ## 23 Dec 2026: first traces on GPT-2 small
 
 **Setup:** `experiments/first_traces.py`. GPT-2 small with the `gpt2-small-res-jb` residual-stream SAEs (all 12

@@ -465,29 +465,36 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for n in ("record", "batch"):
-        p = sub.add_parser(n)
-        p.add_argument("prompt" if n == "record" else "file")
-        p.add_argument("--db", required=True)
+        p = sub.add_parser(n, help="run one prompt and store it" if n == "record" else "run every prompt in a file")
+        if n == "record":
+            p.add_argument("prompt")
+        else:
+            p.add_argument("file", help="one prompt per line, optionally TAB answer TAB wrong-answer")
+        p.add_argument("--db", required=True, help="SQLite file to add to (created if missing)")
         p.add_argument("--preset", default="gpt2-small", help="gpt2-small, gemma-2-2b, or tiny (no download)")
         if n == "record":
             p.add_argument("--answer", help="the token to explain (default: the model's top prediction)")
             p.add_argument("--wrong", help="a wrong token: the metric becomes logit(answer) - logit(wrong)")
-        p.add_argument("--top", type=int, default=8)
-        p.add_argument("--prove-top", type=int, default=5)
-        p.add_argument("--controls", type=int, default=10)
+        p.add_argument("--top", type=int, default=8, help="heads whose attention (reads) is stored per run")
+        p.add_argument("--prove-top", type=int, default=5,
+                       help="biggest heads and neurons per run to prove by switching off")
+        p.add_argument("--controls", type=int, default=10, help="random same-layer components per proof")
         p.add_argument("--features", action="store_true", help="also store SAE features (downloads the preset's SAEs)")
         p.add_argument("--labels", action="store_true", help="fetch Neuronpedia labels for stored features")
         p.add_argument("--means-from", metavar="FILE",
                        help="reference prompts, one per line, for mean ablation instead of zeroing (fairer to early "
                             "components). Same token count as the recorded prompts gives per-position means; "
                             "otherwise one mean over all positions")
-    p = sub.add_parser("top"); p.add_argument("--db", required=True); p.add_argument("--kind", default="head")
+    p = sub.add_parser("top", help="components that were a top push in the most runs")
+    p.add_argument("--db", required=True); p.add_argument("--kind", default="head", help="head, neuron or feature")
     p.add_argument("--within", type=int, default=5, help="count runs where it was among this many biggest pushes")
-    p = sub.add_parser("component"); p.add_argument("spec"); p.add_argument("--db", required=True)
-    p = sub.add_parser("run"); p.add_argument("id", type=int); p.add_argument("--db", required=True)
+    p = sub.add_parser("component", help="every run where one component mattered")
+    p.add_argument("spec", help='e.g. "head 9.9" or "neuron 6.330"'); p.add_argument("--db", required=True)
+    p = sub.add_parser("run", help="one run's linked objects")
+    p.add_argument("id", type=int, help="run id, as printed by record and batch"); p.add_argument("--db", required=True)
     p.add_argument("--otlp", help="also send the run as a trace to this OTLP endpoint")
     p = sub.add_parser("view", help="write one self-contained HTML page to browse the store")
-    p.add_argument("--db", required=True); p.add_argument("--out", default="viewer.html")
+    p.add_argument("--db", required=True); p.add_argument("--out", default="viewer.html", help="HTML file to write")
     p.add_argument("--title", help="page title (default: the database file name)")
     a = ap.parse_args(argv)
     if a.cmd == "view":
