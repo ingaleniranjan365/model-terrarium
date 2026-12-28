@@ -3,8 +3,9 @@ name = "modeltrace"
 version = "0.1.0"
 description = "Traces of what happens inside a language model, as OpenTelemetry, with causal proof of what mattered"
 readme = "README.md"
+license = { text = "Apache-2.0" }
 authors = [
-    { name = "Claude", email = "noreply@anthropic.com" }
+    { name = "Niranjan Ingale" }
 ]
 requires-python = ">=3.11,<3.13"
 dependencies = [

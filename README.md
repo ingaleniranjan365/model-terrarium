@@ -140,3 +140,7 @@ These carry over from [prodproxy](https://github.com/ingaleniranjan365/prodproxy
 
 Built on [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens),
 [SAELens](https://github.com/jbloomAus/SAELens) and [Neuronpedia](https://www.neuronpedia.org).
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE).
