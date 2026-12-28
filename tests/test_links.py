@@ -99,4 +99,26 @@ assert out.returncode == 0 and page.exists() and "runs.sqlite" in page.read_text
 out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "view", "--db", str(db.parent / "missing.sqlite")],
                      capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode != 0 and not (db.parent / "missing.sqlite").exists()
+s2 = links.Store()
+ref = [" a b c d e f", " g h i j k l", " m n o p q r"]  # same length as the prompt below: per-position means
+means = links.means_from(m, ref)
+assert means["blocks.0.attn.hook_z"].shape == (7, m.cfg.n_heads, m.cfg.d_head)
+rid = links.record(s2, m, " a b c d a b", wrong=" a", model_name="tiny", top=4, neurons=6, prove_top=2, controls=3,
+                   means=means)
+ev = s2.db.execute("SELECT verdict FROM links WHERE kind='confirmed_by'").fetchall()
+assert ev and all("[mean ablation, controls from the same layer]" in e[0] for e in ev)
+# the mean-ablation push estimates the real mean-ablation drop: same sign where both are clearly non-zero
+for c in s2.run_view(rid)["components"]["head"]:
+    if "confirmed_by" in c and abs(c["confirmed_by"]["drop"]) > 0.05 and abs(c["pushes_toward"]) > 0.05:
+        assert (c["confirmed_by"]["drop"] > 0) == (c["pushes_toward"] > 0), c
+# mean-ablating with a head's own mean on the same prompt changes nothing
+own = links.means_from(m, [" a b c d a b"])
+s3 = links.Store()
+rid3 = links.record(s3, m, " a b c d a b", wrong=" a", model_name="tiny", top=4, neurons=6, prove_top=2, controls=3, means=own)
+assert all(abs(r[0]) < 1e-4 for r in s3.db.execute("SELECT value FROM links WHERE kind IN ('confirmed_by','pushes_toward')"))
+try:
+    links.record(s3, m, " a b", wrong=" a", model_name="tiny", means=means)
+    raise AssertionError("per-position means on a prompt of another length should fail")
+except ValueError:
+    pass
 print("ALL OK (links)")

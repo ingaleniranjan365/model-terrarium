@@ -9,9 +9,10 @@ One run (a prompt through a model) produces objects and links between them:
                            activation x gradient of the metric, summed over positions. For a head or neuron this
                            estimates the effect of zeroing it.
             reads          head -> token: the head's attention from the predicting position to an earlier token.
-            confirmed_by   component -> answer, with evidence: zero the component, rerun, and measure the drop in the
-                           metric, next to controls that each zero one random other component of the same kind (same
-                           layer, for neurons). Stored with the control mean and max and a p-value.
+            confirmed_by   component -> answer, with evidence: ablate the component (zero it, or with reference
+                           prompts set it to its mean over them), rerun, and measure the drop in the metric, next to
+                           controls that each ablate one random other component of the same kind in the same layer.
+                           Stored with the control mean and max and a p-value; the verdict says which ablation.
 
 The metric is logit(answer) - logit(wrong) when a wrong token is given (the IOI convention), else log p(answer).
 
@@ -27,7 +28,11 @@ Schema (SQLite):
     reads:         value = attention share; token, token_pos = the token read
     confirmed_by:  value = measured drop in the metric; control_* and p_value from the random controls; verdict text
 
-What it is not: zero ablation and first-order attribution are cruder than mean ablation or path patching, a head's
+Same-layer controls and mean ablation matter for early components: zeroing a layer-0 head moves every later layer
+off its usual inputs, so it can look decisive next to random heads from late layers that barely do anything (see
+docs/reports/2026-12-28-ioi-head-0-9.md).
+
+What it is not: first-order attribution and single-component ablation are cruder than path patching, a head's
 attention share says where it reads, not what it copies, and feature labels are generated hypotheses.
 """
 from __future__ import annotations
@@ -255,15 +260,38 @@ class _Ctx:
         return float(self.metric(logits))
 
 
-def _zero(kind: str, layer: int, idx: int):
-    if kind == "head":
-        def hook(z, hook):
-            z = z.clone(); z[:, :, idx] = 0; return z
-        return (f"blocks.{layer}.attn.hook_z", hook)
+def _hook_name(kind: str, layer: int) -> str:
+    return f"blocks.{layer}.attn.hook_z" if kind == "head" else f"blocks.{layer}.mlp.hook_post"
 
-    def hook(a, hook):
-        a = a.clone(); a[:, :, idx] = 0; return a
-    return (f"blocks.{layer}.mlp.hook_post", hook)
+
+def _zero(kind: str, layer: int, idx: int, means: dict | None = None):
+    """A hook that removes one head's or neuron's output: sets it to 0, or with `means` to its mean over reference
+    prompts (mean ablation, which keeps the model on its usual inputs)."""
+    hn = _hook_name(kind, layer)
+    value = 0.0 if means is None else (means[hn][..., idx, :] if kind == "head" else means[hn][..., idx])
+
+    def hook(x, hook):
+        x = x.clone(); x[:, :, idx] = value; return x
+    return (hn, hook)
+
+
+def means_from(model, prompts) -> dict:
+    """Mean head outputs (hook_z) and neuron activations (mlp hook_post) over reference prompts, for mean ablation.
+    If every prompt has the same number of tokens the mean is per position (the IOI paper's choice: e.g. ABC prompts
+    of the same template); otherwise it is one mean over all positions."""
+    toks = [model.to_tokens(p) if isinstance(p, str) else p for p in prompts]
+    same = len({t.shape[1] for t in toks}) == 1
+    sums: dict[str, torch.Tensor] = {}
+    count = 0
+    names = lambda n: n.endswith("attn.hook_z") or n.endswith("mlp.hook_post")  # noqa: E731
+    for t in toks:
+        with torch.no_grad():
+            _, cache = model.run_with_cache(t, names_filter=names)
+        for k, v in cache.items():
+            x = v[0] if same else v[0].sum(0)
+            sums[k] = sums[k] + x if k in sums else x.clone()
+        count += 1 if same else t.shape[1]
+    return {k: v / count for k, v in sums.items()}
 
 
 def _token_id(model, t) -> int:
@@ -278,12 +306,15 @@ def _decode(model, i: int) -> str:
 def record(store: Store, lens_or_model, prompt, answer=None, wrong=None, model_name: str | None = None,
            position: int = -1, top: int = 8, neurons: int = 20, prove_top: int = 5, controls: int = 10,
            reads: int = 3, features: bool = False, labels: bool = False, offline: bool = True, seed: int = 0,
-           tags: str | None = None) -> int:
+           tags: str | None = None, means: dict | None = None) -> int:
     """Run one prompt and store its objects and links. Returns the run id.
 
     Every head gets a pushes_toward link; the `neurons` biggest neurons do too. The `top` heads get reads links to
     the `reads` tokens they attend to most from the predicting position. The `prove_top` heads and neurons get
-    confirmed_by links from zero-ablation against `controls` random components each. With `features` (needs a Lens
+    confirmed_by links from ablation against `controls` random components of the same kind in the same layer.
+    Ablation is zeroing by default; pass `means` (from `means_from` on reference prompts) for mean ablation, which
+    is fairer to early components: zeroing a layer-0 head moves every later layer off its usual inputs. With
+    `means`, pushes estimate the effect of mean ablation too: (activation - mean) x gradient. With `features` (needs a Lens
     with SAEs), the trace's top features are stored as well, with core.prove's evidence for the set."""
     from . import core
     lens = lens_or_model if isinstance(lens_or_model, core.Lens) else None
@@ -323,8 +354,12 @@ def record(store: Store, lens_or_model, prompt, answer=None, wrong=None, model_n
         model.reset_hooks()
     metric_value = float(m)
     # estimated effect of zeroing each component = activation . gradient (first order), summed over positions
-    head_push = torch.stack([(acts[n] * grads[n]).sum((0, 1, 3)) for n in names_z])          # [nL, nH]
-    neur_push = torch.stack([(acts[n] * grads[n]).sum((0, 1)) for n in names_m])             # [nL, d_mlp]
+    # with means: estimated effect of mean ablation = (activation - mean) . gradient
+    if means is not None and any(means[n].shape[0] != acts[n].shape[1] for n in names_z if means[n].dim() == 3):
+        raise ValueError("per-position means need prompts with the same number of tokens as this one")
+    base = (lambda n: means[n]) if means is not None else (lambda n: 0.0)
+    head_push = torch.stack([((acts[n] - base(n)) * grads[n]).sum((0, 1, 3)) for n in names_z])  # [nL, nH]
+    neur_push = torch.stack([((acts[n] - base(n)) * grads[n]).sum((0, 1)) for n in names_m])     # [nL, d_mlp]
 
     run_id = store.add_run(prompt=prompt if isinstance(prompt, str) else " ".join(str_toks), model=model_name,
                            created=_dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), position=position,
@@ -355,24 +390,27 @@ def record(store: Store, lens_or_model, prompt, answer=None, wrong=None, model_n
         for share, p in zip(*row.topk(min(reads, row.numel()))):
             store.add_link(run_id, cid, "reads", float(share), token=str_toks[int(p)], token_pos=int(p))
 
-    # confirmed_by: zero each of the top components, next to zeroing random others
+    # confirmed_by: ablate each of the top components, next to ablating random others of the same kind and layer
     rng = random.Random(seed)
+    how = f"[{'mean' if means is not None else 'zero'} ablation, controls from the same layer]"
 
     def evidence(kind, L, idx, pool):
-        after = ctx.run([_zero(kind, L, idx)])
+        after = ctx.run([_zero(kind, L, idx, means)])
         drop = metric_value - after
-        ctrl = [metric_value - ctx.run([_zero(kind, cl, ci)]) for cl, ci in rng.sample(pool, min(controls, len(pool)))]
+        ctrl = [metric_value - ctx.run([_zero(kind, cl, ci, means)]) for cl, ci in rng.sample(pool, min(controls, len(pool)))]
         cm = sum(ctrl) / len(ctrl) if ctrl else 0.0
         cx = max(ctrl, default=0.0)
         p = (1 + sum(1 for c in ctrl if c >= drop)) / (1 + len(ctrl)) if ctrl else None
         verdict = CAUSAL if ctrl and drop > cx and drop > 3 * max(cm, 0.0) and drop > 0.05 else NOT_SHOWN
         store.add_link(run_id, store.component(model_name, kind, L, idx), "confirmed_by", drop, control_mean=cm,
-                       control_max=cx, controls=len(ctrl), p_value=round(p, 4) if p is not None else None, verdict=verdict)
+                       control_max=cx, controls=len(ctrl), p_value=round(p, 4) if p is not None else None,
+                       verdict=f"{verdict} {how}")
 
     chosen_heads = top_heads[:prove_top]
-    head_pool = [divmod(i, nH) for i in head_order[top:]]
+    top_set = set(top_heads)
     for L, h in chosen_heads:
-        evidence("head", L, h, head_pool)
+        pool = [(L, j) for j in range(nH) if (L, j) not in top_set]
+        evidence("head", L, h, pool or [(L, j) for j in range(nH) if j != h])
     for i in neur_order[:prove_top if neurons else 0]:
         L, n = divmod(i, d_mlp)
         taken = {divmod(k, d_mlp)[1] for k in neur_order if divmod(k, d_mlp)[0] == L}
