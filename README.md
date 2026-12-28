@@ -36,8 +36,12 @@ Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse a
   every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from
   the predicting token), and zero-ablation evidence for the top heads and neurons against random controls. Then you
   can ask questions that span prompts: which heads decided the answer most often, every run where head 9.9 mattered,
-  one run as a linked view (or as an OpenTelemetry trace). It is a first version: pushes are first-order estimates,
-  ablation is zero ablation one component at a time, and it does not yet compare runs over time or across models.
+  one run as a linked view (or as an OpenTelemetry trace). `modeltrace links view` writes the store as one static
+  HTML page, with the data embedded and nothing fetched: components ranked across runs (how often each was a top push,
+  its mean push, how often the switch-off proof held), every run where one component mattered (its push, the token it
+  read most, the drop when switched off next to the random controls), and one run's prompt, top components and answer
+  as a diagram. It is a first version: pushes are first-order estimates, ablation is zero ablation one component at a
+  time, and it does not yet compare runs over time or across models.
 
 ```bash
 uv sync
@@ -48,6 +52,7 @@ uv run modeltrace links record "When Mary and John went to the store, John gave 
 uv run modeltrace links batch prompts.tsv --db runs.sqlite      # one prompt per line, optional tab-separated answer and wrong token
 uv run modeltrace links top --db runs.sqlite                     # heads that decided the answer most often
 uv run modeltrace links component "head 9.9" --db runs.sqlite    # every run where it mattered
+uv run modeltrace links view --db runs.sqlite --out viewer.html  # one static page to browse the store
 ```
 
 Models and SAEs download from Hugging Face on first use: GPT-2 small and `gpt2-small-res-jb`, about 2 GB. A

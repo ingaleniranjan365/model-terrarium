@@ -66,6 +66,22 @@ assert sorted(s.start_time for s in kids) == [root.start_time + i * 1_000_000 fo
 assert root.end_time == root.start_time + len(kids) * 1_000_000
 assert all(isinstance(s.attributes["modeltrace.pushes_toward"], float) for s in kids)
 assert any(isinstance(s.attributes.get("modeltrace.reads.top_share"), float) for s in kids)
+
+# the viewer: one self-contained page whose embedded data matches the store
+html = store.view_html(title="tiny <runs>")
+assert html.startswith("<!DOCTYPE html>") and "tiny &lt;runs&gt;" in html and "hypothesis" in html
+assert "<script src" not in html and "<link" not in html  # nothing fetched
+blob = html.split('<script type="application/json" id="data">', 1)[1].split("</script>", 1)[0]
+data = json.loads(blob)
+assert [r["id"] for r in data["runs"]] == [1, 2, 3, 4] and data["runs"][0]["prompt"] == prompts[0]
+byname = {c["name"]: c for c in data["components"]}
+assert top[0]["name"] in byname and byname[top[0]["name"]]["tested"] == top[0]["tested"]
+assert byname[top[0]["name"]]["confirmed"] == top[0]["confirmed"]
+assert abs(byname[top[0]["name"]]["mean_push"] - top[0]["mean_push"]) < 1e-9
+held = [l for r in data["runs"] for l in r["links"] if "proof" in l]
+assert len(held) == len(ev) and all(isinstance(l["proof"]["held"], bool) for l in held)
+assert any(l.get("reads") for r in data["runs"] for l in r["links"])
+assert {c["kind"] for c in data["components"]} == {"head", "neuron", "feature"}
 store.close()
 
 # the query CLI works on the file
@@ -76,4 +92,11 @@ assert json.loads(out.stdout)[0]["name"].startswith("head ")
 out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "run", "2", "--db", str(db)], capture_output=True,
                      text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode == 0 and json.loads(out.stdout)["id"] == 2, out.stderr
+page = db.parent / "out" / "viewer.html"
+out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "view", "--db", str(db), "--out", str(page)],
+                     capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
+assert out.returncode == 0 and page.exists() and "runs.sqlite" in page.read_text(), out.stderr
+out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "view", "--db", str(db.parent / "missing.sqlite")],
+                     capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
+assert out.returncode != 0 and not (db.parent / "missing.sqlite").exists()
 print("ALL OK (links)")

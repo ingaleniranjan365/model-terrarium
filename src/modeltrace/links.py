@@ -169,6 +169,16 @@ class Store:
         r["components"] = {k: v[:top] for k, v in by_kind.items()}
         return r
 
+    def view_html(self, out: str | None = None, keep: int = 20, title: str | None = None) -> str:
+        """The store as one self-contained HTML page (data embedded, no server): components ranked across runs, every
+        run where one mattered, and one run's linked objects as a diagram. Writes it to `out` when given; returns the
+        HTML. Per run and kind, components with rank <= `keep` (and every tested one) are included."""
+        from . import viewer
+        html = viewer.render(viewer.view_data(self, keep, title))
+        if out:
+            viewer.save(html, out)
+        return html
+
     def to_otel(self, run_id: int, endpoint: str | None = "http://localhost:4318", exporter=None, top: int = 8,
                 parent=None) -> str:
         """The run as one OpenTelemetry trace: a root span for the answer and a child span per top component, with its
@@ -409,7 +419,8 @@ def main(argv: list[str] | None = None) -> int:
     modeltrace links batch prompts.tsv --db runs.sqlite
     modeltrace links top --db runs.sqlite --kind head
     modeltrace links component "head 9.9" --db runs.sqlite
-    modeltrace links run 1 --db runs.sqlite [--otlp http://localhost:4318]"""
+    modeltrace links run 1 --db runs.sqlite [--otlp http://localhost:4318]
+    modeltrace links view --db runs.sqlite --out viewer.html    # one static HTML page to browse the store"""
     import argparse
     import sys
     ap = argparse.ArgumentParser(prog="modeltrace links", description=main.__doc__,
@@ -433,9 +444,21 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("component"); p.add_argument("spec"); p.add_argument("--db", required=True)
     p = sub.add_parser("run"); p.add_argument("id", type=int); p.add_argument("--db", required=True)
     p.add_argument("--otlp", help="also send the run as a trace to this OTLP endpoint")
+    p = sub.add_parser("view", help="write one self-contained HTML page to browse the store")
+    p.add_argument("--db", required=True); p.add_argument("--out", default="viewer.html")
+    p.add_argument("--title", help="page title (default: the database file name)")
     a = ap.parse_args(argv)
+    if a.cmd == "view":
+        import os
+        if not os.path.exists(a.db):
+            ap.error(f"no such database: {a.db}")
     store = Store(a.db)
     try:
+        if a.cmd == "view":
+            import os
+            store.view_html(a.out, title=a.title or os.path.basename(a.db))
+            print(a.out)
+            return 0
         if a.cmd in ("record", "batch"):
             from . import core
             if a.features:

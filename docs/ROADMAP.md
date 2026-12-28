@@ -19,6 +19,8 @@ Make what happens inside a language model as easy to inspect as a request in a d
 - Presets: GPT-2 small (`gpt2-small-res-jb` SAEs) and Gemma 2 2B (Gemma Scope).
 - `links` (28 Dec 2026): a SQLite store of runs, components (heads, neurons, features) and links (pushes toward,
   reads, confirmed by), with queries across prompts. First version; see below for what it lacks.
+- `links view` (28 Dec 2026): the link store as one self-contained HTML page: components ranked across runs, every
+  run where one mattered, and one run's linked objects as a diagram, with the evidence numbers shown.
 
 ## Next
 
@@ -27,8 +29,8 @@ Make what happens inside a language model as easy to inspect as a request in a d
 2. **Patching across prompts** (clean vs corrupted), next to feature ablation.
 3. **Many-prompt views:** feature activity as metrics, with a Grafana dashboard. The link store is the first piece.
    Still missing: comparing the same component across model versions or checkpoints, mean ablation and path patching
-   as stronger evidence, links between components (head A's output read by head B), and a viewer for the linked
-   objects.
+   as stronger evidence, and links between components (head A's output read by head B). The viewer for the linked
+   objects is done (`links view`).
 4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
 5. **Release 0.1 on PyPI.**
