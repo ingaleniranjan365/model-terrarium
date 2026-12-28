@@ -1,0 +1,2167 @@
+{
+  "meta": {
+    "model": "gpt2-small",
+    "prompts": 32,
+    "abc_per_template": 40,
+    "seconds": 254.8,
+    "torch": "2.2.2",
+    "machine": "x86_64"
+  },
+  "mean_logit_diff": 3.1758,
+  "correct": 31,
+  "plain_loss": 3.1414,
+  "heads": [
+    {
+      "head": "0.0",
+      "role": "",
+      "grad_zero": 0.073,
+      "grad_mean": -0.0136,
+      "dla": -0.0073,
+      "zero": 0.0582,
+      "mean": -0.0145,
+      "plain_rise_zero": -0.0015,
+      "plain_rise_mean": -0.0011
+    },
+    {
+      "head": "0.1",
+      "role": "duplicate token",
+      "grad_zero": -0.7232,
+      "grad_mean": -0.1576,
+      "dla": -0.0137,
+      "zero": -1.4767,
+      "mean": -0.1272,
+      "plain_rise_zero": 0.155,
+      "plain_rise_mean": 0.2425
+    },
+    {
+      "head": "0.2",
+      "role": "",
+      "grad_zero": 0.0477,
+      "grad_mean": -0.0021,
+      "dla": 0.0081,
+      "zero": 0.0657,
+      "mean": -0.0019,
+      "plain_rise_zero": -0.0009,
+      "plain_rise_mean": -0.0154
+    },
+    {
+      "head": "0.3",
+      "role": "",
+      "grad_zero": 0.001,
+      "grad_mean": -0.0851,
+      "dla": -0.015,
+      "zero": -0.3344,
+      "mean": -0.0957,
+      "plain_rise_zero": -0.0121,
+      "plain_rise_mean": 0.0768
+    },
+    {
+      "head": "0.4",
+      "role": "",
+      "grad_zero": -0.0796,
+      "grad_mean": -0.0097,
+      "dla": -0.0048,
+      "zero": -0.0953,
+      "mean": -0.0255,
+      "plain_rise_zero": 0.0124,
+      "plain_rise_mean": -0.0131
+    },
+    {
+      "head": "0.5",
+      "role": "",
+      "grad_zero": 0.0086,
+      "grad_mean": -0.0412,
+      "dla": 0.0155,
+      "zero": -0.1578,
+      "mean": -0.0483,
+      "plain_rise_zero": 0.0354,
+      "plain_rise_mean": 0.0106
+    },
+    {
+      "head": "0.6",
+      "role": "",
+      "grad_zero": 0.2792,
+      "grad_mean": -0.0642,
+      "dla": -0.0222,
+      "zero": 0.0144,
+      "mean": -0.0566,
+      "plain_rise_zero": 0.1252,
+      "plain_rise_mean": 0.0067
+    },
+    {
+      "head": "0.7",
+      "role": "",
+      "grad_zero": -0.0484,
+      "grad_mean": -0.0045,
+      "dla": 0.0005,
+      "zero": -0.4676,
+      "mean": -0.0006,
+      "plain_rise_zero": 0.0333,
+      "plain_rise_mean": 0.0016
+    },
+    {
+      "head": "0.8",
+      "role": "",
+      "grad_zero": -0.2568,
+      "grad_mean": 0.0001,
+      "dla": 0.013,
+      "zero": -0.5021,
+      "mean": -0.0012,
+      "plain_rise_zero": 0.4398,
+      "plain_rise_mean": 0.0211
+    },
+    {
+      "head": "0.9",
+      "role": "",
+      "grad_zero": 1.7298,
+      "grad_mean": 0.0424,
+      "dla": 0.0014,
+      "zero": 3.0197,
+      "mean": 0.0405,
+      "plain_rise_zero": 0.1935,
+      "plain_rise_mean": -0.0028
+    },
+    {
+      "head": "0.10",
+      "role": "duplicate token",
+      "grad_zero": 0.0116,
+      "grad_mean": 0.2311,
+      "dla": 0.0041,
+      "zero": -0.2761,
+      "mean": 0.3973,
+      "plain_rise_zero": 0.6699,
+      "plain_rise_mean": 0.0034
+    },
+    {
+      "head": "0.11",
+      "role": "",
+      "grad_zero": -0.4059,
+      "grad_mean": 0.0053,
+      "dla": -0.0001,
+      "zero": -0.9799,
+      "mean": 0.0027,
+      "plain_rise_zero": -0.0075,
+      "plain_rise_mean": -0.0025
+    },
+    {
+      "head": "1.0",
+      "role": "",
+      "grad_zero": -0.2086,
+      "grad_mean": -0.0055,
+      "dla": -0.0097,
+      "zero": -0.1775,
+      "mean": -0.003,
+      "plain_rise_zero": -0.0069,
+      "plain_rise_mean": -0.0047
+    },
+    {
+      "head": "1.1",
+      "role": "",
+      "grad_zero": 0.4578,
+      "grad_mean": 0.001,
+      "dla": -0.0003,
+      "zero": 0.4961,
+      "mean": 0.0017,
+      "plain_rise_zero": -0.0015,
+      "plain_rise_mean": -0.0064
+    },
+    {
+      "head": "1.2",
+      "role": "",
+      "grad_zero": -0.362,
+      "grad_mean": 0.0021,
+      "dla": -0.0105,
+      "zero": -0.3685,
+      "mean": 0.0021,
+      "plain_rise_zero": -0.0053,
+      "plain_rise_mean": -0.023
+    },
+    {
+      "head": "1.3",
+      "role": "",
+      "grad_zero": 0.6883,
+      "grad_mean": 0.0002,
+      "dla": -0.0004,
+      "zero": 1.0448,
+      "mean": 0.0016,
+      "plain_rise_zero": 0.0154,
+      "plain_rise_mean": 0.0046
+    },
+    {
+      "head": "1.4",
+      "role": "",
+      "grad_zero": -0.2802,
+      "grad_mean": -0.0102,
+      "dla": -0.0009,
+      "zero": -0.3911,
+      "mean": -0.0101,
+      "plain_rise_zero": 0.0243,
+      "plain_rise_mean": 0.0052
+    },
+    {
+      "head": "1.5",
+      "role": "",
+      "grad_zero": -0.1203,
+      "grad_mean": -0.0085,
+      "dla": -0.0296,
+      "zero": -0.0081,
+      "mean": -0.0066,
+      "plain_rise_zero": -0.0122,
+      "plain_rise_mean": -0.0026
+    },
+    {
+      "head": "1.6",
+      "role": "",
+      "grad_zero": -0.2051,
+      "grad_mean": -0.0201,
+      "dla": -0.0058,
+      "zero": -0.2421,
+      "mean": -0.0197,
+      "plain_rise_zero": -0.0177,
+      "plain_rise_mean": -0.0089
+    },
+    {
+      "head": "1.7",
+      "role": "",
+      "grad_zero": 0.3822,
+      "grad_mean": -0.0115,
+      "dla": 0.0085,
+      "zero": 0.2672,
+      "mean": -0.0095,
+      "plain_rise_zero": 0.0563,
+      "plain_rise_mean": -0.0117
+    },
+    {
+      "head": "1.8",
+      "role": "",
+      "grad_zero": 0.7482,
+      "grad_mean": -0.0144,
+      "dla": 0.0132,
+      "zero": 0.6456,
+      "mean": -0.0136,
+      "plain_rise_zero": -0.0037,
+      "plain_rise_mean": -0.0017
+    },
+    {
+      "head": "1.9",
+      "role": "",
+      "grad_zero": -0.0192,
+      "grad_mean": 0.003,
+      "dla": 0.0004,
+      "zero": -0.0262,
+      "mean": 0.0032,
+      "plain_rise_zero": 0.0085,
+      "plain_rise_mean": -0.0025
+    },
+    {
+      "head": "1.10",
+      "role": "",
+      "grad_zero": -0.7469,
+      "grad_mean": -0.0041,
+      "dla": 0.0106,
+      "zero": -0.2255,
+      "mean": -0.0041,
+      "plain_rise_zero": 0.0165,
+      "plain_rise_mean": 0.0058
+    },
+    {
+      "head": "1.11",
+      "role": "",
+      "grad_zero": -0.2118,
+      "grad_mean": 0.0263,
+      "dla": 0.0205,
+      "zero": 0.1151,
+      "mean": 0.027,
+      "plain_rise_zero": 0.0384,
+      "plain_rise_mean": 0.0124
+    },
+    {
+      "head": "2.0",
+      "role": "",
+      "grad_zero": -0.1449,
+      "grad_mean": -0.0092,
+      "dla": 0.007,
+      "zero": 0.0667,
+      "mean": -0.0068,
+      "plain_rise_zero": 0.0201,
+      "plain_rise_mean": 0.0009
+    },
+    {
+      "head": "2.1",
+      "role": "",
+      "grad_zero": -0.0797,
+      "grad_mean": -0.0332,
+      "dla": -0.006,
+      "zero": -0.0636,
+      "mean": -0.0282,
+      "plain_rise_zero": -0.0059,
+      "plain_rise_mean": -0.0129
+    },
+    {
+      "head": "2.2",
+      "role": "previous token",
+      "grad_zero": -0.0063,
+      "grad_mean": 0.0172,
+      "dla": -0.0081,
+      "zero": 0.0585,
+      "mean": 0.0308,
+      "plain_rise_zero": 0.0062,
+      "plain_rise_mean": 0.0029
+    },
+    {
+      "head": "2.3",
+      "role": "",
+      "grad_zero": -0.0126,
+      "grad_mean": 0.0063,
+      "dla": -0.0073,
+      "zero": 0.1951,
+      "mean": 0.0082,
+      "plain_rise_zero": 0.0249,
+      "plain_rise_mean": 0.0027
+    },
+    {
+      "head": "2.4",
+      "role": "",
+      "grad_zero": -0.0178,
+      "grad_mean": 0.0036,
+      "dla": -0.0128,
+      "zero": 0.1478,
+      "mean": 0.0052,
+      "plain_rise_zero": 0.0073,
+      "plain_rise_mean": 0.0039
+    },
+    {
+      "head": "2.5",
+      "role": "",
+      "grad_zero": 0.2418,
+      "grad_mean": -0.0023,
+      "dla": 0.0111,
+      "zero": 0.4539,
+      "mean": -0.0009,
+      "plain_rise_zero": 0.0085,
+      "plain_rise_mean": 0.0102
+    },
+    {
+      "head": "2.6",
+      "role": "",
+      "grad_zero": 0.0287,
+      "grad_mean": 0.0162,
+      "dla": 0.0032,
+      "zero": 0.1168,
+      "mean": 0.0187,
+      "plain_rise_zero": 0.0184,
+      "plain_rise_mean": 0.0069
+    },
+    {
+      "head": "2.7",
+      "role": "",
+      "grad_zero": -0.0798,
+      "grad_mean": 0.01,
+      "dla": 0.0069,
+      "zero": -0.0539,
+      "mean": 0.0117,
+      "plain_rise_zero": 0.0119,
+      "plain_rise_mean": 0.0075
+    },
+    {
+      "head": "2.8",
+      "role": "",
+      "grad_zero": -0.5035,
+      "grad_mean": 0.0036,
+      "dla": -0.0046,
+      "zero": -0.3695,
+      "mean": 0.0042,
+      "plain_rise_zero": -0.0022,
+      "plain_rise_mean": -0.0016
+    },
+    {
+      "head": "2.9",
+      "role": "",
+      "grad_zero": -0.0258,
+      "grad_mean": -0.0076,
+      "dla": -0.0006,
+      "zero": 0.2075,
+      "mean": 0.0018,
+      "plain_rise_zero": 0.0322,
+      "plain_rise_mean": 0.0039
+    },
+    {
+      "head": "2.10",
+      "role": "",
+      "grad_zero": 0.1359,
+      "grad_mean": -0.0051,
+      "dla": -0.015,
+      "zero": 0.0825,
+      "mean": -0.0022,
+      "plain_rise_zero": 0.007,
+      "plain_rise_mean": -0.0069
+    },
+    {
+      "head": "2.11",
+      "role": "",
+      "grad_zero": 0.39,
+      "grad_mean": 0.013,
+      "dla": 0.0079,
+      "zero": 0.4809,
+      "mean": 0.0137,
+      "plain_rise_zero": 0.0156,
+      "plain_rise_mean": 0.0093
+    },
+    {
+      "head": "3.0",
+      "role": "duplicate token",
+      "grad_zero": 0.2091,
+      "grad_mean": 0.269,
+      "dla": -0.0099,
+      "zero": 0.2561,
+      "mean": 0.5391,
+      "plain_rise_zero": 0.027,
+      "plain_rise_mean": -0.0043
+    },
+    {
+      "head": "3.1",
+      "role": "",
+      "grad_zero": 0.002,
+      "grad_mean": -0.0186,
+      "dla": -0.0006,
+      "zero": 0.0586,
+      "mean": -0.0178,
+      "plain_rise_zero": 0.0102,
+      "plain_rise_mean": 0.001
+    },
+    {
+      "head": "3.2",
+      "role": "",
+      "grad_zero": 0.1291,
+      "grad_mean": -0.032,
+      "dla": 0.0023,
+      "zero": 0.193,
+      "mean": -0.0286,
+      "plain_rise_zero": 0.0032,
+      "plain_rise_mean": 0.0039
+    },
+    {
+      "head": "3.3",
+      "role": "",
+      "grad_zero": 0.0457,
+      "grad_mean": 0.0183,
+      "dla": -0.0057,
+      "zero": 0.0725,
+      "mean": 0.0235,
+      "plain_rise_zero": -0.0002,
+      "plain_rise_mean": 0.0056
+    },
+    {
+      "head": "3.4",
+      "role": "",
+      "grad_zero": 0.2212,
+      "grad_mean": 0.0321,
+      "dla": 0.0132,
+      "zero": 0.2265,
+      "mean": 0.0462,
+      "plain_rise_zero": -0.0132,
+      "plain_rise_mean": 0.0072
+    },
+    {
+      "head": "3.5",
+      "role": "",
+      "grad_zero": -0.114,
+      "grad_mean": -0.0233,
+      "dla": -0.0031,
+      "zero": -0.0751,
+      "mean": -0.0192,
+      "plain_rise_zero": 0.0235,
+      "plain_rise_mean": 0.0028
+    },
+    {
+      "head": "3.6",
+      "role": "",
+      "grad_zero": -0.1583,
+      "grad_mean": 0.0143,
+      "dla": -0.0033,
+      "zero": -0.0634,
+      "mean": 0.0309,
+      "plain_rise_zero": -0.0075,
+      "plain_rise_mean": -0.0001
+    },
+    {
+      "head": "3.7",
+      "role": "",
+      "grad_zero": -0.0046,
+      "grad_mean": 0.0046,
+      "dla": 0.0019,
+      "zero": 0.177,
+      "mean": 0.0191,
+      "plain_rise_zero": 0.0175,
+      "plain_rise_mean": 0.0012
+    },
+    {
+      "head": "3.8",
+      "role": "",
+      "grad_zero": 0.115,
+      "grad_mean": -0.0092,
+      "dla": 0.0085,
+      "zero": 0.2156,
+      "mean": -0.0074,
+      "plain_rise_zero": -0.0054,
+      "plain_rise_mean": 0.0026
+    },
+    {
+      "head": "3.9",
+      "role": "",
+      "grad_zero": -0.1051,
+      "grad_mean": 0.0072,
+      "dla": 0.0048,
+      "zero": -0.0086,
+      "mean": 0.0077,
+      "plain_rise_zero": -0.0028,
+      "plain_rise_mean": -0.0007
+    },
+    {
+      "head": "3.10",
+      "role": "",
+      "grad_zero": 0.1274,
+      "grad_mean": 0.0208,
+      "dla": 0.0161,
+      "zero": 0.201,
+      "mean": 0.027,
+      "plain_rise_zero": 0.0174,
+      "plain_rise_mean": -0.0005
+    },
+    {
+      "head": "3.11",
+      "role": "",
+      "grad_zero": -0.0398,
+      "grad_mean": 0.0078,
+      "dla": -0.013,
+      "zero": 0.0666,
+      "mean": 0.0084,
+      "plain_rise_zero": 0.0154,
+      "plain_rise_mean": -0.0001
+    },
+    {
+      "head": "4.0",
+      "role": "",
+      "grad_zero": -0.0893,
+      "grad_mean": -0.0058,
+      "dla": -0.0031,
+      "zero": -0.036,
+      "mean": -0.0042,
+      "plain_rise_zero": 0.011,
+      "plain_rise_mean": 0.0094
+    },
+    {
+      "head": "4.1",
+      "role": "",
+      "grad_zero": -0.028,
+      "grad_mean": 0.0068,
+      "dla": -0.0045,
+      "zero": 0.0043,
+      "mean": 0.0076,
+      "plain_rise_zero": 0.0054,
+      "plain_rise_mean": 0.0123
+    },
+    {
+      "head": "4.2",
+      "role": "",
+      "grad_zero": 0.0291,
+      "grad_mean": -0.0125,
+      "dla": 0.0,
+      "zero": 0.0549,
+      "mean": -0.0103,
+      "plain_rise_zero": 0.0051,
+      "plain_rise_mean": 0.0017
+    },
+    {
+      "head": "4.3",
+      "role": "",
+      "grad_zero": 0.1456,
+      "grad_mean": 0.0948,
+      "dla": -0.0237,
+      "zero": 0.2092,
+      "mean": 0.1231,
+      "plain_rise_zero": -0.0041,
+      "plain_rise_mean": 0.0108
+    },
+    {
+      "head": "4.4",
+      "role": "",
+      "grad_zero": 0.0013,
+      "grad_mean": -0.0063,
+      "dla": 0.0037,
+      "zero": 0.0534,
+      "mean": 0.0056,
+      "plain_rise_zero": 0.0035,
+      "plain_rise_mean": 0.0078
+    },
+    {
+      "head": "4.5",
+      "role": "",
+      "grad_zero": 0.1921,
+      "grad_mean": -0.0135,
+      "dla": -0.0049,
+      "zero": 0.2158,
+      "mean": -0.0124,
+      "plain_rise_zero": 0.0087,
+      "plain_rise_mean": 0.0032
+    },
+    {
+      "head": "4.6",
+      "role": "",
+      "grad_zero": 0.2342,
+      "grad_mean": 0.0468,
+      "dla": -0.0043,
+      "zero": 0.3187,
+      "mean": 0.0558,
+      "plain_rise_zero": 0.0075,
+      "plain_rise_mean": -0.0042
+    },
+    {
+      "head": "4.7",
+      "role": "",
+      "grad_zero": -0.0594,
+      "grad_mean": -0.0687,
+      "dla": 0.0409,
+      "zero": 0.1525,
+      "mean": -0.044,
+      "plain_rise_zero": 0.0226,
+      "plain_rise_mean": -0.0048
+    },
+    {
+      "head": "4.8",
+      "role": "",
+      "grad_zero": 0.056,
+      "grad_mean": 0.0149,
+      "dla": -0.0078,
+      "zero": 0.1187,
+      "mean": 0.0197,
+      "plain_rise_zero": 0.0016,
+      "plain_rise_mean": -0.0188
+    },
+    {
+      "head": "4.9",
+      "role": "",
+      "grad_zero": -0.0086,
+      "grad_mean": -0.0006,
+      "dla": -0.0035,
+      "zero": 0.0251,
+      "mean": 0.0004,
+      "plain_rise_zero": 0.0172,
+      "plain_rise_mean": 0.01
+    },
+    {
+      "head": "4.10",
+      "role": "",
+      "grad_zero": 0.0895,
+      "grad_mean": -0.0088,
+      "dla": 0.0031,
+      "zero": 0.0948,
+      "mean": -0.0076,
+      "plain_rise_zero": 0.0004,
+      "plain_rise_mean": 0.001
+    },
+    {
+      "head": "4.11",
+      "role": "previous token",
+      "grad_zero": 0.4152,
+      "grad_mean": 0.0823,
+      "dla": -0.0071,
+      "zero": 0.6879,
+      "mean": 0.205,
+      "plain_rise_zero": 0.0078,
+      "plain_rise_mean": 0.0068
+    },
+    {
+      "head": "5.0",
+      "role": "",
+      "grad_zero": 0.0084,
+      "grad_mean": -0.0252,
+      "dla": 0.0028,
+      "zero": 0.0816,
+      "mean": -0.0215,
+      "plain_rise_zero": -0.0016,
+      "plain_rise_mean": 0.001
+    },
+    {
+      "head": "5.1",
+      "role": "",
+      "grad_zero": 0.4194,
+      "grad_mean": -0.0034,
+      "dla": -0.0117,
+      "zero": 0.1453,
+      "mean": -0.0033,
+      "plain_rise_zero": 0.0425,
+      "plain_rise_mean": -0.0001
+    },
+    {
+      "head": "5.2",
+      "role": "",
+      "grad_zero": 0.0408,
+      "grad_mean": 0.0239,
+      "dla": -0.0086,
+      "zero": 0.0929,
+      "mean": 0.0257,
+      "plain_rise_zero": 0.0059,
+      "plain_rise_mean": 0.008
+    },
+    {
+      "head": "5.3",
+      "role": "",
+      "grad_zero": -0.0545,
+      "grad_mean": 0.0324,
+      "dla": -0.0063,
+      "zero": -0.0096,
+      "mean": 0.0343,
+      "plain_rise_zero": 0.0041,
+      "plain_rise_mean": -0.0037
+    },
+    {
+      "head": "5.4",
+      "role": "",
+      "grad_zero": -0.053,
+      "grad_mean": -0.0222,
+      "dla": -0.0126,
+      "zero": -0.0013,
+      "mean": -0.0199,
+      "plain_rise_zero": -0.0033,
+      "plain_rise_mean": -0.0042
+    },
+    {
+      "head": "5.5",
+      "role": "induction",
+      "grad_zero": 0.1603,
+      "grad_mean": 0.5428,
+      "dla": -0.0108,
+      "zero": 0.0972,
+      "mean": 0.7123,
+      "plain_rise_zero": 0.0154,
+      "plain_rise_mean": -0.004
+    },
+    {
+      "head": "5.6",
+      "role": "",
+      "grad_zero": 0.0176,
+      "grad_mean": 0.017,
+      "dla": -0.0052,
+      "zero": 0.0426,
+      "mean": 0.0206,
+      "plain_rise_zero": 0.0081,
+      "plain_rise_mean": 0.0037
+    },
+    {
+      "head": "5.7",
+      "role": "",
+      "grad_zero": -0.317,
+      "grad_mean": 0.0003,
+      "dla": -0.0158,
+      "zero": -0.3083,
+      "mean": 0.001,
+      "plain_rise_zero": 0.0121,
+      "plain_rise_mean": 0.0013
+    },
+    {
+      "head": "5.8",
+      "role": "induction",
+      "grad_zero": -0.1224,
+      "grad_mean": -0.0129,
+      "dla": 0.0136,
+      "zero": 0.0916,
+      "mean": 0.0695,
+      "plain_rise_zero": -0.005,
+      "plain_rise_mean": 0.008
+    },
+    {
+      "head": "5.9",
+      "role": "induction",
+      "grad_zero": 1.3759,
+      "grad_mean": 0.421,
+      "dla": 0.021,
+      "zero": 1.3019,
+      "mean": 0.5212,
+      "plain_rise_zero": 0.02,
+      "plain_rise_mean": 0.0109
+    },
+    {
+      "head": "5.10",
+      "role": "",
+      "grad_zero": -0.3725,
+      "grad_mean": -0.0021,
+      "dla": 0.0094,
+      "zero": -0.1543,
+      "mean": 0.0171,
+      "plain_rise_zero": -0.0082,
+      "plain_rise_mean": -0.0281
+    },
+    {
+      "head": "5.11",
+      "role": "",
+      "grad_zero": 0.1214,
+      "grad_mean": -0.0241,
+      "dla": 0.0141,
+      "zero": 0.1676,
+      "mean": -0.0205,
+      "plain_rise_zero": 0.0157,
+      "plain_rise_mean": 0.0209
+    },
+    {
+      "head": "6.0",
+      "role": "",
+      "grad_zero": 0.3409,
+      "grad_mean": 0.1526,
+      "dla": -0.0327,
+      "zero": 0.4255,
+      "mean": 0.1778,
+      "plain_rise_zero": 0.02,
+      "plain_rise_mean": 0.0208
+    },
+    {
+      "head": "6.1",
+      "role": "",
+      "grad_zero": 0.1577,
+      "grad_mean": 0.0618,
+      "dla": 0.002,
+      "zero": 0.169,
+      "mean": 0.0658,
+      "plain_rise_zero": 0.0122,
+      "plain_rise_mean": 0.0106
+    },
+    {
+      "head": "6.2",
+      "role": "",
+      "grad_zero": -0.0858,
+      "grad_mean": 0.0256,
+      "dla": 0.004,
+      "zero": -0.0575,
+      "mean": 0.0276,
+      "plain_rise_zero": 0.0151,
+      "plain_rise_mean": 0.0103
+    },
+    {
+      "head": "6.3",
+      "role": "",
+      "grad_zero": 0.0445,
+      "grad_mean": -0.0018,
+      "dla": -0.0008,
+      "zero": 0.2187,
+      "mean": 0.0032,
+      "plain_rise_zero": 0.0122,
+      "plain_rise_mean": -0.0031
+    },
+    {
+      "head": "6.4",
+      "role": "",
+      "grad_zero": 0.1944,
+      "grad_mean": -0.027,
+      "dla": -0.0176,
+      "zero": 0.3157,
+      "mean": -0.0206,
+      "plain_rise_zero": 0.0086,
+      "plain_rise_mean": -0.0329
+    },
+    {
+      "head": "6.5",
+      "role": "",
+      "grad_zero": -0.2534,
+      "grad_mean": -0.0167,
+      "dla": 0.0132,
+      "zero": -0.2005,
+      "mean": -0.0129,
+      "plain_rise_zero": 0.0025,
+      "plain_rise_mean": 0.0147
+    },
+    {
+      "head": "6.6",
+      "role": "",
+      "grad_zero": 0.1205,
+      "grad_mean": -0.0604,
+      "dla": 0.0308,
+      "zero": 0.1779,
+      "mean": -0.043,
+      "plain_rise_zero": 0.0005,
+      "plain_rise_mean": 0.0209
+    },
+    {
+      "head": "6.7",
+      "role": "",
+      "grad_zero": 0.2337,
+      "grad_mean": 0.038,
+      "dla": 0.0112,
+      "zero": 0.2765,
+      "mean": 0.0425,
+      "plain_rise_zero": 0.0083,
+      "plain_rise_mean": -0.0201
+    },
+    {
+      "head": "6.8",
+      "role": "",
+      "grad_zero": 0.0576,
+      "grad_mean": 0.0175,
+      "dla": -0.008,
+      "zero": 0.1052,
+      "mean": 0.0185,
+      "plain_rise_zero": -0.0007,
+      "plain_rise_mean": -0.0004
+    },
+    {
+      "head": "6.9",
+      "role": "induction",
+      "grad_zero": 0.044,
+      "grad_mean": 0.0099,
+      "dla": 0.0012,
+      "zero": 0.039,
+      "mean": 0.0109,
+      "plain_rise_zero": 0.0023,
+      "plain_rise_mean": -0.0025
+    },
+    {
+      "head": "6.10",
+      "role": "",
+      "grad_zero": 0.0304,
+      "grad_mean": 0.0185,
+      "dla": 0.0014,
+      "zero": 0.04,
+      "mean": 0.0187,
+      "plain_rise_zero": 0.0101,
+      "plain_rise_mean": -0.0234
+    },
+    {
+      "head": "6.11",
+      "role": "",
+      "grad_zero": 0.0774,
+      "grad_mean": -0.0038,
+      "dla": 0.002,
+      "zero": 0.1091,
+      "mean": -0.0017,
+      "plain_rise_zero": 0.0101,
+      "plain_rise_mean": 0.0038
+    },
+    {
+      "head": "7.0",
+      "role": "",
+      "grad_zero": 0.0933,
+      "grad_mean": 0.0036,
+      "dla": 0.0016,
+      "zero": 0.1077,
+      "mean": 0.0036,
+      "plain_rise_zero": 0.0142,
+      "plain_rise_mean": 0.0075
+    },
+    {
+      "head": "7.1",
+      "role": "",
+      "grad_zero": -0.0191,
+      "grad_mean": -0.0143,
+      "dla": -0.0031,
+      "zero": -0.0044,
+      "mean": -0.0139,
+      "plain_rise_zero": -0.0012,
+      "plain_rise_mean": -0.0074
+    },
+    {
+      "head": "7.2",
+      "role": "",
+      "grad_zero": 0.0484,
+      "grad_mean": -0.0,
+      "dla": 0.0006,
+      "zero": 0.0497,
+      "mean": -0.0,
+      "plain_rise_zero": 0.0052,
+      "plain_rise_mean": -0.0003
+    },
+    {
+      "head": "7.3",
+      "role": "S-inhibition",
+      "grad_zero": 0.2493,
+      "grad_mean": 0.3733,
+      "dla": 0.1292,
+      "zero": 0.347,
+      "mean": 0.4057,
+      "plain_rise_zero": -0.0183,
+      "plain_rise_mean": -0.0063
+    },
+    {
+      "head": "7.4",
+      "role": "",
+      "grad_zero": 0.1361,
+      "grad_mean": 0.0147,
+      "dla": -0.002,
+      "zero": 0.151,
+      "mean": 0.0151,
+      "plain_rise_zero": 0.0177,
+      "plain_rise_mean": 0.0208
+    },
+    {
+      "head": "7.5",
+      "role": "",
+      "grad_zero": 0.0253,
+      "grad_mean": -0.0419,
+      "dla": -0.0356,
+      "zero": 0.0616,
+      "mean": -0.04,
+      "plain_rise_zero": 0.021,
+      "plain_rise_mean": -0.0107
+    },
+    {
+      "head": "7.6",
+      "role": "",
+      "grad_zero": -0.0487,
+      "grad_mean": 0.0214,
+      "dla": 0.0117,
+      "zero": 0.0172,
+      "mean": 0.0238,
+      "plain_rise_zero": 0.0282,
+      "plain_rise_mean": 0.0219
+    },
+    {
+      "head": "7.7",
+      "role": "",
+      "grad_zero": 0.0867,
+      "grad_mean": 0.004,
+      "dla": -0.0013,
+      "zero": 0.0955,
+      "mean": 0.0047,
+      "plain_rise_zero": 0.0123,
+      "plain_rise_mean": -0.0063
+    },
+    {
+      "head": "7.8",
+      "role": "",
+      "grad_zero": 0.14,
+      "grad_mean": 0.0117,
+      "dla": -0.0281,
+      "zero": 0.1743,
+      "mean": 0.0128,
+      "plain_rise_zero": 0.0106,
+      "plain_rise_mean": 0.0032
+    },
+    {
+      "head": "7.9",
+      "role": "S-inhibition",
+      "grad_zero": 0.3874,
+      "grad_mean": 0.4614,
+      "dla": 0.1459,
+      "zero": 0.4458,
+      "mean": 0.4724,
+      "plain_rise_zero": 0.0089,
+      "plain_rise_mean": 0.0032
+    },
+    {
+      "head": "7.10",
+      "role": "",
+      "grad_zero": 0.0943,
+      "grad_mean": 0.004,
+      "dla": 0.0064,
+      "zero": 0.0962,
+      "mean": 0.004,
+      "plain_rise_zero": 0.0003,
+      "plain_rise_mean": -0.0007
+    },
+    {
+      "head": "7.11",
+      "role": "",
+      "grad_zero": 0.1577,
+      "grad_mean": -0.0297,
+      "dla": 0.0032,
+      "zero": 0.1713,
+      "mean": -0.0273,
+      "plain_rise_zero": 0.0019,
+      "plain_rise_mean": -0.001
+    },
+    {
+      "head": "8.0",
+      "role": "",
+      "grad_zero": 0.0068,
+      "grad_mean": 0.0033,
+      "dla": -0.0109,
+      "zero": 0.0152,
+      "mean": 0.0034,
+      "plain_rise_zero": 0.0031,
+      "plain_rise_mean": 0.0058
+    },
+    {
+      "head": "8.1",
+      "role": "",
+      "grad_zero": 0.0186,
+      "grad_mean": -0.0017,
+      "dla": -0.0003,
+      "zero": 0.0182,
+      "mean": -0.0017,
+      "plain_rise_zero": 0.0013,
+      "plain_rise_mean": 0.0003
+    },
+    {
+      "head": "8.2",
+      "role": "",
+      "grad_zero": -0.1185,
+      "grad_mean": 0.0047,
+      "dla": -0.0187,
+      "zero": -0.1155,
+      "mean": 0.007,
+      "plain_rise_zero": 0.0167,
+      "plain_rise_mean": -0.0329
+    },
+    {
+      "head": "8.3",
+      "role": "",
+      "grad_zero": 0.8574,
+      "grad_mean": 0.238,
+      "dla": 0.1044,
+      "zero": 0.8904,
+      "mean": 0.2391,
+      "plain_rise_zero": -0.0009,
+      "plain_rise_mean": -0.0067
+    },
+    {
+      "head": "8.4",
+      "role": "",
+      "grad_zero": 0.1282,
+      "grad_mean": -0.0007,
+      "dla": 0.0079,
+      "zero": 0.1235,
+      "mean": 0.0001,
+      "plain_rise_zero": 0.0118,
+      "plain_rise_mean": 0.0094
+    },
+    {
+      "head": "8.5",
+      "role": "",
+      "grad_zero": -0.0248,
+      "grad_mean": -0.0061,
+      "dla": -0.015,
+      "zero": -0.0405,
+      "mean": -0.0022,
+      "plain_rise_zero": 0.0055,
+      "plain_rise_mean": 0.0
+    },
+    {
+      "head": "8.6",
+      "role": "S-inhibition",
+      "grad_zero": 0.6763,
+      "grad_mean": 0.4853,
+      "dla": -0.0256,
+      "zero": 0.6915,
+      "mean": 0.4826,
+      "plain_rise_zero": 0.0105,
+      "plain_rise_mean": -0.0055
+    },
+    {
+      "head": "8.7",
+      "role": "",
+      "grad_zero": 0.0906,
+      "grad_mean": 0.0111,
+      "dla": 0.0042,
+      "zero": 0.1049,
+      "mean": 0.0113,
+      "plain_rise_zero": 0.0168,
+      "plain_rise_mean": 0.0137
+    },
+    {
+      "head": "8.8",
+      "role": "",
+      "grad_zero": 0.0387,
+      "grad_mean": -0.01,
+      "dla": -0.0321,
+      "zero": 0.0422,
+      "mean": -0.0094,
+      "plain_rise_zero": 0.005,
+      "plain_rise_mean": -0.028
+    },
+    {
+      "head": "8.9",
+      "role": "",
+      "grad_zero": -0.0151,
+      "grad_mean": 0.0142,
+      "dla": 0.0075,
+      "zero": -0.0154,
+      "mean": 0.0142,
+      "plain_rise_zero": 0.0021,
+      "plain_rise_mean": -0.0191
+    },
+    {
+      "head": "8.10",
+      "role": "S-inhibition",
+      "grad_zero": 0.8486,
+      "grad_mean": 0.9403,
+      "dla": 0.4345,
+      "zero": 0.6564,
+      "mean": 0.8918,
+      "plain_rise_zero": 0.0134,
+      "plain_rise_mean": 0.0463
+    },
+    {
+      "head": "8.11",
+      "role": "",
+      "grad_zero": -0.2169,
+      "grad_mean": -0.0747,
+      "dla": -0.0966,
+      "zero": -0.2146,
+      "mean": -0.074,
+      "plain_rise_zero": 0.008,
+      "plain_rise_mean": -0.0017
+    },
+    {
+      "head": "9.0",
+      "role": "backup name mover",
+      "grad_zero": 0.0431,
+      "grad_mean": 0.0183,
+      "dla": 0.1094,
+      "zero": 0.0451,
+      "mean": 0.0188,
+      "plain_rise_zero": 0.0008,
+      "plain_rise_mean": -0.0058
+    },
+    {
+      "head": "9.1",
+      "role": "",
+      "grad_zero": 0.0126,
+      "grad_mean": -0.0037,
+      "dla": 0.0002,
+      "zero": 0.0123,
+      "mean": -0.0037,
+      "plain_rise_zero": 0.0048,
+      "plain_rise_mean": -0.0048
+    },
+    {
+      "head": "9.2",
+      "role": "",
+      "grad_zero": -0.0487,
+      "grad_mean": -0.0014,
+      "dla": 0.0009,
+      "zero": -0.0492,
+      "mean": -0.0011,
+      "plain_rise_zero": 0.0052,
+      "plain_rise_mean": -0.0191
+    },
+    {
+      "head": "9.3",
+      "role": "",
+      "grad_zero": -0.0199,
+      "grad_mean": 0.1135,
+      "dla": -0.0077,
+      "zero": -0.0335,
+      "mean": 0.111,
+      "plain_rise_zero": 0.0175,
+      "plain_rise_mean": -0.0124
+    },
+    {
+      "head": "9.4",
+      "role": "",
+      "grad_zero": 0.4218,
+      "grad_mean": 0.086,
+      "dla": 0.0275,
+      "zero": 0.4034,
+      "mean": 0.0854,
+      "plain_rise_zero": -0.0085,
+      "plain_rise_mean": -0.0158
+    },
+    {
+      "head": "9.5",
+      "role": "",
+      "grad_zero": 0.1601,
+      "grad_mean": 0.0567,
+      "dla": 0.0827,
+      "zero": 0.1466,
+      "mean": 0.0567,
+      "plain_rise_zero": 0.0049,
+      "plain_rise_mean": 0.0264
+    },
+    {
+      "head": "9.6",
+      "role": "name mover",
+      "grad_zero": -0.3618,
+      "grad_mean": -0.2738,
+      "dla": 1.2105,
+      "zero": -0.6142,
+      "mean": -0.4392,
+      "plain_rise_zero": 0.0006,
+      "plain_rise_mean": -0.0058
+    },
+    {
+      "head": "9.7",
+      "role": "backup name mover",
+      "grad_zero": 0.2556,
+      "grad_mean": 0.2128,
+      "dla": 0.0518,
+      "zero": 0.2574,
+      "mean": 0.2234,
+      "plain_rise_zero": 0.0092,
+      "plain_rise_mean": -0.0127
+    },
+    {
+      "head": "9.8",
+      "role": "",
+      "grad_zero": -0.2586,
+      "grad_mean": -0.1583,
+      "dla": -0.3552,
+      "zero": -0.2512,
+      "mean": -0.1492,
+      "plain_rise_zero": -0.0041,
+      "plain_rise_mean": -0.0122
+    },
+    {
+      "head": "9.9",
+      "role": "name mover",
+      "grad_zero": 0.4379,
+      "grad_mean": 0.5411,
+      "dla": 2.9441,
+      "zero": -0.0336,
+      "mean": 0.1008,
+      "plain_rise_zero": 0.0013,
+      "plain_rise_mean": 0.0009
+    },
+    {
+      "head": "9.10",
+      "role": "",
+      "grad_zero": 0.0766,
+      "grad_mean": 0.0055,
+      "dla": -0.0002,
+      "zero": 0.0738,
+      "mean": 0.0055,
+      "plain_rise_zero": 0.0138,
+      "plain_rise_mean": 0.0095
+    },
+    {
+      "head": "9.11",
+      "role": "",
+      "grad_zero": -0.0114,
+      "grad_mean": -0.0083,
+      "dla": -0.0412,
+      "zero": -0.0111,
+      "mean": -0.0083,
+      "plain_rise_zero": 0.0045,
+      "plain_rise_mean": 0.0009
+    },
+    {
+      "head": "10.0",
+      "role": "name mover",
+      "grad_zero": 0.3499,
+      "grad_mean": 0.3531,
+      "dla": 0.5628,
+      "zero": 0.3209,
+      "mean": 0.328,
+      "plain_rise_zero": -0.0008,
+      "plain_rise_mean": -0.016
+    },
+    {
+      "head": "10.1",
+      "role": "backup name mover",
+      "grad_zero": -0.115,
+      "grad_mean": 0.0073,
+      "dla": 0.1802,
+      "zero": -0.1259,
+      "mean": 0.0072,
+      "plain_rise_zero": 0.0013,
+      "plain_rise_mean": -0.0039
+    },
+    {
+      "head": "10.2",
+      "role": "backup name mover",
+      "grad_zero": -0.1217,
+      "grad_mean": -0.2071,
+      "dla": -0.2322,
+      "zero": -0.121,
+      "mean": -0.2096,
+      "plain_rise_zero": 0.0053,
+      "plain_rise_mean": -0.0019
+    },
+    {
+      "head": "10.3",
+      "role": "",
+      "grad_zero": 0.0689,
+      "grad_mean": -0.0365,
+      "dla": -0.0386,
+      "zero": 0.0704,
+      "mean": -0.036,
+      "plain_rise_zero": -0.0059,
+      "plain_rise_mean": -0.0096
+    },
+    {
+      "head": "10.4",
+      "role": "",
+      "grad_zero": -0.0317,
+      "grad_mean": 0.0019,
+      "dla": -0.0054,
+      "zero": -0.0322,
+      "mean": 0.0022,
+      "plain_rise_zero": 0.0101,
+      "plain_rise_mean": -0.0094
+    },
+    {
+      "head": "10.5",
+      "role": "",
+      "grad_zero": -0.0544,
+      "grad_mean": -0.0044,
+      "dla": -0.0,
+      "zero": -0.054,
+      "mean": -0.0043,
+      "plain_rise_zero": 0.0005,
+      "plain_rise_mean": -0.017
+    },
+    {
+      "head": "10.6",
+      "role": "backup name mover",
+      "grad_zero": 0.2837,
+      "grad_mean": 0.2228,
+      "dla": 0.4032,
+      "zero": 0.2781,
+      "mean": 0.2216,
+      "plain_rise_zero": -0.023,
+      "plain_rise_mean": -0.0162
+    },
+    {
+      "head": "10.7",
+      "role": "negative name mover",
+      "grad_zero": -1.1422,
+      "grad_mean": -1.0784,
+      "dla": -2.206,
+      "zero": -1.537,
+      "mean": -1.5019,
+      "plain_rise_zero": 0.0093,
+      "plain_rise_mean": 0.0098
+    },
+    {
+      "head": "10.8",
+      "role": "",
+      "grad_zero": 0.0228,
+      "grad_mean": -0.0003,
+      "dla": 0.0001,
+      "zero": 0.0221,
+      "mean": -0.0003,
+      "plain_rise_zero": -0.0108,
+      "plain_rise_mean": -0.0001
+    },
+    {
+      "head": "10.9",
+      "role": "",
+      "grad_zero": -0.0115,
+      "grad_mean": 0.0294,
+      "dla": -0.0621,
+      "zero": -0.0153,
+      "mean": 0.0337,
+      "plain_rise_zero": -0.0122,
+      "plain_rise_mean": -0.0052
+    },
+    {
+      "head": "10.10",
+      "role": "backup name mover",
+      "grad_zero": 0.1612,
+      "grad_mean": 0.1565,
+      "dla": 0.5863,
+      "zero": 0.1563,
+      "mean": 0.157,
+      "plain_rise_zero": 0.0007,
+      "plain_rise_mean": 0.0002
+    },
+    {
+      "head": "10.11",
+      "role": "",
+      "grad_zero": 0.0052,
+      "grad_mean": 0.0095,
+      "dla": 0.0236,
+      "zero": 0.0046,
+      "mean": 0.0095,
+      "plain_rise_zero": 0.0211,
+      "plain_rise_mean": 0.0148
+    },
+    {
+      "head": "11.0",
+      "role": "",
+      "grad_zero": 0.0788,
+      "grad_mean": 0.021,
+      "dla": 0.0126,
+      "zero": 0.5254,
+      "mean": 0.0216,
+      "plain_rise_zero": 0.1169,
+      "plain_rise_mean": 0.0145
+    },
+    {
+      "head": "11.1",
+      "role": "",
+      "grad_zero": 0.2006,
+      "grad_mean": 0.1666,
+      "dla": 0.2229,
+      "zero": 0.2071,
+      "mean": 0.1686,
+      "plain_rise_zero": 0.0045,
+      "plain_rise_mean": -0.0022
+    },
+    {
+      "head": "11.2",
+      "role": "backup name mover",
+      "grad_zero": -0.2924,
+      "grad_mean": -0.2395,
+      "dla": -0.2496,
+      "zero": -0.2945,
+      "mean": -0.2386,
+      "plain_rise_zero": -0.0003,
+      "plain_rise_mean": -0.008
+    },
+    {
+      "head": "11.3",
+      "role": "",
+      "grad_zero": 0.0419,
+      "grad_mean": 0.0903,
+      "dla": 0.0663,
+      "zero": 0.0465,
+      "mean": 0.0917,
+      "plain_rise_zero": 0.0186,
+      "plain_rise_mean": -0.0072
+    },
+    {
+      "head": "11.4",
+      "role": "",
+      "grad_zero": 0.0025,
+      "grad_mean": -0.0009,
+      "dla": -0.028,
+      "zero": 0.0073,
+      "mean": -0.0005,
+      "plain_rise_zero": 0.0053,
+      "plain_rise_mean": 0.0015
+    },
+    {
+      "head": "11.5",
+      "role": "",
+      "grad_zero": -0.0111,
+      "grad_mean": -0.0087,
+      "dla": -0.0137,
+      "zero": -0.0089,
+      "mean": -0.0083,
+      "plain_rise_zero": -0.0006,
+      "plain_rise_mean": 0.0005
+    },
+    {
+      "head": "11.6",
+      "role": "",
+      "grad_zero": 0.0082,
+      "grad_mean": 0.0431,
+      "dla": 0.0418,
+      "zero": 0.0111,
+      "mean": 0.0442,
+      "plain_rise_zero": 0.0104,
+      "plain_rise_mean": -0.0026
+    },
+    {
+      "head": "11.7",
+      "role": "",
+      "grad_zero": -0.0173,
+      "grad_mean": -0.0015,
+      "dla": -0.026,
+      "zero": -0.0145,
+      "mean": -0.0013,
+      "plain_rise_zero": 0.0002,
+      "plain_rise_mean": -0.0009
+    },
+    {
+      "head": "11.8",
+      "role": "",
+      "grad_zero": -0.0372,
+      "grad_mean": 0.0047,
+      "dla": 0.0426,
+      "zero": 0.0247,
+      "mean": 0.0061,
+      "plain_rise_zero": 0.0172,
+      "plain_rise_mean": 0.0159
+    },
+    {
+      "head": "11.9",
+      "role": "backup name mover",
+      "grad_zero": -0.0608,
+      "grad_mean": 0.0126,
+      "dla": 0.0046,
+      "zero": -0.0602,
+      "mean": 0.013,
+      "plain_rise_zero": 0.0038,
+      "plain_rise_mean": -0.0008
+    },
+    {
+      "head": "11.10",
+      "role": "negative name mover",
+      "grad_zero": -0.8145,
+      "grad_mean": -0.8459,
+      "dla": -0.775,
+      "zero": -0.7984,
+      "mean": -0.8376,
+      "plain_rise_zero": -0.0031,
+      "plain_rise_mean": 0.0039
+    },
+    {
+      "head": "11.11",
+      "role": "",
+      "grad_zero": -0.0202,
+      "grad_mean": 0.0542,
+      "dla": 0.0467,
+      "zero": -0.0179,
+      "mean": 0.0552,
+      "plain_rise_zero": 0.0031,
+      "plain_rise_mean": -0.0035
+    }
+  ],
+  "ranks": {
+    "0.9": {
+      "grad_zero": 1,
+      "grad_mean": 27,
+      "dla": 64,
+      "zero": 1,
+      "mean": 30
+    },
+    "0.1": {
+      "grad_zero": 141,
+      "grad_mean": 138,
+      "dla": 119,
+      "zero": 143,
+      "mean": 138
+    },
+    "0.10": {
+      "grad_zero": 74,
+      "grad_mean": 11,
+      "dla": 51,
+      "zero": 131,
+      "mean": 8
+    },
+    "5.9": {
+      "grad_zero": 2,
+      "grad_mean": 6,
+      "dla": 23,
+      "zero": 2,
+      "mean": 4
+    },
+    "9.9": {
+      "grad_zero": 9,
+      "grad_mean": 3,
+      "dla": 1,
+      "zero": 108,
+      "mean": 19
+    },
+    "9.6": {
+      "grad_zero": 136,
+      "grad_mean": 142,
+      "dla": 2,
+      "zero": 140,
+      "mean": 142
+    },
+    "10.0": {
+      "grad_zero": 16,
+      "grad_mean": 8,
+      "dla": 4,
+      "zero": 17,
+      "mean": 9
+    }
+  },
+  "ranks_plain_damage": {
+    "0.9": {
+      "zero": 3,
+      "mean": 96
+    },
+    "0.1": {
+      "zero": 4,
+      "mean": 1
+    },
+    "0.10": {
+      "zero": 1,
+      "mean": 50
+    },
+    "5.9": {
+      "zero": 22,
+      "mean": 18
+    },
+    "9.9": {
+      "zero": 98,
+      "mean": 68
+    },
+    "9.6": {
+      "zero": 103,
+      "mean": 111
+    },
+    "10.0": {
+      "zero": 113,
+      "mean": 132
+    }
+  },
+  "layer0": {
+    "grad_zero": [
+      0.073,
+      -0.723,
+      0.048,
+      0.001,
+      -0.08,
+      0.009,
+      0.279,
+      -0.048,
+      -0.257,
+      1.73,
+      0.012,
+      -0.406
+    ],
+    "grad_mean": [
+      -0.014,
+      -0.158,
+      -0.002,
+      -0.085,
+      -0.01,
+      -0.041,
+      -0.064,
+      -0.004,
+      0.0,
+      0.042,
+      0.231,
+      0.005
+    ],
+    "dla": [
+      -0.007,
+      -0.014,
+      0.008,
+      -0.015,
+      -0.005,
+      0.015,
+      -0.022,
+      0.0,
+      0.013,
+      0.001,
+      0.004,
+      -0.0
+    ],
+    "zero": [
+      0.058,
+      -1.477,
+      0.066,
+      -0.334,
+      -0.095,
+      -0.158,
+      0.014,
+      -0.468,
+      -0.502,
+      3.02,
+      -0.276,
+      -0.98
+    ],
+    "mean": [
+      -0.015,
+      -0.127,
+      -0.002,
+      -0.096,
+      -0.025,
+      -0.048,
+      -0.057,
+      -0.001,
+      -0.001,
+      0.041,
+      0.397,
+      0.003
+    ]
+  },
+  "head_0_9": {
+    "attention": [
+      {
+        "self": 0.0712,
+        "previous": 0.1327,
+        "BOS": 0.456,
+        "earlier copy of the same token": 0.0049
+      },
+      {
+        "from S2 to BOS": 0.396,
+        "from S2 to IO": 0.0736,
+        "from S2 to S1": 0.0158,
+        "from S2 to S2": 0.0152,
+        "from END to BOS": 0.212,
+        "from END to IO": 0.0377,
+        "from END to S1": 0.0344,
+        "from END to S2": 0.0367,
+        "from END to END": 0.0865
+      }
+    ],
+    "ablations": {
+      "zero": {
+        "drop_io_logit": 4.33615779876709,
+        "drop_s_logit": 1.3164771795272827,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.23449760675430298,
+            "to_S": 0.23125925660133362
+          },
+          "9.6": {
+            "to_IO": 0.220004141330719,
+            "to_S": 0.2822902798652649
+          },
+          "10.0": {
+            "to_IO": 0.22380496561527252,
+            "to_S": 0.23340369760990143
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.005544096231460571,
+        "drop_s_logit": -0.03499174118041992,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7010124325752258,
+            "to_S": 0.09973020851612091
+          },
+          "9.6": {
+            "to_IO": 0.5957807898521423,
+            "to_S": 0.1748768836259842
+          },
+          "10.0": {
+            "to_IO": 0.31617316603660583,
+            "to_S": 0.19145265221595764
+          }
+        }
+      }
+    }
+  },
+  "layer0_attention": {
+    "0.0": {
+      "self": 0.0904,
+      "previous": 0.1409,
+      "BOS": 0.4317,
+      "earlier copy of the same token": 0.0072
+    },
+    "0.1": {
+      "self": 0.9093,
+      "previous": 0.0057,
+      "BOS": 0.0014,
+      "earlier copy of the same token": 0.0614
+    },
+    "0.2": {
+      "self": 0.1114,
+      "previous": 0.1187,
+      "BOS": 0.5094,
+      "earlier copy of the same token": 0.0107
+    },
+    "0.3": {
+      "self": 0.8269,
+      "previous": 0.0721,
+      "BOS": 0.0294,
+      "earlier copy of the same token": 0.0012
+    },
+    "0.4": {
+      "self": 0.4638,
+      "previous": 0.1924,
+      "BOS": 0.1197,
+      "earlier copy of the same token": 0.0082
+    },
+    "0.5": {
+      "self": 0.6978,
+      "previous": 0.0258,
+      "BOS": 0.0888,
+      "earlier copy of the same token": 0.0595
+    },
+    "0.6": {
+      "self": 0.1157,
+      "previous": 0.163,
+      "BOS": 0.3265,
+      "earlier copy of the same token": 0.0189
+    },
+    "0.7": {
+      "self": 0.1947,
+      "previous": 0.3143,
+      "BOS": 0.2009,
+      "earlier copy of the same token": 0.0018
+    },
+    "0.8": {
+      "self": 0.2232,
+      "previous": 0.1348,
+      "BOS": 0.2707,
+      "earlier copy of the same token": 0.013
+    },
+    "0.9": {
+      "self": 0.0712,
+      "previous": 0.1327,
+      "BOS": 0.456,
+      "earlier copy of the same token": 0.0049
+    },
+    "0.10": {
+      "self": 0.1907,
+      "previous": 0.1142,
+      "BOS": 0.3385,
+      "earlier copy of the same token": 0.0217
+    },
+    "0.11": {
+      "self": 0.1032,
+      "previous": 0.1364,
+      "BOS": 0.4173,
+      "earlier copy of the same token": 0.0074
+    }
+  },
+  "focus": {
+    "0.1": {
+      "zero": {
+        "drop_io_logit": -0.7713441252708435,
+        "drop_s_logit": 0.7053151726722717,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.8284723162651062,
+            "to_S": 0.05481418967247009
+          },
+          "9.6": {
+            "to_IO": 0.726856529712677,
+            "to_S": 0.11559422314167023
+          },
+          "10.0": {
+            "to_IO": 0.319610595703125,
+            "to_S": 0.1457577496767044
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": -0.21704992651939392,
+        "drop_s_logit": -0.0898171067237854,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7150179147720337,
+            "to_S": 0.09927241504192352
+          },
+          "9.6": {
+            "to_IO": 0.6006776094436646,
+            "to_S": 0.1788453757762909
+          },
+          "10.0": {
+            "to_IO": 0.31884291768074036,
+            "to_S": 0.2058667540550232
+          }
+        }
+      }
+    },
+    "0.9": {
+      "zero": {
+        "drop_io_logit": 4.33615779876709,
+        "drop_s_logit": 1.3164771795272827,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.23449760675430298,
+            "to_S": 0.23125925660133362
+          },
+          "9.6": {
+            "to_IO": 0.220004141330719,
+            "to_S": 0.2822902798652649
+          },
+          "10.0": {
+            "to_IO": 0.22380496561527252,
+            "to_S": 0.23340369760990143
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.005544096231460571,
+        "drop_s_logit": -0.03499174118041992,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7010124325752258,
+            "to_S": 0.09973020851612091
+          },
+          "9.6": {
+            "to_IO": 0.5957807898521423,
+            "to_S": 0.1748768836259842
+          },
+          "10.0": {
+            "to_IO": 0.31617316603660583,
+            "to_S": 0.19145265221595764
+          }
+        }
+      }
+    },
+    "0.10": {
+      "zero": {
+        "drop_io_logit": -0.3095126450061798,
+        "drop_s_logit": -0.033427655696868896,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7271609902381897,
+            "to_S": 0.11652594804763794
+          },
+          "9.6": {
+            "to_IO": 0.6336933374404907,
+            "to_S": 0.19872614741325378
+          },
+          "10.0": {
+            "to_IO": 0.38044238090515137,
+            "to_S": 0.21248550713062286
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.18195059895515442,
+        "drop_s_logit": -0.2153497338294983,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.6510334610939026,
+            "to_S": 0.10868337750434875
+          },
+          "9.6": {
+            "to_IO": 0.5439687967300415,
+            "to_S": 0.19183430075645447
+          },
+          "10.0": {
+            "to_IO": 0.3112020790576935,
+            "to_S": 0.20744197070598602
+          }
+        }
+      }
+    },
+    "5.9": {
+      "zero": {
+        "drop_io_logit": 1.338162899017334,
+        "drop_s_logit": 0.03626531362533569,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.533612072467804,
+            "to_S": 0.17985370755195618
+          },
+          "9.6": {
+            "to_IO": 0.39449194073677063,
+            "to_S": 0.28105488419532776
+          },
+          "10.0": {
+            "to_IO": 0.25832173228263855,
+            "to_S": 0.22984060645103455
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.06760576367378235,
+        "drop_s_logit": -0.45359382033348083,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.6558313965797424,
+            "to_S": 0.14481326937675476
+          },
+          "9.6": {
+            "to_IO": 0.5373687148094177,
+            "to_S": 0.22488197684288025
+          },
+          "10.0": {
+            "to_IO": 0.31033796072006226,
+            "to_S": 0.22550973296165466
+          }
+        }
+      }
+    },
+    "9.6": {
+      "zero": {
+        "drop_io_logit": -0.4922669231891632,
+        "drop_s_logit": 0.12197679281234741,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.5440011620521545,
+            "to_S": 0.20785290002822876
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": -0.32063284516334534,
+        "drop_s_logit": 0.11859586834907532,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.47320306301116943,
+            "to_S": 0.1929653137922287
+          }
+        }
+      }
+    },
+    "9.9": {
+      "zero": {
+        "drop_io_logit": 0.4554206430912018,
+        "drop_s_logit": 0.4890415072441101,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.41495299339294434,
+            "to_S": 0.22135306894779205
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.263099730014801,
+        "drop_s_logit": 0.16227039694786072,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.3939182460308075,
+            "to_S": 0.21221709251403809
+          }
+        }
+      }
+    },
+    "10.0": {
+      "zero": {
+        "drop_io_logit": 0.49899187684059143,
+        "drop_s_logit": 0.17807793617248535,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.31552547216415405,
+            "to_S": 0.1902109831571579
+          }
+        }
+      },
+      "mean": {
+        "drop_io_logit": 0.4377518892288208,
+        "drop_s_logit": 0.10971331596374512,
+        "name_mover_attention": {
+          "9.9": {
+            "to_IO": 0.7055966258049011,
+            "to_S": 0.09756002575159073
+          },
+          "9.6": {
+            "to_IO": 0.6007075905799866,
+            "to_S": 0.17263568937778473
+          },
+          "10.0": {
+            "to_IO": 0.31552547216415405,
+            "to_S": 0.1902109831571579
+          }
+        }
+      }
+    }
+  },
+  "name_mover_attention_clean": {
+    "9.9": {
+      "to_IO": 0.7056,
+      "to_S": 0.0976
+    },
+    "9.6": {
+      "to_IO": 0.6007,
+      "to_S": 0.1726
+    },
+    "10.0": {
+      "to_IO": 0.3155,
+      "to_S": 0.1902
+    }
+  }
+}

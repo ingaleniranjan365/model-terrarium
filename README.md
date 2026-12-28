@@ -34,14 +34,17 @@ Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse a
   application's request span. Or JSON.
 - **Link store (`modeltrace links`).** Records many prompts into one SQLite file as linked objects: each run's answer,
   every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from
-  the predicting token), and zero-ablation evidence for the top heads and neurons against random controls. Then you
+  the predicting token), and ablation evidence for the top heads and neurons against random controls from the same
+  layer. Ablation is zeroing by default, or mean ablation over reference prompts (`means=links.means_from(model,
+  prompts)`), which is fairer to early components: see
+  [why head 0.9 looked decisive and wasn't](docs/reports/2026-12-28-ioi-head-0-9.md). Then you
   can ask questions that span prompts: which heads decided the answer most often, every run where head 9.9 mattered,
   one run as a linked view (or as an OpenTelemetry trace). `modeltrace links view` writes the store as one static
   HTML page, with the data embedded and nothing fetched: components ranked across runs (how often each was a top push,
   its mean push, how often the switch-off proof held), every run where one component mattered (its push, the token it
   read most, the drop when switched off next to the random controls), and one run's prompt, top components and answer
-  as a diagram. It is a first version: pushes are first-order estimates, ablation is zero ablation one component at a
-  time, and it does not yet compare runs over time or across models.
+  as a diagram. It is a first version: pushes are first-order estimates, ablation is one component at a time, and it
+  does not yet compare runs over time or across models.
 
 ```bash
 uv sync
@@ -69,7 +72,8 @@ These carry over from [prodproxy](https://github.com/ingaleniranjan365/prodproxy
   explain (`unexplained_variance`).
 - **Runs on a laptop.** Small open models, CPU only.
 
-New to interpretability? [docs/CONCEPTS.md](docs/CONCEPTS.md) explains what a trace shows, for engineers. Plans: [docs/ROADMAP.md](docs/ROADMAP.md).
+New to interpretability? [docs/CONCEPTS.md](docs/CONCEPTS.md) explains what a trace shows, for engineers. Plans: [docs/ROADMAP.md](docs/ROADMAP.md). Reports on
+specific questions: [docs/reports/](docs/reports/).
 
 ## Where it's going
 

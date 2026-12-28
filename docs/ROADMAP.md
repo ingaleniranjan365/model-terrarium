@@ -21,6 +21,8 @@ Make what happens inside a language model as easy to inspect as a request in a d
   reads, confirmed by), with queries across prompts. First version; see below for what it lacks.
 - `links view` (28 Dec 2026): the link store as one self-contained HTML page: components ranked across runs, every
   run where one mattered, and one run's linked objects as a diagram, with the evidence numbers shown.
+- Mean ablation and same-layer controls in the link store (28 Dec 2026), after zero ablation made a layer-0 head look
+  decisive on IOI ([report](reports/2026-12-28-ioi-head-0-9.md)).
 
 ## Next
 
@@ -28,8 +30,8 @@ Make what happens inside a language model as easy to inspect as a request in a d
    literature reports.
 2. **Patching across prompts** (clean vs corrupted), next to feature ablation.
 3. **Many-prompt views:** feature activity as metrics, with a Grafana dashboard. The link store is the first piece.
-   Still missing: comparing the same component across model versions or checkpoints, mean ablation and path patching
-   as stronger evidence, and links between components (head A's output read by head B). The viewer for the linked
+   Still missing: comparing the same component across model versions or checkpoints, path patching to separate a
+   component's direct and indirect effects, and links between components (head A's output read by head B). The viewer for the linked
    objects is done (`links view`).
 4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.

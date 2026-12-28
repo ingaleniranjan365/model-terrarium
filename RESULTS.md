@@ -375,3 +375,28 @@ Seeds 0 and 1 ran on the Mac (24 min); the matched-loss row was run afterwards i
   loss; the matched row above is the closest this run gets, comparing circuits at equal loss, not models of equal loss.
 - **Smaller than the paper's 16×.** Magnitude pruning is a crude search (the paper learns node masks), so both circuit
   sizes are upper bounds; the dense model in particular can't be pruned far by magnitude alone.
+
+## 28 Dec 2026: head 0.9 was a zero-ablation artefact
+
+The link store's first IOI run (32 prompts, zero ablation, random controls from any layer) named head 0.9 the head
+that decided the answer most often: a top-5 push in 31 of 32 prompts, mean drop 3.04 when zeroed. It isn't in the
+published circuit. `experiments/ioi_head_checks.py` measured all 144 heads five ways on the same prompts:
+
+| Head | Zeroed: drop (rank) | Mean-ablated: drop (rank) | Direct effect (rank) |
+|---|---|---|---|
+| 0.9 | +3.02 (1) | +0.04 (30) | +0.00 (64) |
+| 8.10, S-inhibition | +0.66 (7) | +0.89 (1) | +0.43 (5) |
+| 9.9, name mover | −0.03 (108) | +0.10 (19) | +2.94 (1) |
+
+- **Zeroing removes a near-constant vector later layers rely on.** Head 0.9 puts 46% of its attention on the first
+  token. Zeroed, name mover 9.9 stops telling the names apart (attention to the right name 0.71 → 0.23, the same as to
+  the wrong one), and ordinary text gets worse too (rank 3 of 144). Mean-ablated, nothing changes.
+- **Mean ablation brings back the paper's circuit:** 9 of its top 10 heads are in Wang et al.'s circuit (counting the
+  two its appendix calls fuzzy, 5.9 and 0.10).
+- **The gradient estimates were fine** (r = 0.91 against real zero ablation, 0.96 against real mean ablation); the
+  wrong ablation was being estimated.
+- **Fix (0c8a889):** mean ablation from reference prompts and same-layer controls in the link store, now the default
+  for the IOI experiment. Rerun: 14 of the top 15 heads are in the paper's circuit; head 0.9's best rank is 26th.
+
+Full report: [docs/reports/2026-12-28-ioi-head-0-9.md](docs/reports/2026-12-28-ioi-head-0-9.md). Run outputs:
+`results/2026-12-28/`.
