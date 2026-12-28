@@ -27,3 +27,8 @@ that site.
 
 GitHub Pages can serve `site/public` (copy it into `docs/` or use a Pages workflow), or Firebase Hosting with
 `site/public` as the public directory.
+
+## Live site
+
+GitHub Pages serves the `gh-pages` branch at https://ingaleniranjan365.github.io/modeltrace/. To update it, copy
+`site/public/` (plus an empty `.nojekyll`) to that branch's root and push.

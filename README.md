@@ -1,5 +1,7 @@
 # modeltrace
 
+Website: https://ingaleniranjan365.github.io/modeltrace/
+
 ![GPT-2 small, every layer and every attention head, real activations](media/gpt2-every-layer.gif)
 
 *GPT-2 small reading "When Mary and John went to the store, John gave a drink to". Each column is one of its 12 layers:
