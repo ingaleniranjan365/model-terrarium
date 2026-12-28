@@ -263,11 +263,11 @@ function stats(c) {
   for (const r of D.runs) for (const l of r.links) if (l.c === c.id && l.rank && l.rank <= S.within) top++;
   return top;
 }
-const kinds = [...new Set(D.components.map(c => c.kind))].sort((a, b) => ["head", "neuron", "feature"].indexOf(a) - ["head", "neuron", "feature"].indexOf(b));
+const kinds = [...new Set(D.components.map(c => c.kind))].sort((a, b) => ["head", "neuron", "expert", "feature"].indexOf(a) - ["head", "neuron", "expert", "feature"].indexOf(b));
 S.kind = kinds[0] || "head";
 for (const k of kinds) $("kinds").append(el("button", { type: "button", "aria-pressed": String(k === S.kind), "data-kind": k,
   onclick: () => { S.kind = k; for (const b of $("kinds").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.kind === k)); drawRank(); } },
-  k === "head" ? "Heads" : k === "neuron" ? "Neurons" : "SAE features"));
+  k === "head" ? "Heads" : k === "neuron" ? "Neurons" : k === "expert" ? "Experts" : "SAE features"));
 $("within").addEventListener("change", e => { S.within = +e.target.value; drawRank(); });
 
 const COLS = [
@@ -372,7 +372,7 @@ function drawRun(id) {
   const byKind = {};
   for (const l of r.links) { const c = C.get(l.c); if (!c || !l.rank) continue; (byKind[c.kind] = byKind[c.kind] || []).push({ l, c }); }
   for (const k in byKind) byKind[k].sort((a, b) => a.l.rank - b.l.rank);
-  const shown = [].concat(...["head", "neuron", "feature"].map(k => (byKind[k] || []).slice(0, 5)));
+  const shown = [].concat(...["head", "neuron", "expert", "feature"].map(k => (byKind[k] || []).slice(0, 5)));
   // diagram
   const svg = $("diagram"); svg.replaceChildren(sv("title", { id: "diagram-title" }, `Run ${r.id}: prompt, top components, answer`));
   const W = 1000, rowH = 34, H = Math.max(shown.length, 3) * rowH + 40, mid = H / 2;
@@ -405,7 +405,7 @@ function drawRun(id) {
   });
   // evidence table: every stored link of this run, by kind and rank
   const all = r.links.map(l => ({ l, c: C.get(l.c) })).filter(x => x.c)
-    .sort((a, b) => ["head", "neuron", "feature"].indexOf(a.c.kind) - ["head", "neuron", "feature"].indexOf(b.c.kind) || (a.l.rank ?? 1e9) - (b.l.rank ?? 1e9));
+    .sort((a, b) => ["head", "neuron", "expert", "feature"].indexOf(a.c.kind) - ["head", "neuron", "expert", "feature"].indexOf(b.c.kind) || (a.l.rank ?? 1e9) - (b.l.rank ?? 1e9));
   $("etable").tHead.replaceChildren(el("tr", {}, ...["Component", "Rank", "Push", "Reads (share)", "Drop when off", "Control mean (max), n", "p", "Proof"]
     .map((h, i) => el("th", { scope: "col", class: [1, 2, 4, 5, 6].includes(i) ? "num" : "" }, h))));
   const tb = $("etable").tBodies[0]; tb.replaceChildren();

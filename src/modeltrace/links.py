@@ -2,9 +2,9 @@
 
 One run (a prompt through a model) produces objects and links between them:
 
-  objects   run (the prompt and the answer), component (an attention head L.H, an MLP neuron L.N, or an SAE feature
-            L:id, with Neuronpedia's label when there is one). Layers and heads count from 0, as in TransformerLens:
-            head 9.9 is layer 9 (the tenth layer), head 9.
+  objects   run (the prompt and the answer), component (an attention head L.H, an MLP neuron L.N, an expert L.E of
+            a mixture-of-experts layer, or an SAE feature L:id, with Neuronpedia's label when there is one). Layers
+            and heads count from 0, as in TransformerLens: head 9.9 is layer 9 (the tenth layer), head 9.
   links     pushes_toward  component -> answer: first-order estimate of how much the component moved the metric,
                            activation x gradient of the metric, summed over positions. For a head or neuron this
                            estimates the effect of zeroing it.
@@ -21,7 +21,7 @@ every run where head 9.9 was confirmed, how a component's effect varies across p
 
 Schema (SQLite):
   runs(id, prompt, model, created, position, answer, answer_prob, top_token, wrong, metric, metric_value, tags)
-  components(id, model, kind ['head'|'neuron'|'feature'], layer, idx, label)  unique (model, kind, layer, idx)
+  components(id, model, kind ['head'|'neuron'|'feature'|'expert'], layer, idx, label)  unique (model, kind, layer, idx)
   links(id, run_id, component_id, kind ['pushes_toward'|'reads'|'confirmed_by'], value, rank,
         token, token_pos, control_mean, control_max, controls, p_value, verdict)
     pushes_toward: value = estimated effect on the metric; rank = 1 for the biggest |value| among its kind in the run
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS runs (
   id INTEGER PRIMARY KEY, prompt TEXT NOT NULL, model TEXT NOT NULL, created TEXT NOT NULL, position INTEGER,
   answer TEXT, answer_prob REAL, top_token TEXT, wrong TEXT, metric TEXT, metric_value REAL, tags TEXT);
 CREATE TABLE IF NOT EXISTS components (
-  id INTEGER PRIMARY KEY, model TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('head','neuron','feature')),
+  id INTEGER PRIMARY KEY, model TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('head','neuron','feature','expert')),
   layer INTEGER NOT NULL, idx INTEGER NOT NULL, label TEXT, UNIQUE (model, kind, layer, idx));
 CREATE TABLE IF NOT EXISTS links (
   id INTEGER PRIMARY KEY, run_id INTEGER NOT NULL REFERENCES runs(id), component_id INTEGER NOT NULL REFERENCES components(id),
@@ -66,11 +66,13 @@ NOT_SHOWN = "not shown: the drop is not clearly bigger than zeroing random compo
 
 
 def name(kind: str, layer: int, idx: int) -> str:
-    return f"head {layer}.{idx}" if kind == "head" else f"neuron {layer}.{idx}" if kind == "neuron" else f"feature L{layer}:{idx}"
+    if kind in ("head", "neuron", "expert"):
+        return f"{kind} {layer}.{idx}"
+    return f"feature L{layer}:{idx}"
 
 
 def parse(spec: str) -> tuple[str, int, int]:
-    """'head 9.9', 'neuron 10.2378', 'feature L8:1234' -> (kind, layer, idx)."""
+    """'head 9.9', 'neuron 10.2378', 'expert 5.17', 'feature L8:1234' -> (kind, layer, idx)."""
     kind, rest = spec.strip().split(None, 1)
     if kind == "feature":
         layer, idx = rest.lstrip("L").split(":")
