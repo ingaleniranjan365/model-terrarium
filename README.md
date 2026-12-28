@@ -40,6 +40,10 @@ uv run modeltrace links view --db runs.sqlite --out viewer.html                 
 
 More: [running locally](docs/RUNNING.md), including Intel Macs, and [every command and option](docs/CLI.md).
 
+[![The 3-minute explainer: the push toward London, per layer](docs/media/explainer.gif)](docs/media/README.md)
+
+*From the 3-minute narrated explainer ([about the video](docs/media/README.md)).*
+
 ## What you get
 
 **1. A trace.** For one answer, at every layer, which features fired and how hard each one pushed toward the answer.
@@ -51,7 +55,7 @@ generic "a city goes here" features, not Paris-specific ones.
 **2. A proof.** Explanations are hypotheses until an intervention backs them. `prove` switches the top features off
 for real, reruns the prompt, and does the same with random active features as a control. Above, switching off the
 five marked features drops " London" from 0.081 to 0.007, and " Paris" becomes the top answer. Switching off random
-features made " London" rise slightly.
+features instead made " London" go up, not down.
 
 **3. Head and neuron scores.** The same push, for the model's own parts: all 144 attention heads and every MLP
 neuron. On 32 name-swap prompts, the heads that matter are the circuit a 2022 paper found by hand
@@ -107,7 +111,8 @@ Everything is dated in [RESULTS.md](RESULTS.md), including what didn't work. Lon
 | [Reports](docs/reports/README.md) | one question each, with method, numbers and limits |
 | [Results](RESULTS.md) | the dated log of every run |
 | [Roadmap](docs/ROADMAP.md) | what exists, what's next |
-| [Video](docs/media/README.md) | a short narrated explainer |
+| [Video](docs/media/README.md) | a 3-minute narrated explainer, and how the pictures are made |
+| [Website](site/README.md) | the project page, built locally (not deployed yet) |
 
 ## Principles
 

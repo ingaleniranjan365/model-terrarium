@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modeltrace: a trace for every answer a language model gives</title>
+<meta name="description" content="modeltrace is open-source observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, OpenTelemetry spans, and a store you can query across prompts. Runs on a laptop CPU.">
+<meta property="og:title" content="modeltrace: a trace for every answer a language model gives">
+<meta property="og:description" content="Which features fired at each layer, how hard each pushed toward the answer, and proof by switching them off. OpenTelemetry spans for Jaeger or Grafana. GPT-2 small on a laptop CPU.">
+<meta property="og:image" content="media/poster.jpg">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1b2d'/%3E%3Cpath d='M5 8h22v3H5zM5 13h7v3H5zM12 18h7v3h-7zM19 23h8v3h-8z' fill='%2332c7bd'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">modeltrace</a>
+    <nav aria-label="Sections">
+      <a href="#trace">One trace</a>
+      <a href="#outputs">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#findings">Findings</a>
+      <a href="#run">Run it</a>
+      <a href="https://github.com/ingaleniranjan365/modeltrace">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Every answer a language model gives has a trace.</h1>
+      <p class="lede">modeltrace records which readable features fired at each layer of a model, and how hard each one
+        pushed toward the answer. Then it <strong>checks the explanation</strong> by switching those parts off, against
+        random controls. Traces go out as <strong>OpenTelemetry spans</strong>, so Jaeger or Grafana can show a forward
+        pass like a request, and into a store you can query across many prompts.</p>
+      <pre class="cmd" aria-label="Try it with no download">git clone https://github.com/ingaleniranjan365/modeltrace && cd modeltrace
+uv sync
+uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --offline</pre>
+      <div class="links"><a href="#run">On a real model</a><a href="https://github.com/ingaleniranjan365/modeltrace">Source on GitHub</a></div>
+    </div>
+    <figure class="film">
+      <div class="film-frame">
+        <video id="film" src="media/explainer.mp4" poster="media/poster.jpg" playsinline preload="metadata" controls
+          aria-describedby="film-desc"></video>
+      </div>
+      <figcaption>
+        <span id="film-desc">modeltrace in three minutes, with narration and captions: one real trace on GPT-2 small,
+          its proof, the heads behind a name swap, and a result that turned out to be the method.</span>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="trace">
+  <div class="wrap">
+    <header>
+      <h2>One answer, traced</h2>
+      <p>GPT-2 small reads “The Eiffel Tower is in the city of” and answers “London”, 8.1%, just ahead of “Paris” at
+        6.9%. Here is its trace: one span per layer, each showing how hard that layer's top features pushed toward
+        “London”, and the feature that pushed hardest.</p>
+    </header>
+    <div class="waterfall" role="table" aria-label="Push toward London per layer">
+    <div class="span head" role="row"><span role="columnheader">span</span><span role="columnheader">push toward “London”: away | toward</span><span role="columnheader">strongest feature (label is a hypothesis)</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 0</span><span class="track" role="cell" aria-label="toward 0.14, away -0.36"><span class="neg" style="left:30.24%;width:7.49%"></span><span class="pos" style="left:37.73%;width:2.88%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.05</b> names related to a specific company or design firm</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 1</span><span class="track" role="cell" aria-label="toward 0.06, away -0.20"><span class="neg" style="left:33.52%;width:4.20%"></span><span class="pos" style="left:37.73%;width:1.25%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.02</b> names of universities, focusing on universities located in different states or regions</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 2</span><span class="track" role="cell" aria-label="toward 0.13, away -0.60"><span class="neg" style="left:25.44%;width:12.29%"></span><span class="pos" style="left:37.73%;width:2.76%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.08</b> universities and colleges names</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 3</span><span class="track" role="cell" aria-label="toward 0.42, away -1.72"><span class="neg" style="left:2.39%;width:35.33%"></span><span class="pos" style="left:37.73%;width:8.59%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.39</b> references to specific locations or cities</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 4</span><span class="track" role="cell" aria-label="toward 0.91, away -1.48"><span class="neg" style="left:7.36%;width:30.36%"></span><span class="pos" style="left:37.73%;width:18.64%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.70</b> places or locations</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 5</span><span class="track" role="cell" aria-label="toward 1.76, away -1.84"><span class="neg" style="left:0.00%;width:37.73%"></span><span class="pos" style="left:37.73%;width:36.04%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.94</b> mentions of specific cities followed by government-related text</span></div>
+    <div class="span" role="row"><span class="name" role="rowheader">layer 6</span><span class="track" role="cell" aria-label="toward 1.86, away -0.98"><span class="neg" style="left:17.53%;width:20.20%"></span><span class="pos" style="left:37.73%;width:38.07%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+0.73</b> phrases related to specific cities</span></div>
+    <div class="span hot" role="row"><span class="name" role="rowheader">layer 7</span><span class="track" role="cell" aria-label="toward 2.84, away -1.24"><span class="neg" style="left:12.23%;width:25.50%"></span><span class="pos" style="left:37.73%;width:58.20%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+2.27</b> phrases related to specific cities or locations</span></div>
+    <div class="span hot" role="row"><span class="name" role="rowheader">layer 8</span><span class="track" role="cell" aria-label="toward 2.87, away -1.27"><span class="neg" style="left:11.64%;width:26.09%"></span><span class="pos" style="left:37.73%;width:58.94%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+1.94</b> phrases related to specific cities</span></div>
+    <div class="span hot" role="row"><span class="name" role="rowheader">layer 9</span><span class="track" role="cell" aria-label="toward 3.02, away -1.16"><span class="neg" style="left:13.93%;width:23.79%"></span><span class="pos" style="left:37.73%;width:61.88%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+2.00</b> mentions of specific cities and locations within documents</span></div>
+    <div class="span hot" role="row"><span class="name" role="rowheader">layer 10</span><span class="track" role="cell" aria-label="toward 2.86, away -1.49"><span class="neg" style="left:7.07%;width:30.66%"></span><span class="pos" style="left:37.73%;width:58.67%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+1.85</b> references to different cities</span></div>
+    <div class="span hot" role="row"><span class="name" role="rowheader">layer 11</span><span class="track" role="cell" aria-label="toward 3.03, away -1.31"><span class="neg" style="left:10.87%;width:26.85%"></span><span class="pos" style="left:37.73%;width:62.27%"></span><span class="axis" style="left:37.73%"></span></span><span class="feat" role="cell"><b>+1.96</b> references to specific cities</span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--toward)"></i>pushes toward “London”</span><span><i style="background:var(--away)"></i>pushes away</span><span>5 strongest features, layers 7–11, are switched off below</span></div>
+    <p class="note">Push = a feature's activation × the slope of the answer's logit along its direction, from one
+      backward pass. Labels are <a href="https://www.neuronpedia.org">Neuronpedia</a>'s generated descriptions:
+      hypotheses. Data: <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/media/data/eiffel-trace.json">eiffel-trace.json</a>,
+      23 Dec 2026, Intel Mac CPU.</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <header>
+      <h2>Then it checks</h2>
+      <p>A push is an estimate. <code>modeltrace prove</code> switches the top features off for real, reruns the
+        prompt, and does the same with random active features as a control. An explanation counts only when it beats
+        the control.</p>
+    </header>
+    <div class="scroll">
+    <table class="table score">
+      <thead><tr><th scope="col">Switched off</th><th scope="col" class="num">“London” before</th><th scope="col" class="num">after</th><th scope="col">Top answer after</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">the top 5 features</th><td class="num">0.081</td><td class="num big away">0.007</td><td>“ Paris”</td></tr>
+        <tr><th scope="row">5 random active features, 10 times (mean)</th><td class="num">0.081</td><td class="num big">0.123</td><td>“ London”</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Verdict: causal. The features carrying the answer are generic “a city goes here” features, not
+      Paris-specific ones; with them gone, Paris wins. The Eiffel-to-Paris fact is in there, and loses to a city
+      prior.</p>
+  </div>
+</section>
+
+<section id="outputs">
+  <div class="wrap">
+    <header>
+      <h2>What you get</h2>
+      <p>One forward pass and one backward pass per prompt, read-only. Five ways to look at the result.</p>
+    </header>
+    <div class="outputs">
+      <div><h3>1 · The trace</h3><p>Per layer: the features that fired, their activation and push, and how much of
+        the layer the sparse autoencoder leaves unexplained. JSON, from <code>modeltrace trace</code>.</p></div>
+      <div><h3>2 · The proof</h3><p>Switch the top features off and rerun, against random controls. The verdict says
+        causal or not shown. <code>modeltrace prove</code>.</p></div>
+      <div><h3>3 · Heads and neurons</h3><p>The same push for the model's own parts: all 144 attention heads and every
+        MLP neuron, on the logit difference between a right and a wrong answer.</p></div>
+      <div><h3>4 · OpenTelemetry</h3><p>A span per layer with typed, searchable tags. Pass a W3C traceparent and the
+        model's spans sit under your application's request span. <code>--otlp</code>.</p></div>
+      <div><h3>5 · The link store</h3><p>Many prompts in one SQLite file, as runs, components and the evidence linking
+        them. Query across prompts, and browse it as one static page. <code>modeltrace links</code>.</p></div>
+    </div>
+    <figure class="shot wide"><img src="media/ioi-heads.png" width="1800" height="1140" loading="lazy"
+      alt="A 12 by 12 grid of GPT-2 small's attention heads, coloured by how much replacing each with its average lowers the right name's lead on 32 name-swap prompts. Heads from the published circuit are outlined; head 0.9, which looked decisive when zeroed, is dashed and barely matters here.">
+      <figcaption>Heads and neurons: on 32 name-swap prompts (“John gave a drink to … Mary”), the heads that matter
+        are the circuit Wang et al. found by hand in 2022.</figcaption></figure>
+    <div class="pair">
+      <figure class="shot"><img src="media/otel-trace.png" width="2100" height="1110" loading="lazy"
+        alt="The Eiffel trace as OpenTelemetry spans laid out like Jaeger: a forward span and twelve layer spans of about 5 ms each, with layer 7's tags: 41 active features, unexplained variance 0.037, attribution sum 1.593, top feature 22064, timing estimated.">
+        <figcaption>OpenTelemetry: span lengths are estimates from a CPU benchmark, and tagged as such.</figcaption></figure>
+      <figure class="shot"><img src="media/viewer.png" width="1750" height="1075" loading="lazy"
+        alt="The link store viewer: heads ranked by how many of 32 runs they were a top push in, with a darker bar for runs where the switch-off proof held. Head 8.10: 24 runs, held 24 of 24.">
+        <figcaption>The link store's page: which heads decided the answer most often, and how often the proof
+          held.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <header>
+      <h2>How it works</h2>
+      <p>If you read distributed traces at work, you already have most of the picture: a forward pass is a request,
+        and each layer is a service it passes through.</p>
+    </header>
+    <figure class="picture"><img src="media/architecture.svg" width="1200" height="560"
+      alt="A prompt runs once through GPT-2 small. Read-only hooks take the residual stream, attention and MLP neurons at each layer. A sparse autoencoder per layer splits each vector into features. One backward pass from the answer's logit gives every feature, head and neuron a push. Four outputs: trace, proof, OpenTelemetry, link store."></figure>
+    <ol class="steps">
+      <li><strong>Run once.</strong> The prompt goes through all 12 layers. Hooks only read.</li>
+      <li><strong>Split into features.</strong> Each layer's 768 numbers become a few dozen active features out of 24,576.</li>
+      <li><strong>Push.</strong> One backward pass from the answer gives every feature, head and neuron a push.</li>
+      <li><strong>Prove.</strong> Switch the top ones off, for real, against random ones from the same layer.</li>
+      <li><strong>Send it on.</strong> JSON, OpenTelemetry spans, or the link store.</li>
+    </ol>
+    <p class="note">Every term, for engineers new to interpretability:
+      <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/CONCEPTS.md">CONCEPTS.md</a>.</p>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <header>
+      <h2>What it has found</h2>
+      <p>Dated, on GPT-2 small and laptop-sized models, including what didn't work.</p>
+    </header>
+    <div class="scroll">
+    <table class="table findings">
+      <thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>GPT-2 small says London for the Eiffel Tower because a generic city prior wins</td><td>Switching off five “city” features: London 0.081 → 0.007, Paris becomes the top answer; random features: London rises</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#23-dec-2026-first-traces-on-gpt-2-small">23 Dec</a></td></tr>
+        <tr><td>Patching recovers the published name-swap circuit</td><td>10 of the top 12 heads are in Wang et al.'s circuit; name movers 9.9 and 9.6 strongest</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#23-dec-2026-evening-the-indirect-object-circuit-by-patching">23 Dec</a></td></tr>
+        <tr><td>A surprise that was the method: zeroing made head 0.9 look decisive</td><td>Zeroed: drop 3.02 of 3.18, rank 1. Mean-ablated: 0.04, rank 30. With mean ablation and same-layer controls, 14 of the top 15 heads are the paper's circuit</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/reports/2026-12-28-ioi-head-0-9.md">report</a></td></tr>
+        <tr><td>Four results on how models learn, reproduced on a laptop CPU</td><td>Superposition, induction heads forming in a phase change, grokking, and 6.6–7.3× smaller circuits in weight-sparse models</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#27-dec-2026-reproductions-of-how-models-learn">27 Dec</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <header>
+      <h2>Explore GPT-2, layer by layer</h2>
+      <p>Two interactive pages built from modeltrace's exports of real GPT-2 small runs.</p>
+    </header>
+    <div class="limits">
+      <div><h3><a href="https://niranjan-ingale.web.app/explore/gpt2-forward-pass/">The forward pass</a></h3><p>One sentence through all 12 layers: every attention head, every MLP neuron, and what the model would say after each layer.</p></div>
+      <div><h3><a href="https://niranjan-ingale.web.app/explore/gpt2-backward-pass/">The backward pass</a></h3><p>One training step on the same sentence: slopes flowing back from the loss through every head and neuron.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <header>
+      <h2>What a trace can't tell you</h2>
+      <p>These are early results, and the tool says so in its output.</p>
+    </header>
+    <div class="limits">
+      <div><h3>Explanations are partial</h3><p>Sparse autoencoders miss part of each layer, up to 14% in GPT-2 small's late layers. Every trace reports how much.</p></div>
+      <div><h3>Labels are hypotheses</h3><p>Feature descriptions are machine-generated. A label is a guess until a switch-off backs it.</p></div>
+      <div><h3>One part at a time misses teamwork</h3><p>Name mover 9.9 has the biggest direct push, yet removing it costs little: other heads make up for it. Path patching is next.</p></div>
+      <div><h3>Small models</h3><p>GPT-2 small on a laptop CPU. Findings here don't automatically hold for frontier models.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <header>
+      <h2>Run it</h2>
+      <p>Everything runs on a laptop CPU. You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>;
+        it fetches Python 3.11 or 3.12 if you don't have it.</p>
+    </header>
+    <div class="install">
+      <div>
+        <h3>A real model</h3>
+        <p>The first run downloads GPT-2 small and its sparse autoencoders, about 2 GB.</p>
+        <pre class="cmd">uv run modeltrace trace "The Eiffel Tower is in the city of"
+uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5</pre>
+        <h3>In Jaeger</h3>
+        <pre class="cmd">docker run --rm -p 16686:16686 -p 4318:4318 jaegertracing/jaeger:latest
+uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318</pre>
+      </div>
+      <div>
+        <h3>Many prompts</h3>
+        <p>One prompt per line, with the right and a wrong answer after tabs. Reference prompts make the proofs use
+          mean ablation.</p>
+        <pre class="cmd">uv run modeltrace links batch prompts.tsv --db runs.sqlite --means-from refs.txt
+uv run modeltrace links top --db runs.sqlite
+uv run modeltrace links view --db runs.sqlite --out viewer.html</pre>
+        <p class="note"><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/RUNNING.md">Running locally</a>,
+          including Intel Macs, and <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/CLI.md">every command</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <header>
+      <h2>Research it builds on</h2>
+      <p>modeltrace packages established methods for engineers. The methods are these papers'.</p>
+    </header>
+    <ul class="refs">
+      <li>Elhage et al., <a href="https://transformer-circuits.pub/2022/toy_model/index.html">Toy Models of Superposition</a>, Anthropic, 2022</li>
+      <li>Bricken et al., <a href="https://transformer-circuits.pub/2023/monosemantic-features/index.html">Towards Monosemanticity</a>, Anthropic, 2023</li>
+      <li>Lindsey et al., <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html">On the Biology of a Large Language Model</a>, Anthropic, 2025</li>
+      <li>Wang et al., <a href="https://arxiv.org/abs/2211.00593">Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small</a>, 2022</li>
+      <li>Heimersheim and Nanda, <a href="https://arxiv.org/abs/2404.15255">How to use and interpret activation patching</a>, 2024</li>
+      <li>McGrath et al., <a href="https://arxiv.org/abs/2307.15771">The Hydra Effect: Emergent Self-repair in Language Model Computations</a>, 2023</li>
+      <li>Lieberum et al., <a href="https://arxiv.org/abs/2408.05147">Gemma Scope</a>, Google DeepMind, 2024</li>
+      <li>Tools: <a href="https://github.com/TransformerLensOrg/TransformerLens">TransformerLens</a>, <a href="https://github.com/jbloomAus/SAELens">SAELens</a>, <a href="https://www.neuronpedia.org">Neuronpedia</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>modeltrace is on GitHub. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, with
+      <a href="https://github.com/ingaleniranjan365/prodproxy">prodproxy</a> and
+      <a href="https://github.com/ingaleniranjan365/otel-attach">otel-attach</a>.
+      <a href="https://github.com/ingaleniranjan365/modeltrace">GitHub</a>.</p>
+    <p>The video and pictures were made for this project from its own runs. Type: Archivo, Source Serif 4 and IBM
+      Plex Mono, under the <a href="fonts/OFL-archivo.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
