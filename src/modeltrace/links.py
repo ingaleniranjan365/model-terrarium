@@ -468,7 +468,7 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(n)
         p.add_argument("prompt" if n == "record" else "file")
         p.add_argument("--db", required=True)
-        p.add_argument("--preset", default="gpt2-small")
+        p.add_argument("--preset", default="gpt2-small", help="gpt2-small, gemma-2-2b, or tiny (no download)")
         if n == "record":
             p.add_argument("--answer", help="the token to explain (default: the model's top prediction)")
             p.add_argument("--wrong", help="a wrong token: the metric becomes logit(answer) - logit(wrong)")
@@ -477,6 +477,10 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--controls", type=int, default=10)
         p.add_argument("--features", action="store_true", help="also store SAE features (downloads the preset's SAEs)")
         p.add_argument("--labels", action="store_true", help="fetch Neuronpedia labels for stored features")
+        p.add_argument("--means-from", metavar="FILE",
+                       help="reference prompts, one per line, for mean ablation instead of zeroing (fairer to early "
+                            "components). Same token count as the recorded prompts gives per-position means; "
+                            "otherwise one mean over all positions")
     p = sub.add_parser("top"); p.add_argument("--db", required=True); p.add_argument("--kind", default="head")
     p.add_argument("--within", type=int, default=5, help="count runs where it was among this many biggest pushes")
     p = sub.add_parser("component"); p.add_argument("spec"); p.add_argument("--db", required=True)
@@ -499,16 +503,24 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.cmd in ("record", "batch"):
             from . import core
-            if a.features:
+            if a.preset == "tiny":
+                lens = core.load("tiny")
+                target = lens if a.features else lens.model
+            elif a.features:
                 target = core.load(a.preset)
             else:
                 from transformer_lens import HookedTransformer
                 target = HookedTransformer.from_pretrained(core.PRESETS[a.preset]["model"], device="cpu")
             items = [(a.prompt, a.answer, a.wrong)] if a.cmd == "record" else read_prompts(a.file)
+            means = None
+            if a.means_from:
+                with open(a.means_from) as fh:
+                    refs = [ln.rstrip("\n") for ln in fh if ln.strip()]
+                means = means_from(getattr(target, "model", target), refs)
             for i, (pr, ans, wr) in enumerate(items):
                 rid = record(store, target, pr, answer=ans, wrong=wr, model_name=a.preset, top=a.top,
                              prove_top=a.prove_top, controls=a.controls, features=a.features, labels=a.labels,
-                             offline=not a.labels)
+                             offline=not a.labels, means=means)
                 print(f"[{i + 1}/{len(items)}] run {rid}: {pr!r}", file=sys.stderr, flush=True)
             out = store.top_components("head") if a.cmd == "batch" else store.run_view(rid)
         elif a.cmd == "top":

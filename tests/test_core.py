@@ -118,4 +118,16 @@ assert export.load_timings("auto") == fake
 _os.environ["MODELTRACE_TIMINGS"] = fh.name + ".missing"
 assert export.load_timings("auto") is None and export.load_timings(None) is None
 del _os.environ["MODELTRACE_TIMINGS"]
+# the CLI's tiny preset: the quickstart that needs no download
+import contextlib as _cl
+import io as _io
+
+from modeltrace import cli  # noqa: E402
+
+for _cmd, _key in (("trace", "layers"), ("prove", "verdict")):
+    _buf = _io.StringIO()
+    with _cl.redirect_stdout(_buf):
+        assert cli.main([_cmd, "The Eiffel Tower is in the city of", "--preset", "tiny", "--offline", "--top", "2"]) == 0
+    assert _key in json.loads(_buf.getvalue())
+
 print("ALL OK (modeltrace core)")

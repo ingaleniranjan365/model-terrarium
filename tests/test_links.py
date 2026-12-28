@@ -121,4 +121,18 @@ try:
     raise AssertionError("per-position means on a prompt of another length should fail")
 except ValueError:
     pass
+# the CLI with the tiny preset (no download) and --means-from: proofs say mean ablation
+tsv = db.parent / "p.tsv"
+tsv.write_text("When Mary and John went to the store, John gave a drink to\t Mary\t John\n")
+refs = db.parent / "refs.txt"
+refs.write_text("When Anna and Tom went to the store, Kim gave a drink to\nWhen Lee and Sam went to the park, Ann gave a ball to\n")
+db4 = db.parent / "cli.sqlite"
+out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "batch", str(tsv), "--db", str(db4), "--preset", "tiny",
+                      "--means-from", str(refs), "--prove-top", "2", "--controls", "2"],
+                     capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
+assert out.returncode == 0, out.stderr[-2000:]
+s4 = links.Store(str(db4))
+ev = s4.db.execute("SELECT verdict FROM links WHERE kind='confirmed_by'").fetchall()
+assert ev and all("[mean ablation" in e[0] for e in ev), ev
+s4.close()
 print("ALL OK (links)")

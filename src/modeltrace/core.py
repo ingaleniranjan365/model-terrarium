@@ -49,7 +49,14 @@ class Lens:
 
 
 def load(preset: str = "gpt2-small", layers: list[int] | None = None, device: str = "cpu") -> Lens:
-    """Download (once) and load a preset's model and SAEs. Needs Hugging Face."""
+    """Download (once) and load a preset's model and SAEs. Needs Hugging Face. Preset "tiny" is a small random model
+    with random SAEs that needs no download: for trying the commands, not for results."""
+    if preset == "tiny":
+        from .testing import tiny_lens
+        lens = tiny_lens()
+        if layers is not None:
+            lens.saes = {L: s for L, s in lens.saes.items() if L in layers}
+        return lens
     from sae_lens import SAE
     from transformer_lens import HookedTransformer
     p = PRESETS[preset]

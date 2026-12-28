@@ -24,7 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("trace", "prove"):
         p = sub.add_parser(name)
         p.add_argument("prompt")
-        p.add_argument("--preset", default="gpt2-small", choices=sorted(core.PRESETS))
+        p.add_argument("--preset", default="gpt2-small", choices=sorted(core.PRESETS) + ["tiny"],
+                       help="model and SAEs (tiny: a random model with no download, for trying the commands)")
         p.add_argument("--layers", help="comma-separated layers to read (default: all the preset has SAEs for)")
         p.add_argument("--target", help="the next token to explain (default: the model's top prediction)")
         p.add_argument("--top", type=int, default=8, help="features per layer (trace) or in total (prove)")
