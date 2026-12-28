@@ -84,6 +84,11 @@ HTML page.
 
 ![The prompt runs once; hooks read each layer; SAEs split it into features; one backward pass gives every part a push; four outputs](docs/media/architecture.svg)
 
+**Where it sits.** Tools like [OpenLLMetry](https://github.com/traceloop/openllmetry) trace the calls around a
+model: which prompt went to which provider, how long it took, how many tokens. modeltrace traces inside one of those
+calls, on a model whose weights you run yourself. Its root span can sit under such a call's span, and carries the same
+GenAI attribute names.
+
 New to interpretability? [docs/CONCEPTS.md](docs/CONCEPTS.md) explains features, sparse autoencoders, push, proof
 and the rest for engineers who already read distributed traces.
 

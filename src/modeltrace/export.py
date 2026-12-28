@@ -121,13 +121,19 @@ def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: s
     layer order and the root covers them.
 
     `parent` (an OpenTelemetry Context or a W3C traceparent string) puts the root span under an application's span,
-    so a request trace and the model's internals show up as one trace. `exporter` replaces OTLP (e.g. in tests)."""
+    so a request trace and the model's internals show up as one trace. The root span also carries OpenTelemetry's
+    GenAI attributes (`gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`), so tools that
+    read LLM-call traces recognise it. `exporter` replaces OTLP (e.g. in tests)."""
     provider = _provider(service, model, endpoint, exporter)
     tracer = provider.get_tracer("modeltrace")
     start = time.time_ns()
     durs, kind, source = _durations(t, load_timings(timings))
     starts = [start + sum(durs[:i]) for i in range(len(durs))]
     root = tracer.start_span("forward", context=parent_context(parent), start_time=start)
+    root.set_attribute("gen_ai.operation.name", "text_completion")
+    if model:
+        root.set_attribute("gen_ai.request.model", model)
+    root.set_attribute("gen_ai.usage.input_tokens", len(t.tokens))
     root.set_attribute("modeltrace.prompt", t.prompt)
     root.set_attribute("modeltrace.target", t.target)
     root.set_attribute("modeltrace.prediction", [f"{tok!r} {p}" for tok, p in t.prediction])

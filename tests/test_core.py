@@ -79,6 +79,8 @@ spans = {s.name: s for s in mem.get_finished_spans()}
 root, layers = spans["forward"], [spans[f"layer {L['layer']}"] for L in t.layers]
 assert tid2 == "0af7651916cd43dd8448eb211c80319c" and root.parent.span_id == 0xb7ad6b7169203331, (tid2, root.parent)
 assert root.attributes["modeltrace.timing"] == "synthetic"
+assert root.attributes["gen_ai.operation.name"] == "text_completion" and root.attributes["gen_ai.request.model"] == "tiny"
+assert root.attributes["gen_ai.usage.input_tokens"] == len(t.tokens)
 for i, (s, L) in enumerate(zip(layers, t.layers)):
     assert s.parent.span_id == root.context.span_id
     assert s.end_time - s.start_time == export.SPAN_NS and s.start_time == root.start_time + i * export.SPAN_NS
