@@ -32,15 +32,21 @@ Make what happens inside a language model as easy to inspect as a request in a d
    has the biggest direct push on name-swap prompts, yet mean-ablating it costs little.
 2. **Compare across versions:** the same component across model checkpoints or fine-tunes, in the link store and as
    OpenTelemetry metrics, with a Grafana dashboard.
-3. **Use traces to change a model,** and check it against blind baselines: prune what traces say doesn't matter, fix
-   what they blame, steer with a direction they find (`experiments/trace_guided_edit.py`, `trace_guided_steer.py`).
+3. **Follow-ups to the trace-guided edits** ([report](reports/2026-12-28-trace-guided-edits.md)):
+   - a failure that needs one specific fact changed, where the location of the fix should matter (ROME-style
+     single-layer edits), to test whether traces pick the right layer when it counts;
+   - gated steering: switch a steering direction on only when a trace or a small classifier says the question is the
+     kind it was made for, and measure the side effects at several scales;
+   - full fine-tuning at a lower learning rate, as a fairer baseline;
+   - weight-level pruning scored with traces, against SparseGPT and Wanda.
 4. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
 5. **Release 0.1 on PyPI,** with a licence file.
 
 Done from the earlier list: first results on known cases (factual recall, the name-swap circuit, checked against
 the literature), patching across prompts (clean vs corrupted, and attribution patching for every head in one
-backward pass), and the link store's viewer.
+backward pass), and the link store's viewer, and using traces to change a model against blind baselines (pruning, fine-tuning and
+steering on GPT-2 small, [report](reports/2026-12-28-trace-guided-edits.md)).
 
 ## Then: two research directions
 
