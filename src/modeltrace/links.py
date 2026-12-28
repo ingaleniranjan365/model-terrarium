@@ -36,6 +36,7 @@ import datetime as _dt
 import json
 import random
 import sqlite3
+import time
 from dataclasses import dataclass
 
 import torch
@@ -168,43 +169,56 @@ class Store:
         r["components"] = {k: v[:top] for k, v in by_kind.items()}
         return r
 
-    def to_otel(self, run_id: int, endpoint: str | None = "http://localhost:4318", exporter=None, top: int = 8) -> str:
+    def to_otel(self, run_id: int, endpoint: str | None = "http://localhost:4318", exporter=None, top: int = 8,
+                parent=None) -> str:
         """The run as one OpenTelemetry trace: a root span for the answer and a child span per top component, with its
-        push, what it read and its evidence as attributes. Pass `exporter` to send somewhere other than OTLP."""
-        from opentelemetry.sdk.resources import Resource
-        from opentelemetry.sdk.trace import TracerProvider
-        from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+        push, what it read and its evidence as typed attributes. Timing is synthetic (1 ms per component span, in
+        rank order; `modeltrace.timing = "synthetic"`). `parent` (Context or W3C traceparent string) nests the root
+        under an application's span. Pass `exporter` to send somewhere other than OTLP."""
+        from opentelemetry import trace as ot
+
+        from .export import SPAN_NS, _provider, parent_context
         v = self.run_view(run_id, top)
-        if exporter is None:
-            from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-            exporter = OTLPSpanExporter(endpoint=f"{endpoint.rstrip('/')}/v1/traces")
-        provider = TracerProvider(resource=Resource.create({"service.name": "modeltrace", "modeltrace.model": v["model"]}))
-        provider.add_span_processor(SimpleSpanProcessor(exporter))
+        provider = _provider("modeltrace", v["model"], endpoint, exporter)
         tracer = provider.get_tracer("modeltrace.links")
-        with tracer.start_as_current_span("answer") as root:
-            root.set_attribute("modeltrace.run", run_id)
-            root.set_attribute("modeltrace.prompt", v["prompt"])
-            root.set_attribute("modeltrace.answer", v["answer"])
-            root.set_attribute("modeltrace.answer_prob", v["answer_prob"])
-            root.set_attribute("modeltrace.metric", f"{v['metric']} = {v['metric_value']:.4f}")
-            for kind, comps in v["components"].items():
-                for c in comps:
-                    with tracer.start_as_current_span(c["component"]) as s:
-                        s.set_attribute("modeltrace.kind", kind)
-                        s.set_attribute("modeltrace.pushes_toward", c["pushes_toward"])
-                        s.set_attribute("modeltrace.rank", c["rank"])
-                        if c.get("label"):
-                            s.set_attribute("modeltrace.label", c["label"])
-                            s.set_attribute("modeltrace.label_is", "hypothesis")
-                        if c["reads"]:
-                            s.set_attribute("modeltrace.reads", [f"{x['token']!r}@{x['position']} {x['share']}" for x in c["reads"]])
-                        if "confirmed_by" in c:
-                            e = c["confirmed_by"]
-                            s.set_attribute("modeltrace.ablation.drop", e["drop"])
-                            s.set_attribute("modeltrace.ablation.control_mean", e["control_mean"])
-                            s.set_attribute("modeltrace.ablation.p_value", e["p_value"])
-                            s.set_attribute("modeltrace.ablation.verdict", e["verdict"])
-            tid = format(root.get_span_context().trace_id, "032x")
+        start = time.time_ns()
+        root = tracer.start_span("answer", context=parent_context(parent), start_time=start)
+        root.set_attribute("modeltrace.run", run_id)
+        root.set_attribute("modeltrace.prompt", v["prompt"])
+        root.set_attribute("modeltrace.answer", v["answer"])
+        root.set_attribute("modeltrace.answer_prob", float(v["answer_prob"]))
+        root.set_attribute("modeltrace.metric", f"{v['metric']} = {v['metric_value']:.4f}")
+        root.set_attribute("modeltrace.metric_value", float(v["metric_value"]))
+        root.set_attribute("modeltrace.timing", "synthetic")
+        ctx = ot.set_span_in_context(root)
+        i = 0
+        for kind, comps in v["components"].items():
+            for c in comps:
+                s = tracer.start_span(c["component"], context=ctx, start_time=start + i * SPAN_NS)
+                s.set_attribute("modeltrace.kind", kind)
+                s.set_attribute("modeltrace.component", c["component"])
+                s.set_attribute("modeltrace.pushes_toward", float(c["pushes_toward"]))
+                s.set_attribute("modeltrace.rank", int(c["rank"]))
+                s.set_attribute("modeltrace.timing", "synthetic")
+                if c.get("label"):
+                    s.set_attribute("modeltrace.label", c["label"])
+                    s.set_attribute("modeltrace.label_is", "hypothesis")
+                if c["reads"]:
+                    s.set_attribute("modeltrace.reads", [f"{x['token']!r}@{x['position']} {x['share']}" for x in c["reads"]])
+                    top_read = max(c["reads"], key=lambda x: x["share"])
+                    s.set_attribute("modeltrace.reads.top_token", str(top_read["token"]))
+                    s.set_attribute("modeltrace.reads.top_position", int(top_read["position"]))
+                    s.set_attribute("modeltrace.reads.top_share", float(top_read["share"]))
+                if "confirmed_by" in c:
+                    e = c["confirmed_by"]
+                    s.set_attribute("modeltrace.ablation.drop", float(e["drop"]))
+                    s.set_attribute("modeltrace.ablation.control_mean", float(e["control_mean"]))
+                    s.set_attribute("modeltrace.ablation.p_value", float(e["p_value"]))
+                    s.set_attribute("modeltrace.ablation.verdict", e["verdict"])
+                s.end(end_time=start + (i + 1) * SPAN_NS)
+                i += 1
+        tid = format(root.get_span_context().trace_id, "032x")
+        root.end(end_time=start + max(i, 1) * SPAN_NS)
         provider.shutdown()
         return tid
 

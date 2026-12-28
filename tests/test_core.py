@@ -70,4 +70,26 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 tid = export.to_otel(t, f"http://127.0.0.1:{srv.server_port}", model="tiny")
 srv.shutdown()
 assert len(tid) == 32 and len(got) == 4 and b"layer 1" in b"".join(got), (tid, len(got))
+
+# the same export into memory: typed, searchable attributes, synthetic timing, and a parent span
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter  # noqa: E402
+mem = InMemorySpanExporter()
+tid2 = export.to_otel(t, exporter=mem, model="tiny", parent="00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01")
+spans = {s.name: s for s in mem.get_finished_spans()}
+root, layers = spans["forward"], [spans[f"layer {L['layer']}"] for L in t.layers]
+assert tid2 == "0af7651916cd43dd8448eb211c80319c" and root.parent.span_id == 0xb7ad6b7169203331, (tid2, root.parent)
+assert root.attributes["modeltrace.timing"] == "synthetic"
+for i, (s, L) in enumerate(zip(layers, t.layers)):
+    assert s.parent.span_id == root.context.span_id
+    assert s.end_time - s.start_time == export.SPAN_NS and s.start_time == root.start_time + i * export.SPAN_NS
+    ranked = sorted(L["features"], key=lambda f: -abs(f.attribution))
+    if ranked:
+        a0 = s.attributes
+        assert a0["modeltrace.feature.0.id"] == ranked[0].id and isinstance(a0["modeltrace.feature.0.id"], int)
+        assert isinstance(a0["modeltrace.feature.0.attribution"], float) and isinstance(a0["modeltrace.feature.0.activation"], float)
+        assert a0["modeltrace.top_feature.attribution"] == ranked[0].attribution
+        assert abs(a0["modeltrace.attribution_sum"] - sum(f.attribution for f in L["features"])) < 1e-9
+        assert len(s.events) == len(L["features"]) and isinstance(s.events[0].attributes["attribution"], float)
+        assert len(a0["modeltrace.features"]) == len(L["features"])
+assert root.end_time == root.start_time + len(t.layers) * export.SPAN_NS
 print("ALL OK (modeltrace core)")

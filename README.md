@@ -21,8 +21,13 @@ Status: early (started 23 Dec 2026). Works on GPT-2 small with its open sparse a
 - **Prove.** It switches the top features off, reruns the prompt, and measures how far the prediction drops. As a
   control, it does the same with as many random active features. A feature only counts as an explanation when
   removing it does clearly more damage than the control.
-- **Export.** One OpenTelemetry trace per prompt: a root span for the forward pass and a child span per layer, with
-  that layer's features as attributes and events. Or JSON.
+- **Export.** One OpenTelemetry trace per prompt: a root span for the forward pass and a child span per layer. Each
+  layer span carries its features as typed, searchable attributes (`modeltrace.feature.<rank>.id`, `.activation`,
+  `.attribution`, `.label`, ranked by push; `modeltrace.top_feature.*`; `modeltrace.attribution_sum`;
+  `modeltrace.unexplained_variance`) and as one event per feature, so Jaeger or Grafana can search and filter on the
+  numbers. Span timing is synthetic (1 ms per layer, tagged `modeltrace.timing = "synthetic"`): order is real, lengths
+  are not. Pass a W3C `traceparent` (or an OpenTelemetry context) as `parent` to put the model's spans under an
+  application's request span. Or JSON.
 - **Link store (`modeltrace links`).** Records many prompts into one SQLite file as linked objects: each run's answer,
   every attention head's estimated push toward it, the top MLP neurons, what the top heads read (their attention from
   the predicting token), and zero-ablation evidence for the top heads and neurons against random controls. Then you

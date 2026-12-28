@@ -58,6 +58,14 @@ tid = store.to_otel(1, exporter=exp, top=3)
 spans = exp.get_finished_spans()
 assert len(tid) == 32 and spans[-1].name == "answer" and any(s.name.startswith("head ") for s in spans)
 assert any("modeltrace.ablation.verdict" in s.attributes for s in spans)
+root = spans[-1]
+kids = [s for s in spans if s is not root]
+assert root.attributes["modeltrace.timing"] == "synthetic" and isinstance(root.attributes["modeltrace.metric_value"], float)
+assert all(s.end_time - s.start_time == 1_000_000 for s in kids)
+assert sorted(s.start_time for s in kids) == [root.start_time + i * 1_000_000 for i in range(len(kids))]
+assert root.end_time == root.start_time + len(kids) * 1_000_000
+assert all(isinstance(s.attributes["modeltrace.pushes_toward"], float) for s in kids)
+assert any(isinstance(s.attributes.get("modeltrace.reads.top_share"), float) for s in kids)
 store.close()
 
 # the query CLI works on the file
