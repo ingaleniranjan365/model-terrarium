@@ -29,6 +29,8 @@ QUESTIONS = [
      "rejected": "Write one sentence about the sky."},
 ]
 BETA = 0.1
+FEW_SHOT = {"zero-shot": "The capital of Italy is",
+            "few-shot": "France: Paris\nJapan: Tokyo\nKenya: Nairobi\nItaly:"}
 
 
 def load(name):
@@ -85,6 +87,13 @@ def main():
                 rows.append({"q": item["q"], "input": "chat template" if chat else "raw text",
                              "top5": top5(tok, model, ids), "greedy": greedy(tok, model, ids)})
             res["models"][name] = rows
+            if chat:
+                res["chat_text"] = tok.apply_chat_template([{"role": "user", "content": QUESTIONS[0]["q"]}],
+                                                           add_generation_prompt=True, tokenize=False)
+                res["chat_tokens"] = int(chat_ids(tok, QUESTIONS[0]["q"]).shape[1])
+            else:
+                res.setdefault("few_shot", {})[name] = {
+                    k: top5(tok, model, tok(v, return_tensors="pt").input_ids) for k, v in FEW_SHOT.items()}
             print(name, "done", flush=True)
         except Exception:
             res["errors"].append({"model": name, "error": traceback.format_exc()[-1500:]})
@@ -121,6 +130,12 @@ def main():
             for key in ("chosen", "rejected"):
                 md.append(f'| {r["q"]} | {key}: {r[key]} | {r[key + "_logp_base"]} | {r[key + "_logp_instruct"]} | {r[key + "_reward"]} |')
             md.append(f'| | margin {r["margin"]}, DPO loss {r["dpo_loss"]} | | | |')
+    if res.get("chat_text"):
+        md += ["", "## Chat template (instruct model)", "", "```", res["chat_text"], "```", f'{res["chat_tokens"]} tokens']
+    for name, fs in res.get("few_shot", {}).items():
+        md += ["", f"## Few-shot vs zero-shot, {name}", ""]
+        for k, t in fs.items():
+            md.append(f"- {k} ({FEW_SHOT[k]!r}): " + ", ".join(f'{x["token"]!r} {x["pct"]}%' for x in t))
     if res["errors"]:
         md += ["", "## Errors", ""] + [f'- {e["model"]}: {e["error"].splitlines()[-1]}' for e in res["errors"]]
     (out / "RESULTS.md").write_text("\n".join(md) + "\n")
