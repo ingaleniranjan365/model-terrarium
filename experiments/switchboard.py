@@ -35,13 +35,13 @@ N_FEATURES, DRAWS, SHOWN = 6, 5, 6
 
 
 def answers(lens, toks, feats, k: int = SHOWN):
-    """The model's top answers, and its whole distribution, with these features switched off."""
+    """The model's top answers as (text, token id, probability), and its whole distribution, with these features off."""
     hooks = core._ablate_hooks(lens, feats, -1)
     with torch.no_grad():
         logits = lens.model.run_with_hooks(toks, fwd_hooks=hooks) if hooks else lens.model(toks)
     p = logits[0, -1].softmax(-1)
     top = p.topk(k)
-    return [(core._decode(lens, int(i)), round(float(v), 4)) for v, i in zip(top.values, top.indices)], p
+    return [(core._decode(lens, int(i)), int(i), float(v)) for v, i in zip(top.values, top.indices)], p
 
 
 def active_features(lens, toks) -> dict[int, list[int]]:
@@ -72,9 +72,10 @@ def one(lens, prompt: str, preset: str) -> dict:
                 pool = [i for i in active[L] if f"L{L}:{i}" not in chosen]
                 pick += [core.Feature(L, i, 0.0, 0.0) for i in rng.sample(pool, min(len(pool), sum(f.layer == L for f in off)))]
             draws.append(float(answers(lens, toks, pick)[1][target]))
-        states.append({"top": top, "answer": round(float(p[target]), 4),
+        # each answer with its probability now and with nothing switched off
+        states.append({"top": [(text, round(v, 4), round(float(p0[i]), 4)) for text, i, v in top], "answer": round(float(p[target]), 4),
                        "random": round(sum(draws) / len(draws), 4) if draws else None})
-    return {"prompt": prompt, "tokens": tr.tokens, "answer": tr.prediction[0][0], "before": before,
+    return {"prompt": prompt, "tokens": tr.tokens, "answer": before[0][0],
             "features": [{"layer": f.layer, "id": f.id, "activation": f.activation, "push": f.attribution, "label": f.label}
                          for f in feats],
             "layers": [{"layer": L["layer"], "active": L["active"], "unexplained": L["unexplained_variance"],
@@ -98,7 +99,7 @@ def main() -> None:
         r = one(lens, prompt, a.preset)
         runs.append(r)
         s = r["states"][-1]
-        print(f"{prompt!r}: {r['answer']!r} {r['before'][0][1]} -> {s['answer']} with all {len(r['features'])} off "
+        print(f"{prompt!r}: {r['answer']!r} {r['states'][0]['answer']} -> {s['answer']} with all {len(r['features'])} off "
               f"(random {s['random']}), then {s['top'][0]!r} ({time.time() - t1:.0f}s)", flush=True)
     meta = {"preset": a.preset, "date": time.strftime("%Y-%m-%d"), "machine": platform.machine(), "python": platform.python_version(),
             "torch": torch.__version__, "draws": DRAWS}
@@ -109,7 +110,7 @@ def main() -> None:
              "| Prompt | Answer | Before | All switched off | Random instead | Top answer then |", "|---|---|---|---|---|---|"]
     for r in runs:
         s = r["states"][-1]
-        lines.append(f"| {r['prompt']} | {r['answer']!r} | {r['before'][0][1]} | {s['answer']} | {s['random']} | {s['top'][0][0]!r} ({s['top'][0][1]}) |")
+        lines.append(f"| {r['prompt']} | {r['answer']!r} | {r['states'][0]['answer']} | {s['answer']} | {s['random']} | {s['top'][0][0]!r} ({s['top'][0][1]}) |")
     (out / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print((out / "RESULTS.md").read_text())
 
