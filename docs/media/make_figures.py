@@ -120,9 +120,11 @@ def ioi_heads():
             ("7.3, 7.9, 8.6, 8.10", "S-inhibition: say \u201cnot John\u201d"),
             ("10.7, 11.10", "negative name movers: push back"),
             ("Dashed (0.9)", "looked decisive when zeroed (\u22123.02);\nmean-ablated it barely matters (\u22120.04)")]
-    for i, (a, b) in enumerate(rows):
-        fig.text(x0, 0.78 - i * 0.1, a, weight="bold", fontsize=12)
-        fig.text(x0, 0.75 - i * 0.1, b, color=GREY, fontsize=11, va="top")
+    y = 0.83
+    for a, b in rows:
+        fig.text(x0, y, a, weight="bold", fontsize=12, va="top")
+        fig.text(x0, y - 0.034, b, color=GREY, fontsize=11, va="top", linespacing=1.45)
+        y -= 0.092 + 0.034 * b.count("\n")
     fig.text(0.07, 0.02, "Data: experiments/ioi_head_checks.py, run r23 on an Intel Mac CPU, 28 Dec 2026. "
              "Report: docs/reports/2026-12-28-ioi-head-0-9.md", fontsize=10, color=GREY)
     fig.savefig(OUT / "ioi-heads.png")
@@ -147,7 +149,7 @@ def otel_trace():
     t0 = spans[0].start_time
     total = (spans[0].end_time - t0) / 1e6
     fig = plt.figure(figsize=(14, 7.4), dpi=150)
-    ax = fig.add_axes([0.16, 0.08, 0.46, 0.78])
+    ax = fig.add_axes([0.10, 0.12, 0.50, 0.74])
     for i, s in enumerate(spans):
         st, du = (s.start_time - t0) / 1e6, (s.end_time - s.start_time) / 1e6
         ax.barh(i, du, left=st, color=INK if s.parent is None else TOWARD, height=0.6)
@@ -171,7 +173,7 @@ def otel_trace():
         if isinstance(v, float):
             v = f"{v:.4g}"
         v = short(str(v), 40)
-        fig.text(0.66, y, k.replace("model-terrarium.", ""), color=GREY, fontsize=10.5, family="DejaVu Sans Mono")
+        fig.text(0.66, y, k.replace("model_terrarium.", ""), color=GREY, fontsize=10.5, family="DejaVu Sans Mono")
         fig.text(0.66, y - 0.028, v, fontsize=11)
         y -= 0.068
     fig.text(0.66, y - 0.01, f"+ {len(s7.events)} events, one per feature", color=GREY, fontsize=10.5)

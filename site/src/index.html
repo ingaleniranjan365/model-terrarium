@@ -7,7 +7,11 @@
 <meta name="description" content="model-terrarium is open-source observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, OpenTelemetry spans, and a store you can query across prompts. Runs on a laptop CPU.">
 <meta property="og:title" content="model-terrarium: a trace for every answer a language model gives">
 <meta property="og:description" content="Which features fired at each layer, how hard each pushed toward the answer, and proof by switching them off. OpenTelemetry spans for Jaeger or Grafana. GPT-2 small on a laptop CPU.">
-<meta property="og:image" content="media/poster.jpg">
+<meta property="og:image" content="https://ingaleniranjan365.github.io/model-terrarium/media/poster.jpg">
+<meta property="og:url" content="https://ingaleniranjan365.github.io/model-terrarium/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ingaleniranjan365.github.io/model-terrarium/">
 <meta name="theme-color" content="#0f1b2d">
 <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -89,9 +93,8 @@ uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny 
       </tbody>
     </table>
     </div>
-    <p class="note">Verdict: causal. The features carrying the answer are generic “a city goes here” features, not
-      Paris-specific ones; with them gone, Paris wins. The Eiffel-to-Paris fact is in there, and loses to a city
-      prior.</p>
+    <p class="note">Verdict: causal. The features carrying the answer only say “a city goes here”. With them gone, Paris
+      wins. So the model does know that the Eiffel Tower is in Paris, and a general habit of saying London is louder.</p>
   </div>
 </section>
 
@@ -121,7 +124,7 @@ uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny 
       <figure class="shot"><img src="media/otel-trace.png" width="2100" height="1110" loading="lazy"
         alt="The Eiffel trace as OpenTelemetry spans laid out like Jaeger: a forward span and twelve layer spans of about 5 ms each, with layer 7's tags: 41 active features, unexplained variance 0.037, attribution sum 1.593, top feature 22064, timing estimated.">
         <figcaption>OpenTelemetry: span lengths are estimates from a CPU benchmark, and tagged as such.</figcaption></figure>
-      <figure class="shot"><img src="media/viewer.png" width="1750" height="1075" loading="lazy"
+      <figure class="shot"><img src="media/viewer.png" width="2200" height="928" loading="lazy"
         alt="The link store viewer: heads ranked by how many of 32 runs they were a top push in, with a darker bar for runs where the switch-off proof held. Head 8.10: 24 runs, held 24 of 24.">
         <figcaption>The link store's page: which heads decided the answer most often, and how often the proof
           held.</figcaption></figure>
@@ -136,8 +139,8 @@ uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny 
       <p>If you read distributed traces at work, you already have most of the picture: a forward pass is a request,
         and each layer is a service it passes through.</p>
     </header>
-    <figure class="picture"><img src="media/architecture.svg" width="1200" height="560"
-      alt="A prompt runs once through GPT-2 small. Read-only hooks take the residual stream, attention and MLP neurons at each layer. A sparse autoencoder per layer splits each vector into features. One backward pass from the answer's logit gives every feature, head and neuron a push. Four outputs: trace, proof, OpenTelemetry, link store."></figure>
+    <figure class="picture"><picture><source media="(max-width:700px)" srcset="media/architecture-phone.svg" width="380" height="1204"><img src="media/architecture.svg" width="1200" height="560"
+      alt="A prompt runs once through GPT-2 small. Read-only hooks take the residual stream, attention and MLP neurons at each layer. A sparse autoencoder per layer splits each vector into features. One backward pass from the answer's logit gives every feature, head and neuron a push. Four outputs: trace, proof, OpenTelemetry, link store."></picture></figure>
     <ol class="steps">
       <li><strong>Run once.</strong> The prompt goes through all 12 layers. Hooks only read.</li>
       <li><strong>Split into features.</strong> Each layer's 768 numbers become a few dozen active features out of 24,576.</li>
@@ -174,7 +177,7 @@ uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny 
   <div class="wrap">
     <header>
       <h2>Explore GPT-2, layer by layer</h2>
-      <p>Two interactive pages built from model_terrarium's exports of real GPT-2 small runs.</p>
+      <p>Two interactive pages built from model-terrarium's exports of real GPT-2 small runs.</p>
     </header>
     <div class="limits">
       <div><h3><a href="https://niranjan-ingale.web.app/explore/gpt2-forward-pass/">The forward pass</a></h3><p>One sentence through all 12 layers: every attention head, every MLP neuron, and what the model would say after each layer.</p></div>
@@ -251,9 +254,9 @@ uv run model-terrarium links view --db runs.sqlite --out viewer.html</pre>
 
 <footer>
   <div class="wrap">
-    <p>model-terrarium is open source under the Apache 2.0 licence. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, with
-      <a href="https://github.com/ingaleniranjan365/prodproxy">prodproxy</a> and
-      <a href="https://github.com/ingaleniranjan365/otel-attach">otel-attach</a>.
+    <p>model-terrarium is open source under the Apache 2.0 licence. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, who also builds
+      <a href="https://ingaleniranjan365.github.io/prodproxy/">prodproxy</a>. The long version, with every step explained, is in
+      <a href="https://niranjan-ingale.web.app/writing/model-terrarium/">Looking inside GPT-2</a>.
       <a href="https://github.com/ingaleniranjan365/model-terrarium">GitHub</a>.</p>
     <p>The video and pictures were made for this project from its own runs. Type: Archivo, Source Serif 4 and IBM
       Plex Mono, under the <a href="fonts/OFL-archivo.txt">SIL Open Font License</a>.</p>

@@ -16,7 +16,7 @@ python3 -m http.server -d site/public 8000     # then open http://localhost:8000
   from `docs/media/data/eiffel-trace.json`, so the numbers on the page are the run's numbers.
 - `public/media/explainer.mp4` (720p, 3.5 MB) and `poster.jpg`: the narrated explainer, drawn and voiced for this
   project by `docs/media/video/model_terrarium_video.py` ([how to render](../docs/media/README.md)).
-- `public/media/*.png`, `architecture.svg`: copied from `docs/media/` by the build.
+- `public/media/*.png`, `architecture.svg`, `architecture-phone.svg`: copied from `docs/media/` by the build.
 - `public/fonts/`: Archivo, Source Serif 4 and IBM Plex Mono, self-hosted, under the SIL Open Font License
   (licences alongside). The same type family as prodproxy's site, with model-terrarium's own colours.
 

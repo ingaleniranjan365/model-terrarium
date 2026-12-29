@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 1204" width="380" height="1204" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title>How model-terrarium works</title>
+  <desc>The same drawing as architecture.svg in one column, for phones.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6470"/>
+    </marker>
+  </defs>
+  <rect width="380" height="1204" fill="#ffffff"/>
+  <style>
+    .t{font-size:17px;font-weight:700;fill:#101418}
+    .s{font-size:15px;fill:#4A535E}
+    .m{font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace;font-size:14px;fill:#101418}
+    .ln{stroke:#5B6470;stroke-width:2;fill:none}
+    .n{font-size:13.5px;font-weight:700;fill:#0B8F8C}
+  </style>
+  <rect x="14" y="12" width="352" height="73" rx="10" fill="#ffffff" stroke="#C9D0D8" stroke-width="2"/>
+  <text x="30" y="41" class="t">prompt</text>
+  <text x="30" y="67" class="s">"The Eiffel Tower is in the city of"</text>
+  <path d="M190,85 L190,109" class="ln" marker-end="url(#a)"/>
+  <rect x="14" y="113" width="352" height="153" rx="10" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <text x="30" y="142" class="t">1 · forward pass</text>
+  <text x="30" y="168" class="s">GPT-2 small, 12 layers, run once.</text>
+  <text x="30" y="188" class="s">Read-only hooks take, at every layer:</text>
+  <text x="30" y="208" class="m">· residual stream (768)</text>
+  <text x="30" y="228" class="m">· 12 heads' attention</text>
+  <text x="30" y="248" class="m">· 3,072 MLP neurons</text>
+  <path d="M190,266 L190,290" class="ln" marker-end="url(#a)"/>
+  <rect x="14" y="294" width="352" height="133" rx="10" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <text x="30" y="323" class="t">2 · features</text>
+  <text x="30" y="349" class="s">A sparse autoencoder per layer splits the</text>
+  <text x="30" y="369" class="s">768 numbers into a few dozen active</text>
+  <text x="30" y="389" class="s">features (of 24,576), with Neuronpedia</text>
+  <text x="30" y="409" class="s">labels as hypotheses.</text>
+  <path d="M190,427 L190,451" class="ln" marker-end="url(#a)"/>
+  <rect x="14" y="455" width="352" height="113" rx="10" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <text x="30" y="484" class="t">3 · push</text>
+  <text x="30" y="510" class="s">One backward pass from the answer's logit,</text>
+  <text x="30" y="530" class="s">for features, heads and neurons:</text>
+  <text x="30" y="550" class="m">push = activation × slope</text>
+  <path d="M190,568 L190,592" class="ln" marker-end="url(#a)"/>
+  <text x="190" y="612" class="s" text-anchor="middle">That becomes four outputs.</text>
+  <rect x="14" y="628" width="352" height="113" rx="10" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+  <text x="30" y="657" class="t">trace</text><text x="350" y="657" class="n" text-anchor="end">model-terrarium trace</text>
+  <text x="30" y="683" class="s">Per layer: which features fired, how hard</text>
+  <text x="30" y="703" class="s">each pushed toward the answer, and how</text>
+  <text x="30" y="723" class="s">much the autoencoder leaves unexplained.</text>
+  <rect x="14" y="755" width="352" height="113" rx="10" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+  <text x="30" y="784" class="t">proof</text><text x="350" y="784" class="n" text-anchor="end">model-terrarium prove</text>
+  <text x="30" y="810" class="s">Switch the top ones off for real and rerun.</text>
+  <text x="30" y="830" class="s">Compare with switching off random ones.</text>
+  <text x="30" y="850" class="s">Verdict: causal, or not shown.</text>
+  <rect x="14" y="882" width="352" height="113" rx="10" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+  <text x="30" y="911" class="t">OpenTelemetry</text><text x="350" y="911" class="n" text-anchor="end">--otlp</text>
+  <text x="30" y="937" class="s">One span per layer with typed, searchable</text>
+  <text x="30" y="957" class="s">tags, for Jaeger or Grafana. It can sit under</text>
+  <text x="30" y="977" class="s">an app's request span.</text>
+  <rect x="14" y="1009" width="352" height="133" rx="10" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+  <text x="30" y="1038" class="t">link store</text><text x="350" y="1038" class="n" text-anchor="end">model-terrarium links</text>
+  <text x="30" y="1064" class="s">Many prompts in one SQLite file: runs,</text>
+  <text x="30" y="1084" class="s">heads, neurons and features, linked by</text>
+  <text x="30" y="1104" class="s">evidence. Query it, or browse with</text>
+  <text x="30" y="1124" class="m">links view</text>
+  <text x="14" y="1170" class="s">Labels are hypotheses until a proof backs them.</text>
+  <text x="14" y="1190" class="s">Everything runs on a laptop CPU.</text>
+</svg>

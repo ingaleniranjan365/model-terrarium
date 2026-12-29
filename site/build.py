@@ -51,9 +51,9 @@ def proof_rows(r):
     rnd = p["probability_before"] - p["control_drop_mean"]
     return "\n        ".join([
         f'<tr><th scope="row">the top {len(p["features"])} features</th><td class="num">{p["probability_before"]:.3f}</td>'
-        f'<td class="num big away">{p["probability_after"]:.3f}</td><td>\u201c{html.escape(p["top_token_after"])}\u201d</td></tr>',
+        f'<td class="num big away">{p["probability_after"]:.3f}</td><td>\u201c{html.escape(p["top_token_after"]).replace(" ", "&nbsp;")}\u201d</td></tr>',
         f'<tr><th scope="row">5 random active features, {p["controls"]} times (mean)</th>'
-        f'<td class="num">{p["probability_before"]:.3f}</td><td class="num big">{rnd:.3f}</td><td>\u201c London\u201d</td></tr>'])
+        f'<td class="num">{p["probability_before"]:.3f}</td><td class="num big">{rnd:.3f}</td><td>\u201c&nbsp;London\u201d</td></tr>'])
 
 
 def main():
@@ -64,7 +64,7 @@ def main():
     (PUBLIC / "media").mkdir(exist_ok=True)
     (PUBLIC / "index.html").write_text(page)
     shutil.copy(SITE / "src" / "style.css", PUBLIC / "style.css")
-    for name in ["architecture.svg", "ioi-heads.png", "otel-trace.png", "viewer.png"]:
+    for name in ["architecture.svg", "architecture-phone.svg", "ioi-heads.png", "otel-trace.png", "viewer.png"]:
         shutil.copy(MEDIA / name, PUBLIC / "media" / name)
     missing = [n for n in ["explainer.mp4", "poster.jpg"] if not (PUBLIC / "media" / n).exists()]
     print("built", PUBLIC / "index.html", "| missing video files: " + ", ".join(missing) if missing else "")

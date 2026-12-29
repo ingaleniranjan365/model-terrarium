@@ -23,7 +23,7 @@
   <path d="M174,266 L214,266" class="ln" marker-end="url(#a)"/>
 
   <!-- model -->
-  <rect x="218" y="110" width="250" height="330" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <rect x="218" y="106" width="250" height="340" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
   <text x="236" y="138" class="t">1 · forward pass</text>
   <text x="236" y="158" class="s">GPT-2 small, 12 layers, run once</text>
   <g>
@@ -40,60 +40,60 @@
   <path d="M468,266 L508,266" class="ln" marker-end="url(#a)"/>
 
   <!-- SAE -->
-  <rect x="512" y="110" width="210" height="150" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
-  <text x="530" y="138" class="t">2 · features</text>
+  <rect x="512" y="106" width="210" height="160" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <text x="530" y="136" class="t">2 · features</text>
   <text x="530" y="160" class="s">a sparse autoencoder</text>
   <text x="530" y="178" class="s">per layer splits the 768</text>
   <text x="530" y="196" class="s">numbers into a few dozen</text>
   <text x="530" y="214" class="s">active features (of 24,576),</text>
   <text x="530" y="232" class="s">with Neuronpedia labels</text>
   <text x="530" y="250" class="s">as hypotheses</text>
-  <path d="M617,260 L617,286" class="ln" marker-end="url(#a)"/>
+  <path d="M617,266 L617,290" class="ln" marker-end="url(#a)"/>
 
   <!-- attribution -->
-  <rect x="512" y="290" width="210" height="150" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
-  <text x="530" y="318" class="t">3 · push</text>
-  <text x="530" y="340" class="s">one backward pass from</text>
-  <text x="530" y="358" class="s">the answer's logit:</text>
-  <text x="530" y="380" class="m">push =</text>
-  <text x="530" y="398" class="m">activation × slope</text>
-  <text x="530" y="420" class="s">for features, heads, neurons</text>
-  <path d="M722,365 L760,365" class="ln"/>
-  <path d="M760,92 L760,488" class="ln"/>
+  <rect x="512" y="294" width="210" height="152" rx="12" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+  <text x="530" y="324" class="t">3 · push</text>
+  <text x="530" y="348" class="s">one backward pass from</text>
+  <text x="530" y="366" class="s">the answer's logit:</text>
+  <text x="530" y="388" class="m">push =</text>
+  <text x="530" y="406" class="m">activation × slope</text>
+  <text x="530" y="430" class="s">for features, heads, neurons</text>
+  <path d="M722,370 L760,370" class="ln"/>
+  <path d="M760,87 L760,458" class="ln" stroke-linecap="square"/>
 
   <!-- outputs -->
   <g>
-    <path d="M760,92 L792,92" class="ln" marker-end="url(#a)"/>
-    <rect x="796" y="44" width="380" height="96" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
-    <text x="814" y="72" class="t">trace</text><text x="878" y="72" class="n">model-terrarium trace</text>
-    <text x="814" y="96" class="s">per layer: which features fired and how hard</text>
-    <text x="814" y="114" class="s">each pushed toward the answer, and how much</text>
-    <text x="814" y="132" class="s">of the layer the SAE leaves unexplained</text>
+    <path d="M760,88 L792,88" class="ln" marker-end="url(#a)"/>
+    <rect x="796" y="36" width="380" height="104" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+    <text x="814" y="64" class="t">trace</text><text x="878" y="64" class="n">model-terrarium trace</text>
+    <text x="814" y="88" class="s">per layer: which features fired and how hard</text>
+    <text x="814" y="106" class="s">each pushed toward the answer, and how much</text>
+    <text x="814" y="124" class="s">of the layer the SAE leaves unexplained</text>
   </g>
   <g>
-    <path d="M760,212 L792,212" class="ln" marker-end="url(#a)"/>
-    <rect x="796" y="164" width="380" height="96" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
-    <text x="814" y="192" class="t">proof</text><text x="878" y="192" class="n">model-terrarium prove</text>
-    <text x="814" y="216" class="s">switch the top ones off for real and rerun;</text>
-    <text x="814" y="234" class="s">compare with switching off random ones.</text>
-    <text x="814" y="252" class="s">Verdict: causal, or not shown</text>
+    <path d="M760,208 L792,208" class="ln" marker-end="url(#a)"/>
+    <rect x="796" y="156" width="380" height="104" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+    <text x="814" y="184" class="t">proof</text><text x="878" y="184" class="n">model-terrarium prove</text>
+    <text x="814" y="208" class="s">switch the top ones off for real and rerun;</text>
+    <text x="814" y="226" class="s">compare with switching off random ones.</text>
+    <text x="814" y="244" class="s">Verdict: causal, or not shown</text>
   </g>
   <g>
-    <path d="M760,332 L792,332" class="ln" marker-end="url(#a)"/>
-    <rect x="796" y="284" width="380" height="96" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
-    <text x="814" y="312" class="t">OpenTelemetry</text><text x="944" y="312" class="n">--otlp</text>
-    <text x="814" y="336" class="s">one span per layer with typed, searchable tags,</text>
-    <text x="814" y="354" class="s">for Jaeger or Grafana; can sit under an app's</text>
-    <text x="814" y="372" class="s">request span</text>
+    <path d="M760,328 L792,328" class="ln" marker-end="url(#a)"/>
+    <rect x="796" y="276" width="380" height="104" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+    <text x="814" y="304" class="t">OpenTelemetry</text><text x="954" y="304" class="n">--otlp</text>
+    <text x="814" y="328" class="s">one span per layer with typed, searchable tags,</text>
+    <text x="814" y="346" class="s">for Jaeger or Grafana; can sit under an app's</text>
+    <text x="814" y="364" class="s">request span</text>
   </g>
   <g>
-    <path d="M760,452 L792,452" class="ln" marker-end="url(#a)"/>
-    <rect x="796" y="404" width="380" height="112" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
-    <text x="814" y="432" class="t">link store</text><text x="906" y="432" class="n">model-terrarium links</text>
-    <text x="814" y="456" class="s">many prompts in one SQLite file: runs, heads,</text>
-    <text x="814" y="474" class="s">neurons and features, linked by evidence.</text>
-    <text x="814" y="492" class="s">Query across prompts; browse with</text>
-    <text x="814" y="510" class="m">links view</text>
+    <path d="M760,457 L792,457" class="ln" marker-end="url(#a)"/>
+    <rect x="796" y="396" width="380" height="122" rx="12" fill="#ffffff" stroke="#0B8F8C" stroke-width="2"/>
+    <text x="814" y="424" class="t">link store</text><text x="906" y="424" class="n">model-terrarium links</text>
+    <text x="814" y="448" class="s">many prompts in one SQLite file: runs, heads,</text>
+    <text x="814" y="466" class="s">neurons and features, linked by evidence.</text>
+    <text x="814" y="484" class="s">Query across prompts; browse with</text>
+    <text x="814" y="502" class="m">links view</text>
   </g>
   <text x="24" y="540" class="s">Labels are hypotheses until a proof backs them. Everything runs on a laptop CPU.</text>
 </svg>
