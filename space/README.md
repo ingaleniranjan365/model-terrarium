@@ -23,7 +23,9 @@ Pick a sentence, see the six features that pushed GPT-2 small's next word hardes
 combination was run on the real model, so each answer on the page is a measurement.
 
 - Made with [model-terrarium](https://github.com/ingaleniranjan365/model-terrarium), observability for what happens inside
-  a language model. [Website](https://ingaleniranjan365.github.io/model-terrarium/).
+  a language model. [Website](https://ingaleniranjan365.github.io/model-terrarium/), and `uvx model-terrarium` from [PyPI](https://pypi.org/project/model-terrarium/).
+- [How it works, step by step](https://niranjan-ingale.web.app/writing/model-terrarium/): the post behind it, by
+  [Niranjan Ingale](https://niranjan-ingale.web.app/).
 - The numbers in `data.json` come from
   [experiments/switchboard.py](https://github.com/ingaleniranjan365/model-terrarium/blob/main/experiments/switchboard.py).
 - 11 of the 14 sentences measured are shown: the ones where GPT-2 small's top word gets at least 5%. The table for

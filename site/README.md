@@ -20,15 +20,8 @@ python3 -m http.server -d site/public 8000     # then open http://localhost:8000
 - `public/fonts/`: Archivo, Source Serif 4 and IBM Plex Mono, self-hosted, under the SIL Open Font License
   (licences alongside). The same type family as prodproxy's site, with model-terrarium's own colours.
 
-The "Explore GPT-2" section links to the interactive explorers on niranjan-ingale.web.app; those pages go live with
-that site.
+The "Explore GPT-2" section links to the interactive explorers on niranjan-ingale.web.app.
 
-## Publish (when it's time)
+## Publish
 
-GitHub Pages can serve `site/public` (copy it into `docs/` or use a Pages workflow), or Firebase Hosting with
-`site/public` as the public directory.
-
-## Live site
-
-GitHub Pages serves the `gh-pages` branch at https://ingaleniranjan365.github.io/model-terrarium/. To update it, copy
-`site/public/` (plus an empty `.nojekyll`) to that branch's root and push.
+It's live on GitHub Pages, from the `gh-pages` branch: copy `site/public/` into that branch, commit and push.

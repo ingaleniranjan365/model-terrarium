@@ -1,6 +1,9 @@
 # model-terrarium
 
-Formerly modeltrace. Website: https://ingaleniranjan365.github.io/model-terrarium/
+[Website](https://ingaleniranjan365.github.io/model-terrarium/) · [Try it in your browser](https://huggingface.co/spaces/iniranjan/model-terrarium) · [PyPI](https://pypi.org/project/model-terrarium/) ·
+[How it works, step by step](https://niranjan-ingale.web.app/writing/model-terrarium/)
+
+Formerly modeltrace.
 
 ![GPT-2 small, every layer and every attention head, real activations](media/gpt2-every-layer.gif)
 
@@ -132,7 +135,10 @@ Everything is dated in [RESULTS.md](RESULTS.md), including what didn't work. Lon
 | [Results](RESULTS.md) | the dated log of every run |
 | [Roadmap](docs/ROADMAP.md) | what exists, what's next |
 | [Video](docs/media/README.md) | a 3-minute narrated explainer, and how the pictures are made |
-| [Website](site/README.md) | the project page, built locally (not deployed yet) |
+| [Website](https://ingaleniranjan365.github.io/model-terrarium/) | the project page, and [how it's built](site/README.md) |
+| [How it works, step by step](https://niranjan-ingale.web.app/writing/model-terrarium/) | a long, illustrated post with audio: features, attribution, proofs, the name-swap circuit, and a mistake the tool made |
+| [How GPT-2 works](https://niranjan-ingale.web.app/writing/gpt2-forward-pass/) | the posts before it: how GPT-2 picks the next word, [how it learns](https://niranjan-ingale.web.app/writing/gpt2-training/), and [what turned it into ChatGPT](https://niranjan-ingale.web.app/writing/gpt2-to-chatgpt/) |
+| [Explore GPT-2](https://niranjan-ingale.web.app/explore/gpt2-forward-pass/) | two interactive pages: one forward pass through every layer and head, and [one backward pass](https://niranjan-ingale.web.app/explore/gpt2-backward-pass/) |
 
 ## Principles
 
@@ -156,6 +162,7 @@ These carry over from [prodproxy](https://github.com/ingaleniranjan365/prodproxy
 
 Built on [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens),
 [SAELens](https://github.com/jbloomAus/SAELens) and [Neuronpedia](https://www.neuronpedia.org).
+Made by [Niranjan Ingale](https://niranjan-ingale.web.app/).
 
 ## License
 

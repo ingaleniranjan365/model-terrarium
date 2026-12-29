@@ -1,6 +1,6 @@
 [project]
 name = "model-terrarium"
-version = "0.1.0"
+version = "0.1.1"
 description = "Observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, and OpenTelemetry spans."
 dynamic = ["readme"]
 license = "Apache-2.0"
@@ -35,8 +35,11 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://ingaleniranjan365.github.io/model-terrarium/"
+"Try it in your browser" = "https://huggingface.co/spaces/iniranjan/model-terrarium"
+"How it works, step by step" = "https://niranjan-ingale.web.app/writing/model-terrarium/"
 Source = "https://github.com/ingaleniranjan365/model-terrarium"
 Documentation = "https://github.com/ingaleniranjan365/model-terrarium#docs"
+Issues = "https://github.com/ingaleniranjan365/model-terrarium/issues"
 
 [project.scripts]
 model-terrarium = "model_terrarium.cli:main"
