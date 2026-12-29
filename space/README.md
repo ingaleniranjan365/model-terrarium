@@ -27,7 +27,7 @@ combination was run on the real model, so each answer on the page is a measureme
 - The numbers in `data.json` come from
   [experiments/switchboard.py](https://github.com/ingaleniranjan365/model-terrarium/blob/main/experiments/switchboard.py).
 - 11 of the 14 sentences measured are shown: the ones where GPT-2 small's top word gets at least 5%. The table for
-  [all 14](https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/reports/2026-12-29-switchboard.md) is in
+  [all 14](https://github.com/ingaleniranjan365/model-terrarium/blob/9f07817/docs/reports/2026-12-29-switchboard.md) is in
   the repo.
 - Feature descriptions are [Neuronpedia](https://www.neuronpedia.org)'s generated explanations: guesses, until switching
   a feature off backs them.
