@@ -40,7 +40,7 @@ def d_title(c, t, s):
 
 
 title = Scene("title", [
-    ("model trace is observability for what happens inside a language model.",
+    ("model terrarium is observability for what happens inside a language model.",
      "model-terrarium: observability for what happens inside a language model."),
 ], d_title, tail=1.0)
 
@@ -110,7 +110,7 @@ request = Scene("request", [
     "Inside, one forward pass goes through twelve layers, in order.",
     ("The state that flows between them is the residual stream: seven hundred and sixty eight numbers per token.",
      "The state that flows between them is the residual stream: 768 numbers per token."),
-    ("model trace hooks every layer, read only, and makes one span per layer.",
+    ("model terrarium hooks every layer, read only, and makes one span per layer.",
      "model-terrarium hooks every layer, read-only, and makes one span per layer."),
     ("So a forward pass looks like a request going through services.", "A forward pass looks like a request going through services."),
 ], d_request, tail=0.8)
@@ -221,7 +221,7 @@ def d_proof(c, t, s):
 
 
 proof = Scene("proof", [
-    ("A push is an estimate. So model trace checks it: switch the top five features off, for real, and run the prompt again.",
+    ("A push is an estimate. So model terrarium checks it: switch the top five features off, for real, and run the prompt again.",
      "A push is an estimate. So model-terrarium checks it: switch the top five features off, for real, and run the prompt again."),
     "London drops from eight percent to under one.",
     "Switch off five random features instead, ten times, and London goes up, not down.",
@@ -289,7 +289,7 @@ def d_heads(c, t, s):
 
 heads = Scene("heads", [
     "The same push works on the model's own parts. Take a name swap: John gave a drink to, Mary.",
-    ("G P T 2 small has a hundred and forty four attention heads. model trace scores every one.",
+    ("G P T 2 small has a hundred and forty four attention heads. model terrarium scores every one.",
      "GPT-2 small has 144 attention heads. model-terrarium scores every one."),
     ("Two stand out: nine point nine and nine point six. A twenty twenty two paper found these same heads by hand, and called them name movers.",
      "Two stand out: 9.9 and 9.6. A 2022 paper found these same heads by hand, and called them name movers."),
@@ -400,7 +400,7 @@ def d_end(c, t, s):
 end = Scene("end", [
     ("Trace, prove, export, and link. Observability for model internals, on a laptop C P U.",
      "Trace, prove, export, and link. Observability for model internals, on a laptop CPU."),
-    ("model trace is on GitHub.", "model-terrarium is on GitHub."),
+    ("model terrarium is on GitHub.", "model-terrarium is on GitHub."),
 ], d_end, tail=2.5)
 
 SCENES = [title, outside, request, features, push, proof, heads, lesson, outputs, end]
