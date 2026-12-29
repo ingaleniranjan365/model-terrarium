@@ -43,10 +43,8 @@
         pushed toward the answer. Then it <strong>checks the explanation</strong> by switching those parts off, against
         random controls. Traces go out as <strong>OpenTelemetry spans</strong>, so Jaeger or Grafana can show a forward
         pass like a request, and into a store you can query across many prompts.</p>
-      <pre class="cmd" aria-label="Try it with no download">git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
-uv sync
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline</pre>
-      <div class="links"><a href="#run">On a real model</a><a href="https://github.com/ingaleniranjan365/model-terrarium">Source on GitHub</a></div>
+      <pre class="cmd" aria-label="Try it with no model download">uvx model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline</pre>
+      <div class="links"><a href="https://huggingface.co/spaces/iniranjan/model-terrarium">Try it in your browser</a><a href="https://niranjan-ingale.web.app/writing/model-terrarium/">How it works, step by step</a><a href="#run">On a real model</a><a href="https://github.com/ingaleniranjan365/model-terrarium">Source on GitHub</a></div>
     </div>
     <figure class="film">
       <div class="film-frame">
@@ -228,19 +226,19 @@ uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny 
       <div>
         <h3>A real model</h3>
         <p>The first run downloads GPT-2 small and its sparse autoencoders, about 2 GB.</p>
-        <pre class="cmd">uv run model-terrarium trace "The Eiffel Tower is in the city of"
-uv run model-terrarium prove "The Eiffel Tower is in the city of" --top 5</pre>
+        <pre class="cmd">uvx model-terrarium trace "The Eiffel Tower is in the city of"
+uvx model-terrarium prove "The Eiffel Tower is in the city of" --top 5</pre>
         <h3>In Jaeger</h3>
         <pre class="cmd">docker run --rm -p 16686:16686 -p 4318:4318 jaegertracing/jaeger:latest
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318</pre>
+uvx model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318</pre>
       </div>
       <div>
         <h3>Many prompts</h3>
         <p>One prompt per line, with the right and a wrong answer after tabs. Reference prompts make the proofs use
           mean ablation.</p>
-        <pre class="cmd">uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt
-uv run model-terrarium links top --db runs.sqlite
-uv run model-terrarium links view --db runs.sqlite --out viewer.html</pre>
+        <pre class="cmd">uvx model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt
+uvx model-terrarium links top --db runs.sqlite
+uvx model-terrarium links view --db runs.sqlite --out viewer.html</pre>
         <p class="note"><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/RUNNING.md">Running locally</a>,
           including Intel Macs, and <a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/CLI.md">every command</a>.</p>
       </div>
@@ -273,7 +271,8 @@ uv run model-terrarium links view --db runs.sqlite --out viewer.html</pre>
     <p>model-terrarium is open source under the Apache 2.0 licence. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, who also builds
       <a href="https://ingaleniranjan365.github.io/prodproxy/">prodproxy</a>. The long version, with every step explained, is in
       <a href="https://niranjan-ingale.web.app/writing/model-terrarium/">Looking inside GPT-2</a>.
-      <a href="https://github.com/ingaleniranjan365/model-terrarium">GitHub</a>.</p>
+      <a href="https://github.com/ingaleniranjan365/model-terrarium">GitHub</a>, <a href="https://pypi.org/project/model-terrarium/">PyPI</a>,
+      <a href="https://huggingface.co/spaces/iniranjan/model-terrarium">Hugging Face</a>.</p>
     <p>The video and pictures were made for this project from its own runs. Type: Archivo, Source Serif 4 and IBM
       Plex Mono, under the <a href="fonts/OFL-archivo.txt">SIL Open Font License</a>.</p>
   </div>

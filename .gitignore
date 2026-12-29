@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 runs/
 nanosort/gpt-nano-sort-model.json
+dist/

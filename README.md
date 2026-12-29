@@ -1,6 +1,9 @@
 # model-terrarium
 
-Formerly modeltrace. Website: https://ingaleniranjan365.github.io/model-terrarium/
+[Website](https://ingaleniranjan365.github.io/model-terrarium/) · [Try it in your browser](https://huggingface.co/spaces/iniranjan/model-terrarium) · [PyPI](https://pypi.org/project/model-terrarium/) ·
+[How it works, step by step](https://niranjan-ingale.web.app/writing/model-terrarium/)
+
+Formerly modeltrace.
 
 ![GPT-2 small, every layer and every attention head, real activations](media/gpt2-every-layer.gif)
 
@@ -14,30 +17,34 @@ features fired at each layer and how hard each one pushed the model toward its a
 explanation by switching those parts off, against random controls. The result goes out as OpenTelemetry spans, so
 Jaeger or Grafana can show a forward pass like a request, and into a store you can query across many prompts.
 
+**[Try it in your browser](https://huggingface.co/spaces/iniranjan/model-terrarium):** pick a sentence, switch off the
+features behind GPT-2's answer, and see what it says then.
+
 It runs on a laptop CPU, on GPT-2 small with its open sparse autoencoders. Status: early, started 23 Dec 2026.
 
-## Try it in a minute, with no download
+## Try it in a minute, with no model download
 
 The `tiny` preset is a small random model with random sparse autoencoders, so every command runs anywhere. Its
 numbers mean nothing; it's for trying the commands.
 
 ```bash
-git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
-uv sync                                                                    # Python 3.11 or 3.12
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
-uv run model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
+uvx model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
+uvx model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
 ```
+
+[uv](https://docs.astral.sh/uv/) fetches the package and a Python for it. Without uv: `pip install model-terrarium` on
+Python 3.11 or 3.12. To work on the code, clone the repository, run `uv sync`, and use `uv run` in place of `uvx`.
 
 ## On a real model
 
 The first run downloads GPT-2 small and its sparse autoencoders (`gpt2-small-res-jb`), about 2 GB, from Hugging Face.
 
 ```bash
-uv run model-terrarium trace "The Eiffel Tower is in the city of"            # what fired, layer by layer, and what pushed
-uv run model-terrarium prove "The Eiffel Tower is in the city of" --top 5    # switch the top features off: does it drop?
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger or Grafana
-uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt   # many prompts, one store
-uv run model-terrarium links view --db runs.sqlite --out viewer.html                    # browse it as one page
+uvx model-terrarium trace "The Eiffel Tower is in the city of"               # what fired, layer by layer, and what pushed
+uvx model-terrarium prove "The Eiffel Tower is in the city of" --top 5       # switch the top features off: does it drop?
+uvx model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318      # to Jaeger or Grafana
+uvx model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt      # many prompts, one store
+uvx model-terrarium links view --db runs.sqlite --out viewer.html                       # browse it as one page
 ```
 
 More: [running locally](docs/RUNNING.md), including Intel Macs, and [every command and option](docs/CLI.md).
@@ -128,7 +135,10 @@ Everything is dated in [RESULTS.md](RESULTS.md), including what didn't work. Lon
 | [Results](RESULTS.md) | the dated log of every run |
 | [Roadmap](docs/ROADMAP.md) | what exists, what's next |
 | [Video](docs/media/README.md) | a 3-minute narrated explainer, and how the pictures are made |
-| [Website](site/README.md) | the project page, built locally (not deployed yet) |
+| [Website](https://ingaleniranjan365.github.io/model-terrarium/) | the project page, and [how it's built](site/README.md) |
+| [How it works, step by step](https://niranjan-ingale.web.app/writing/model-terrarium/) | a long, illustrated post with audio: features, attribution, proofs, the name-swap circuit, and a mistake the tool made |
+| [How GPT-2 works](https://niranjan-ingale.web.app/writing/gpt2-forward-pass/) | the posts before it: how GPT-2 picks the next word, [how it learns](https://niranjan-ingale.web.app/writing/gpt2-training/), and [what turned it into ChatGPT](https://niranjan-ingale.web.app/writing/gpt2-to-chatgpt/) |
+| [Explore GPT-2](https://niranjan-ingale.web.app/explore/gpt2-forward-pass/) | two interactive pages: one forward pass through every layer and head, and [one backward pass](https://niranjan-ingale.web.app/explore/gpt2-backward-pass/) |
 
 ## Principles
 
@@ -152,6 +162,7 @@ These carry over from [prodproxy](https://github.com/ingaleniranjan365/prodproxy
 
 Built on [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens),
 [SAELens](https://github.com/jbloomAus/SAELens) and [Neuronpedia](https://www.neuronpedia.org).
+Made by [Niranjan Ingale](https://niranjan-ingale.web.app/).
 
 ## License
 

@@ -20,13 +20,7 @@ python3 -m http.server -d site/public 8000     # then open http://localhost:8000
 - `public/fonts/`: Archivo, Source Serif 4 and IBM Plex Mono, self-hosted, under the SIL Open Font License
   (licences alongside). The same type family as prodproxy's site, with model-terrarium's own colours.
 
-The "Explore GPT-2" section links to the interactive explorers on niranjan-ingale.web.app; those pages go live with
-that site.
-
-## Publish (when it's time)
-
-GitHub Pages can serve `site/public` (copy it into `docs/` or use a Pages workflow), or Firebase Hosting with
-`site/public` as the public directory.
+The "Explore GPT-2" section links to the interactive explorers on niranjan-ingale.web.app.
 
 ## Live site
 
