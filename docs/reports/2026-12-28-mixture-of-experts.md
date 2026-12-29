@@ -29,7 +29,9 @@ Three experiments:
     swaps unchanged, perplexity up 10%, 1.18× faster on the Mac. Below 6 it breaks.
 - **Bolting it onto a model that wasn't built for it costs a lot.** GPT-2 small, split into 32 experts per layer
   with a learned router, doubles its perplexity even when half of each MLP runs, and even a perfect router does
-  little better. Its MLP activations are spread too widely for this to work without training.
+  little better. Its MLP activations are spread too widely for this to work without training. A short fine-tune
+  (200 steps) at 8 of 32 experts per token brings perplexity from 403 to 106, but the full model fine-tuned the same
+  way reaches 48.6.
 - **Choosing per input beats removing for good.** At the same share of the MLP, GPT-2 run as experts reached
   perplexity 139 where removing the same neurons for every token reached 358 (at 50%), and 287 against 937 (at 31%).
 - **Faster only if the code is.** On this CPU, the expert version of GPT-2 was slower than the full model from a
@@ -111,8 +113,21 @@ at most about 23%.
 small on the same wikitext-2 train text (200 steps of 1,024 tokens, learning rate 5 × 10⁻⁵): the full model, static
 removal to 25% of each MLP, and 8 of 32 experts per token (25%), with the routers frozen. During training, neurons
 that are not run are replaced by their mean with a hook, which gives the same output as the sparse forward pass (checked
-before training); afterwards each is measured with the real sparse forward pass. *The run was still going when the
-connection to the Mac dropped; its results will be added here.*
+before training); afterwards each is measured with the real sparse forward pass.
+
+| Version (share of each MLP run) | Perplexity before → after | Name swaps before → after | Capitals before → after |
+|---|---|---|---|
+| full model (100%) | 69.5 → 48.6 | 100% → 100% | 24.3% → 4.3% |
+| static removal (25%) | 1,204 → 175 | 39.5% → 42.0% | 0% → 0% |
+| 8 of 32 experts per token (25%) | 403 → 106 | 27.5% → 54.5% | 0% → 3.8% |
+
+Read it with care: the perplexity text is wikitext-2, the same kind of text the fine-tune trained on, so the full
+model also improves (69.5 → 48.6) just by adapting to it. Measured against that, the fine-tune closes much of the gap
+for the expert version (from 5.8× the full model's perplexity to 2.2×) and more than for static removal (17× to
+3.6×), and it brings name swaps back to 54.5%. It does not get the expert version near the full model in 200 steps,
+and it costs capital-city recall for every version, the full model included (24.3% → 4.3%): training on wikitext
+pushes out the "The capital of X is" phrasing. A longer fine-tune on broader text is the open next step. Outputs:
+`results/2026-12-28-moe-gpt2-finetune/`.
 
 ## B. A mixture of experts trained from scratch
 

@@ -461,6 +461,7 @@ token?
 | grouping neurons into experts | co-activation (139) beat trace scores (164) and random (215), at 50% |
 | CPU time, GPT-2 experts | 1.30× faster at 9% of the MLP, slower than dense from 31% up |
 | tiny MoE (8 experts, top-2) vs dense, trained from scratch, 3 seeds | held-out loss 3.00 vs 3.08 (same compute) and 2.94 (same weights) |
+| GPT-2 experts (8 of 32, 25%) after a 200-step fine-tune | perplexity 403 → 106, against 48.6 for the full model fine-tuned the same way; name swaps 27.5% → 54.5% |
 | Granite 1B-A400M, 6 instead of 8 experts per token | capitals 94.9% and name swaps 100% unchanged, perplexity 14.4 → 15.9, 1.18× faster |
 | Granite, 4 experts | perplexity 29.1, capitals 38% |
 | Granite experts in the link store (24 capital prompts) | experts 20.28 and 22.19 recur; switching them off confirmed 29 of 29 times |
