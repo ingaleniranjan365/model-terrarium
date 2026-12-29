@@ -14,6 +14,9 @@ features fired at each layer and how hard each one pushed the model toward its a
 explanation by switching those parts off, against random controls. The result goes out as OpenTelemetry spans, so
 Jaeger or Grafana can show a forward pass like a request, and into a store you can query across many prompts.
 
+**[Try it in your browser](https://huggingface.co/spaces/iniranjan/model-terrarium):** pick a sentence, switch off the
+features behind GPT-2's answer, and see what it says then.
+
 It runs on a laptop CPU, on GPT-2 small with its open sparse autoencoders. Status: early, started 23 Dec 2026.
 
 ## Try it in a minute, with no model download
