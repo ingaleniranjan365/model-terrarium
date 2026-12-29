@@ -22,6 +22,7 @@ python3 -m http.server -d site/public 8000     # then open http://localhost:8000
 
 The "Explore GPT-2" section links to the interactive explorers on niranjan-ingale.web.app.
 
-## Publish
+## Live site
 
-It's live on GitHub Pages, from the `gh-pages` branch: copy `site/public/` into that branch, commit and push.
+GitHub Pages serves the `gh-pages` branch at https://ingaleniranjan365.github.io/model-terrarium/. To update it, copy
+`site/public/` (plus an empty `.nojekyll`) to that branch's root and push.

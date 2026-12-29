@@ -36,7 +36,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://ingaleniranjan365.github.io/model-terrarium/"
 "Try it in your browser" = "https://huggingface.co/spaces/iniranjan/model-terrarium"
-"How it works, step by step" = "https://niranjan-ingale.web.app/writing/model-terrarium/"
+"How it works" = "https://niranjan-ingale.web.app/writing/model-terrarium/"
 Source = "https://github.com/ingaleniranjan365/model-terrarium"
 Documentation = "https://github.com/ingaleniranjan365/model-terrarium#docs"
 Issues = "https://github.com/ingaleniranjan365/model-terrarium/issues"
