@@ -16,28 +16,29 @@ Jaeger or Grafana can show a forward pass like a request, and into a store you c
 
 It runs on a laptop CPU, on GPT-2 small with its open sparse autoencoders. Status: early, started 23 Dec 2026.
 
-## Try it in a minute, with no download
+## Try it in a minute, with no model download
 
 The `tiny` preset is a small random model with random sparse autoencoders, so every command runs anywhere. Its
 numbers mean nothing; it's for trying the commands.
 
 ```bash
-git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
-uv sync                                                                    # Python 3.11 or 3.12
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
-uv run model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
+uvx model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
+uvx model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
 ```
+
+[uv](https://docs.astral.sh/uv/) fetches the package and a Python for it. Without uv: `pip install model-terrarium` on
+Python 3.11 or 3.12. To work on the code, clone the repository, run `uv sync`, and use `uv run` in place of `uvx`.
 
 ## On a real model
 
 The first run downloads GPT-2 small and its sparse autoencoders (`gpt2-small-res-jb`), about 2 GB, from Hugging Face.
 
 ```bash
-uv run model-terrarium trace "The Eiffel Tower is in the city of"            # what fired, layer by layer, and what pushed
-uv run model-terrarium prove "The Eiffel Tower is in the city of" --top 5    # switch the top features off: does it drop?
-uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger or Grafana
-uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt   # many prompts, one store
-uv run model-terrarium links view --db runs.sqlite --out viewer.html                    # browse it as one page
+uvx model-terrarium trace "The Eiffel Tower is in the city of"               # what fired, layer by layer, and what pushed
+uvx model-terrarium prove "The Eiffel Tower is in the city of" --top 5       # switch the top features off: does it drop?
+uvx model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318      # to Jaeger or Grafana
+uvx model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt      # many prompts, one store
+uvx model-terrarium links view --db runs.sqlite --out viewer.html                       # browse it as one page
 ```
 
 More: [running locally](docs/RUNNING.md), including Intel Macs, and [every command and option](docs/CLI.md).

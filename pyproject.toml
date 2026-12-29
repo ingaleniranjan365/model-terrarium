@@ -1,30 +1,75 @@
 [project]
 name = "model-terrarium"
 version = "0.1.0"
-description = "Traces of what happens inside a language model, as OpenTelemetry, with causal proof of what mattered"
-readme = "README.md"
-license = { text = "Apache-2.0" }
-authors = [
-    { name = "Niranjan Ingale" }
+description = "Observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, and OpenTelemetry spans."
+dynamic = ["readme"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Niranjan Ingale" }]
+requires-python = ">=3.11,<3.13"  # TransformerLens 2 needs NumPy below 2, which has no wheels for Python 3.13
+keywords = ["interpretability", "mechanistic-interpretability", "sparse-autoencoders", "gpt-2", "language-models", "opentelemetry", "observability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Monitoring",
 ]
-requires-python = ">=3.11,<3.13"
 dependencies = [
-    "httpx>=0.29.0",
+    "httpx>=0.27",
     "numpy<2",
-    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
-    "opentelemetry-sdk>=1.46.2",
-    "pyarrow<18",
+    "opentelemetry-exporter-otlp-proto-http>=1.27",
+    "opentelemetry-sdk>=1.27",
+    "pyarrow<22",  # later releases need NumPy 2
     "sae-lens>=5.11,<6",
-    "sentencepiece<0.2.3",
-    "torch>=2.2,<2.3",
+    "torch>=2.2",
     "transformer-lens>=2.15,<3",
-    "wandb<0.22",
+    # Intel Macs: the last releases with wheels there
+    "pyarrow<18; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sentencepiece<0.2.3; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "torch<2.3; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "wandb<0.22; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
+
+[project.urls]
+Homepage = "https://ingaleniranjan365.github.io/model-terrarium/"
+Source = "https://github.com/ingaleniranjan365/model-terrarium"
+Documentation = "https://github.com/ingaleniranjan365/model-terrarium#docs"
 
 [project.scripts]
 model-terrarium = "model_terrarium.cli:main"
 modeltrace = "model_terrarium.cli:legacy_main"
 
 [build-system]
-requires = ["uv_build>=0.11.32,<0.12.0"]
-build-backend = "uv_build"
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/model_terrarium"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+# PyPI shows the README without the repository, so relative pictures and links are made absolute there.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+# the diagram: PyPI doesn't show SVGs from GitHub's raw files, so it comes from the project's website
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '!\[([^\]]*)\]\(docs/media/architecture\.svg\)'
+replacement = '![\1](https://ingaleniranjan365.github.io/model-terrarium/media/architecture.svg)'
+
+# every other relative picture: the raw file on GitHub
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '!\[([^\]]*)\]\((?!https?://)([^)\s]+)\)'
+replacement = '![\1](https://raw.githubusercontent.com/ingaleniranjan365/model-terrarium/main/\2)'
+
+# relative links, a linked picture's target included: the file on GitHub
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/ingaleniranjan365/model-terrarium/blob/main/\1)'
