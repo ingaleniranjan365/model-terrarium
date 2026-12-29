@@ -34,7 +34,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model = tiny_lens().model
     else:
         from transformer_lens import HookedTransformer

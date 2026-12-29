@@ -10,7 +10,7 @@ same tokens end up together. `random_groups` is the blind baseline.
 Routing. An expert's target for one token is how far its output is from its average output, |c_e - m_e|, where
 c_e = act_e @ W_out_e. With mean fill (the default), an expert that isn't run contributes m_e, so the error from
 skipping it is exactly that distance; the router (one linear layer on the MLP's input) is trained to predict it.
-Mean fill is the mean-ablation idea from the rest of modeltrace, applied per expert; `fill="drop"` adds nothing for
+Mean fill is the mean-ablation idea from the rest of model-terrarium, applied per expert; `fill="drop"` adds nothing for
 skipped experts instead, as in MoEfication. `route="oracle"` picks the true top experts (it needs the full MLP, so
 it is an upper bound on what a router can reach, not a faster model).
 

@@ -12,7 +12,9 @@ from pathlib import Path
 
 from .core import PRESETS, Trace
 
-CACHE = Path(os.environ.get("MODELTRACE_CACHE") or Path.home() / ".cache" / "modeltrace")
+_OLD_CACHE = Path.home() / ".cache" / "modeltrace"
+CACHE = Path(os.environ.get("MODEL_TERRARIUM_CACHE") or os.environ.get("MODELTRACE_CACHE")
+             or (_OLD_CACHE if _OLD_CACHE.is_dir() else Path.home() / ".cache" / "model-terrarium"))
 
 
 def label(preset: str, layer: int, index: int, offline: bool = False) -> str | None:
@@ -57,19 +59,22 @@ def to_dict(t: Trace) -> dict:
 
 
 SPAN_NS = 1_000_000  # synthetic duration of one layer span: 1 ms
-DEFAULT_TIMINGS = Path.home() / ".modeltrace" / "layer_timings.json"
+DEFAULT_TIMINGS = Path.home() / ".model-terrarium" / "layer_timings.json"
+OLD_DEFAULT_TIMINGS = Path.home() / ".modeltrace" / "layer_timings.json"
 
 
 def load_timings(timings) -> dict | None:
     """Benchmark layer timings, as written by experiments/time_layers.py: a dict, a path to its JSON, "auto" (the file
-    named by $MODELTRACE_TIMINGS, else ~/.modeltrace/layer_timings.json, if either exists), or None (no timings).
+    named by $MODEL_TERRARIUM_TIMINGS, else ~/.model-terrarium/layer_timings.json, if either exists; the older
+    $MODELTRACE_TIMINGS and ~/.modeltrace/ are still read), or None (no timings).
     The numbers are averages over a benchmark run, not this request's measured time."""
     if timings is None or isinstance(timings, dict):
         return timings
     if timings == "auto":
-        env = os.environ.get("MODELTRACE_TIMINGS")
-        path = Path(env) if env else DEFAULT_TIMINGS
-        return json.loads(path.read_text()) if path.is_file() else None
+        env = os.environ.get("MODEL_TERRARIUM_TIMINGS") or os.environ.get("MODELTRACE_TIMINGS")
+        candidates = [Path(env)] if env else [DEFAULT_TIMINGS, OLD_DEFAULT_TIMINGS]
+        path = next((c for c in candidates if c.is_file()), None)
+        return json.loads(path.read_text()) if path else None
     return json.loads(Path(timings).read_text())
 
 
@@ -100,24 +105,24 @@ def _provider(service: str, model: str, endpoint: str | None, exporter):
     if exporter is None:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
         exporter = OTLPSpanExporter(endpoint=f"{endpoint.rstrip('/')}/v1/traces")
-    provider = TracerProvider(resource=Resource.create({"service.name": service, "modeltrace.model": model}))
+    provider = TracerProvider(resource=Resource.create({"service.name": service, "model_terrarium.model": model}))
     provider.add_span_processor(SimpleSpanProcessor(exporter))
     return provider
 
 
-def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: str = "modeltrace", model: str = "",
+def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: str = "model-terrarium", model: str = "",
             exporter=None, parent=None, top: int | None = None, timings=None) -> str:
     """One trace per prompt: a root span for the forward pass and a child span per layer. Returns the trace id (hex),
     to find it in Jaeger or Grafana.
 
-    Each layer span carries its features twice: as typed, searchable attributes (`modeltrace.feature.<rank>.id`,
-    `.activation`, `.attribution`, `.label`, ranked by |attribution|, plus `modeltrace.top_feature.*` and
-    `modeltrace.attribution_sum`) and as one event per feature. The older `modeltrace.features` string list is kept.
+    Each layer span carries its features twice: as typed, searchable attributes (`model_terrarium.feature.<rank>.id`,
+    `.activation`, `.attribution`, `.label`, ranked by |attribution|, plus `model_terrarium.top_feature.*` and
+    `model_terrarium.attribution_sum`) and as one event per feature. The older `model_terrarium.features` string list is kept.
 
     Timing: per-layer compute time isn't measured for the request. With `timings` (a dict, a JSON path or "auto"; see
-    `load_timings`), each layer span lasts that layer's mean time from a benchmark run (`modeltrace.timing =
-    "estimated"`, `modeltrace.timing_source` says which benchmark). Without it, every layer span lasts 1 ms
-    (`modeltrace.timing = "synthetic"`): span lengths mean nothing, only their order does. Spans run back to back in
+    `load_timings`), each layer span lasts that layer's mean time from a benchmark run (`model_terrarium.timing =
+    "estimated"`, `model_terrarium.timing_source` says which benchmark). Without it, every layer span lasts 1 ms
+    (`model_terrarium.timing = "synthetic"`): span lengths mean nothing, only their order does. Spans run back to back in
     layer order and the root covers them.
 
     `parent` (an OpenTelemetry Context or a W3C traceparent string) puts the root span under an application's span,
@@ -125,7 +130,7 @@ def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: s
     GenAI attributes (`gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`), so tools that
     read LLM-call traces recognise it. `exporter` replaces OTLP (e.g. in tests)."""
     provider = _provider(service, model, endpoint, exporter)
-    tracer = provider.get_tracer("modeltrace")
+    tracer = provider.get_tracer("model-terrarium")
     start = time.time_ns()
     durs, kind, source = _durations(t, load_timings(timings))
     starts = [start + sum(durs[:i]) for i in range(len(durs))]
@@ -134,40 +139,40 @@ def to_otel(t: Trace, endpoint: str | None = "http://localhost:4318", service: s
     if model:
         root.set_attribute("gen_ai.request.model", model)
     root.set_attribute("gen_ai.usage.input_tokens", len(t.tokens))
-    root.set_attribute("modeltrace.prompt", t.prompt)
-    root.set_attribute("modeltrace.target", t.target)
-    root.set_attribute("modeltrace.prediction", [f"{tok!r} {p}" for tok, p in t.prediction])
-    root.set_attribute("modeltrace.timing", kind)
+    root.set_attribute("model_terrarium.prompt", t.prompt)
+    root.set_attribute("model_terrarium.target", t.target)
+    root.set_attribute("model_terrarium.prediction", [f"{tok!r} {p}" for tok, p in t.prediction])
+    root.set_attribute("model_terrarium.timing", kind)
     if source:
-        root.set_attribute("modeltrace.timing_source", source)
+        root.set_attribute("model_terrarium.timing_source", source)
     if t.prediction:
-        root.set_attribute("modeltrace.top_prediction", t.prediction[0][0])
-        root.set_attribute("modeltrace.top_prediction_prob", float(t.prediction[0][1]))
+        root.set_attribute("model_terrarium.top_prediction", t.prediction[0][0])
+        root.set_attribute("model_terrarium.top_prediction_prob", float(t.prediction[0][1]))
     from opentelemetry import trace as ot
     ctx = ot.set_span_in_context(root)
     for i, L in enumerate(t.layers):
         s = tracer.start_span(f"layer {L['layer']}", context=ctx, start_time=starts[i])
-        s.set_attribute("modeltrace.layer", L["layer"])
-        s.set_attribute("modeltrace.hook", L["hook"])
-        s.set_attribute("modeltrace.active_features", L["active"])
-        s.set_attribute("modeltrace.unexplained_variance", L["unexplained_variance"])
-        s.set_attribute("modeltrace.timing", kind)
+        s.set_attribute("model_terrarium.layer", L["layer"])
+        s.set_attribute("model_terrarium.hook", L["hook"])
+        s.set_attribute("model_terrarium.active_features", L["active"])
+        s.set_attribute("model_terrarium.unexplained_variance", L["unexplained_variance"])
+        s.set_attribute("model_terrarium.timing", kind)
         if source:
-            s.set_attribute("modeltrace.timing_source", source)
+            s.set_attribute("model_terrarium.timing_source", source)
         feats = sorted(L["features"], key=lambda f: -abs(f.attribution))[:top]
-        s.set_attribute("modeltrace.features", [
+        s.set_attribute("model_terrarium.features", [
             f"{f.key()} act={f.activation} attr={f.attribution}" + (f" | {f.label}" if f.label else "") for f in feats])
-        s.set_attribute("modeltrace.attribution_sum", float(sum(f.attribution for f in L["features"])))
+        s.set_attribute("model_terrarium.attribution_sum", float(sum(f.attribution for f in L["features"])))
         if feats:
-            s.set_attribute("modeltrace.top_feature.id", int(feats[0].id))
-            s.set_attribute("modeltrace.top_feature.key", feats[0].key())
-            s.set_attribute("modeltrace.top_feature.attribution", float(feats[0].attribution))
+            s.set_attribute("model_terrarium.top_feature.id", int(feats[0].id))
+            s.set_attribute("model_terrarium.top_feature.key", feats[0].key())
+            s.set_attribute("model_terrarium.top_feature.attribution", float(feats[0].attribution))
         for r, f in enumerate(feats):
-            s.set_attribute(f"modeltrace.feature.{r}.id", int(f.id))
-            s.set_attribute(f"modeltrace.feature.{r}.activation", float(f.activation))
-            s.set_attribute(f"modeltrace.feature.{r}.attribution", float(f.attribution))
+            s.set_attribute(f"model_terrarium.feature.{r}.id", int(f.id))
+            s.set_attribute(f"model_terrarium.feature.{r}.activation", float(f.activation))
+            s.set_attribute(f"model_terrarium.feature.{r}.attribution", float(f.attribution))
             if f.label:
-                s.set_attribute(f"modeltrace.feature.{r}.label", f.label)
+                s.set_attribute(f"model_terrarium.feature.{r}.label", f.label)
             s.add_event(f.key(), {"layer": int(f.layer), "id": int(f.id), "activation": float(f.activation),
                                   "attribution": float(f.attribution), "label": f.label or "", "label_is": "hypothesis"},
                         timestamp=starts[i])

@@ -190,48 +190,48 @@ class Store:
                 parent=None) -> str:
         """The run as one OpenTelemetry trace: a root span for the answer and a child span per top component, with its
         push, what it read and its evidence as typed attributes. Timing is synthetic (1 ms per component span, in
-        rank order; `modeltrace.timing = "synthetic"`). `parent` (Context or W3C traceparent string) nests the root
+        rank order; `model_terrarium.timing = "synthetic"`). `parent` (Context or W3C traceparent string) nests the root
         under an application's span. Pass `exporter` to send somewhere other than OTLP."""
         from opentelemetry import trace as ot
 
         from .export import SPAN_NS, _provider, parent_context
         v = self.run_view(run_id, top)
-        provider = _provider("modeltrace", v["model"], endpoint, exporter)
-        tracer = provider.get_tracer("modeltrace.links")
+        provider = _provider("model-terrarium", v["model"], endpoint, exporter)
+        tracer = provider.get_tracer("model_terrarium.links")
         start = time.time_ns()
         root = tracer.start_span("answer", context=parent_context(parent), start_time=start)
-        root.set_attribute("modeltrace.run", run_id)
-        root.set_attribute("modeltrace.prompt", v["prompt"])
-        root.set_attribute("modeltrace.answer", v["answer"])
-        root.set_attribute("modeltrace.answer_prob", float(v["answer_prob"]))
-        root.set_attribute("modeltrace.metric", f"{v['metric']} = {v['metric_value']:.4f}")
-        root.set_attribute("modeltrace.metric_value", float(v["metric_value"]))
-        root.set_attribute("modeltrace.timing", "synthetic")
+        root.set_attribute("model_terrarium.run", run_id)
+        root.set_attribute("model_terrarium.prompt", v["prompt"])
+        root.set_attribute("model_terrarium.answer", v["answer"])
+        root.set_attribute("model_terrarium.answer_prob", float(v["answer_prob"]))
+        root.set_attribute("model_terrarium.metric", f"{v['metric']} = {v['metric_value']:.4f}")
+        root.set_attribute("model_terrarium.metric_value", float(v["metric_value"]))
+        root.set_attribute("model_terrarium.timing", "synthetic")
         ctx = ot.set_span_in_context(root)
         i = 0
         for kind, comps in v["components"].items():
             for c in comps:
                 s = tracer.start_span(c["component"], context=ctx, start_time=start + i * SPAN_NS)
-                s.set_attribute("modeltrace.kind", kind)
-                s.set_attribute("modeltrace.component", c["component"])
-                s.set_attribute("modeltrace.pushes_toward", float(c["pushes_toward"]))
-                s.set_attribute("modeltrace.rank", int(c["rank"]))
-                s.set_attribute("modeltrace.timing", "synthetic")
+                s.set_attribute("model_terrarium.kind", kind)
+                s.set_attribute("model_terrarium.component", c["component"])
+                s.set_attribute("model_terrarium.pushes_toward", float(c["pushes_toward"]))
+                s.set_attribute("model_terrarium.rank", int(c["rank"]))
+                s.set_attribute("model_terrarium.timing", "synthetic")
                 if c.get("label"):
-                    s.set_attribute("modeltrace.label", c["label"])
-                    s.set_attribute("modeltrace.label_is", "hypothesis")
+                    s.set_attribute("model_terrarium.label", c["label"])
+                    s.set_attribute("model_terrarium.label_is", "hypothesis")
                 if c["reads"]:
-                    s.set_attribute("modeltrace.reads", [f"{x['token']!r}@{x['position']} {x['share']}" for x in c["reads"]])
+                    s.set_attribute("model_terrarium.reads", [f"{x['token']!r}@{x['position']} {x['share']}" for x in c["reads"]])
                     top_read = max(c["reads"], key=lambda x: x["share"])
-                    s.set_attribute("modeltrace.reads.top_token", str(top_read["token"]))
-                    s.set_attribute("modeltrace.reads.top_position", int(top_read["position"]))
-                    s.set_attribute("modeltrace.reads.top_share", float(top_read["share"]))
+                    s.set_attribute("model_terrarium.reads.top_token", str(top_read["token"]))
+                    s.set_attribute("model_terrarium.reads.top_position", int(top_read["position"]))
+                    s.set_attribute("model_terrarium.reads.top_share", float(top_read["share"]))
                 if "confirmed_by" in c:
                     e = c["confirmed_by"]
-                    s.set_attribute("modeltrace.ablation.drop", float(e["drop"]))
-                    s.set_attribute("modeltrace.ablation.control_mean", float(e["control_mean"]))
-                    s.set_attribute("modeltrace.ablation.p_value", float(e["p_value"]))
-                    s.set_attribute("modeltrace.ablation.verdict", e["verdict"])
+                    s.set_attribute("model_terrarium.ablation.drop", float(e["drop"]))
+                    s.set_attribute("model_terrarium.ablation.control_mean", float(e["control_mean"]))
+                    s.set_attribute("model_terrarium.ablation.p_value", float(e["p_value"]))
+                    s.set_attribute("model_terrarium.ablation.verdict", e["verdict"])
                 s.end(end_time=start + (i + 1) * SPAN_NS)
                 i += 1
         tid = format(root.get_span_context().trace_id, "032x")
@@ -455,15 +455,15 @@ def read_prompts(path: str) -> list[tuple[str, str | None, str | None]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """modeltrace links record "When Mary and John went to the store, John gave a drink to" --db runs.sqlite --wrong " John"
-    modeltrace links batch prompts.tsv --db runs.sqlite
-    modeltrace links top --db runs.sqlite --kind head
-    modeltrace links component "head 9.9" --db runs.sqlite
-    modeltrace links run 1 --db runs.sqlite [--otlp http://localhost:4318]
-    modeltrace links view --db runs.sqlite --out viewer.html    # one static HTML page to browse the store"""
+    """model-terrarium links record "When Mary and John went to the store, John gave a drink to" --db runs.sqlite --wrong " John"
+    model-terrarium links batch prompts.tsv --db runs.sqlite
+    model-terrarium links top --db runs.sqlite --kind head
+    model-terrarium links component "head 9.9" --db runs.sqlite
+    model-terrarium links run 1 --db runs.sqlite [--otlp http://localhost:4318]
+    model-terrarium links view --db runs.sqlite --out viewer.html    # one static HTML page to browse the store"""
     import argparse
     import sys
-    ap = argparse.ArgumentParser(prog="modeltrace links", description=main.__doc__,
+    ap = argparse.ArgumentParser(prog="model-terrarium links", description=main.__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for n in ("record", "batch"):

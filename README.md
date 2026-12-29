@@ -1,6 +1,6 @@
-# modeltrace
+# model-terrarium
 
-Website: https://ingaleniranjan365.github.io/modeltrace/
+Formerly modeltrace. Website: https://ingaleniranjan365.github.io/model-terrarium/
 
 ![GPT-2 small, every layer and every attention head, real activations](media/gpt2-every-layer.gif)
 
@@ -9,7 +9,7 @@ the 12 small squares are that layer's attention heads, the amber band is its MLP
 is the residual stream. On the right, its answer: " Mary", 68%. Real activations
 ([render_every_layer.py](experiments/render_every_layer.py)).*
 
-**Observability for what happens inside a language model.** For each prompt, modeltrace records which readable
+**Observability for what happens inside a language model.** For each prompt, model-terrarium records which readable
 features fired at each layer and how hard each one pushed the model toward its answer. It then checks the
 explanation by switching those parts off, against random controls. The result goes out as OpenTelemetry spans, so
 Jaeger or Grafana can show a forward pass like a request, and into a store you can query across many prompts.
@@ -22,10 +22,10 @@ The `tiny` preset is a small random model with random sparse autoencoders, so ev
 numbers mean nothing; it's for trying the commands.
 
 ```bash
-git clone https://github.com/ingaleniranjan365/modeltrace && cd modeltrace
+git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
 uv sync                                                                    # Python 3.11 or 3.12
-uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --offline
-uv run modeltrace prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
+uv run model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
 ```
 
 ## On a real model
@@ -33,11 +33,11 @@ uv run modeltrace prove "The Eiffel Tower is in the city of" --preset tiny --off
 The first run downloads GPT-2 small and its sparse autoencoders (`gpt2-small-res-jb`), about 2 GB, from Hugging Face.
 
 ```bash
-uv run modeltrace trace "The Eiffel Tower is in the city of"            # what fired, layer by layer, and what pushed
-uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5    # switch the top features off: does it drop?
-uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger or Grafana
-uv run modeltrace links batch prompts.tsv --db runs.sqlite --means-from refs.txt   # many prompts, one store
-uv run modeltrace links view --db runs.sqlite --out viewer.html                    # browse it as one page
+uv run model-terrarium trace "The Eiffel Tower is in the city of"            # what fired, layer by layer, and what pushed
+uv run model-terrarium prove "The Eiffel Tower is in the city of" --top 5    # switch the top features off: does it drop?
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318   # to Jaeger or Grafana
+uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt   # many prompts, one store
+uv run model-terrarium links view --db runs.sqlite --out viewer.html                    # browse it as one page
 ```
 
 More: [running locally](docs/RUNNING.md), including Intel Macs, and [every command and option](docs/CLI.md).
@@ -71,7 +71,7 @@ such. Pass a W3C `traceparent` to put the model's spans under your application's
 
 ![The trace as OpenTelemetry spans, laid out like Jaeger](docs/media/otel-trace.png)
 
-**5. A link store, with a viewer.** `modeltrace links` records many prompts into one SQLite file as linked objects:
+**5. A link store, with a viewer.** `model-terrarium links` records many prompts into one SQLite file as linked objects:
 runs, heads, neurons and features, with the evidence for each link. Ask questions across prompts: which heads
 decided the answer most often, or every run where head 9.9 mattered. `links view` writes the store as one static
 HTML page.
@@ -85,7 +85,7 @@ HTML page.
 ![The prompt runs once; hooks read each layer; SAEs split it into features; one backward pass gives every part a push; four outputs](docs/media/architecture.svg)
 
 **Where it sits.** Tools like [OpenLLMetry](https://github.com/traceloop/openllmetry) trace the calls around a
-model: which prompt went to which provider, how long it took, how many tokens. modeltrace traces inside one of those
+model: which prompt went to which provider, how long it took, how many tokens. model-terrarium traces inside one of those
 calls, on a model whose weights you run yourself. Its root span can sit under such a call's span, and carries the same
 GenAI attribute names.
 

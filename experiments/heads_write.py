@@ -31,7 +31,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model = tiny_lens().model
         heads = ["1.0", "2.1", "2.0", "1.1", "1.2", "1.3"]
     else:

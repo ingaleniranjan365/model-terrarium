@@ -2,7 +2,7 @@
 
 `means` records each head's, neuron's and layer's average output over reference text. `scores` measures, per prompt,
 the first-order estimate of replacing a part with that average: (activation - mean) . gradient of a metric, summed
-over positions. This is the same activation x gradient push that `modeltrace links` records, with the mean as the
+over positions. This is the same activation x gradient push that `model-terrarium links` records, with the mean as the
 reference instead of zero, so it estimates mean ablation (attribution patching).
 
 `Pruned` is a plain-torch forward pass for a TransformerLens GPT-2 style model that leaves parts out of the

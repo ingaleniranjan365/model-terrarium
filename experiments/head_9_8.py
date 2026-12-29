@@ -53,7 +53,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model = tiny_lens().model
         layers = [0, 1, 2]
     else:

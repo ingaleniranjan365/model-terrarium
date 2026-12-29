@@ -1,4 +1,4 @@
-# Running modeltrace locally
+# Running model-terrarium locally
 
 Everything here runs on a laptop CPU. No GPU, no paid service.
 
@@ -7,7 +7,7 @@ Everything here runs on a laptop CPU. No GPU, no paid service.
 You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12 (uv fetches one if needed).
 
 ```bash
-git clone https://github.com/ingaleniranjan365/modeltrace && cd modeltrace
+git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
 uv sync
 ```
 
@@ -17,11 +17,11 @@ with Intel macOS wheels), NumPy below 2, TransformerLens 2 and SAELens 5.
 ## Try the commands without a download
 
 ```bash
-uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --offline
-uv run modeltrace prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline
+uv run model-terrarium prove "The Eiffel Tower is in the city of" --preset tiny --offline --top 3
 printf 'When Mary and John went to the store, John gave a drink to\t Mary\t John\n' > prompts.tsv
-uv run modeltrace links batch prompts.tsv --db tiny.sqlite --preset tiny
-uv run modeltrace links view --db tiny.sqlite --out tiny.html
+uv run model-terrarium links batch prompts.tsv --db tiny.sqlite --preset tiny
+uv run model-terrarium links view --db tiny.sqlite --out tiny.html
 ```
 
 `tiny` is a 3-layer random model with random SAEs and a word-level stand-in tokenizer. Its predictions print as `?`
@@ -30,7 +30,7 @@ and its numbers mean nothing. It exists so you can check the commands, and so th
 ## A real model
 
 ```bash
-uv run modeltrace trace "The Eiffel Tower is in the city of"
+uv run model-terrarium trace "The Eiffel Tower is in the city of"
 ```
 
 - **Downloads:** GPT-2 small and its 12 SAEs (`gpt2-small-res-jb`), about 2 GB, from Hugging Face, once. They go in
@@ -38,7 +38,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of"
 - **First load:** about 15 minutes on an Intel Mac including the downloads; later loads take seconds to a minute.
 - **One trace:** seconds of compute per prompt on a laptop CPU. The first time, fetching each feature's label from
   Neuronpedia adds a minute or two. A `prove` with 10 controls reruns the prompt about 12 times.
-- **Labels:** fetched from Neuronpedia's API and cached in `~/.cache/modeltrace/labels.json` (or `$MODELTRACE_CACHE`).
+- **Labels:** fetched from Neuronpedia's API and cached in `~/.cache/model-terrarium/labels.json` (or `$MODEL_TERRARIUM_CACHE`).
   `--offline` uses only cached labels.
 - **Fewer layers:** `--layers 6,7,8,9,10,11` loads only those SAEs.
 - **Gemma 2 2B** (`--preset gemma-2-2b`, Gemma Scope SAEs) works but is slow on a CPU and needs more than 10 GB of RAM (2.6 billion weights in 32-bit floats).
@@ -50,29 +50,29 @@ Run Jaeger locally (Docker), then send a trace to its OTLP port:
 
 ```bash
 docker run --rm -p 16686:16686 -p 4318:4318 jaegertracing/jaeger:latest
-uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318
-# open http://localhost:16686, service "modeltrace"; the command prints otel_trace_id to search for
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318
+# open http://localhost:16686, service "model-terrarium"; the command prints otel_trace_id to search for
 ```
 
 Any OTLP/HTTP endpoint works the same way: an OpenTelemetry Collector, Grafana Tempo, or a vendor's endpoint.
 
-**Span lengths.** By default every layer span lasts 1 ms and is tagged `modeltrace.timing = "synthetic"`. For
+**Span lengths.** By default every layer span lasts 1 ms and is tagged `model_terrarium.timing = "synthetic"`. For
 estimated lengths, benchmark your machine once and put the result where the CLI looks:
 
 ```bash
 uv run python experiments/time_layers.py --out /tmp/timings      # 100 prompts, a few minutes
-mkdir -p ~/.modeltrace && cp /tmp/timings/layer_timings.json ~/.modeltrace/
-# or point at any file: export MODELTRACE_TIMINGS=/path/to/layer_timings.json; --timings none turns it off
+mkdir -p ~/.model-terrarium && cp /tmp/timings/layer_timings.json ~/.model-terrarium/
+# or point at any file: export MODEL_TERRARIUM_TIMINGS=/path/to/layer_timings.json; --timings none turns it off
 ```
 
 ## Many prompts: the link store
 
 ```bash
-uv run modeltrace links batch prompts.tsv --db runs.sqlite --means-from refs.txt
-uv run modeltrace links top --db runs.sqlite                     # heads that decided the answer most often
-uv run modeltrace links component "head 9.9" --db runs.sqlite    # every run where it mattered
-uv run modeltrace links run 1 --db runs.sqlite --otlp http://localhost:4318   # one run as a trace
-uv run modeltrace links view --db runs.sqlite --out viewer.html  # one static page
+uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt
+uv run model-terrarium links top --db runs.sqlite                     # heads that decided the answer most often
+uv run model-terrarium links component "head 9.9" --db runs.sqlite    # every run where it mattered
+uv run model-terrarium links run 1 --db runs.sqlite --otlp http://localhost:4318   # one run as a trace
+uv run model-terrarium links view --db runs.sqlite --out viewer.html  # one static page
 ```
 
 - `prompts.tsv`: one prompt per line, optionally followed by a tab and the answer to explain, and a tab and a wrong
@@ -88,7 +88,7 @@ uv run modeltrace links view --db runs.sqlite --out viewer.html  # one static pa
 ## From Python
 
 ```python
-from modeltrace import core, export
+from model_terrarium import core, export
 
 lens = core.load("gpt2-small")                       # or core.load("tiny") with no download
 t = core.trace(lens, "The Eiffel Tower is in the city of", top_k=8)

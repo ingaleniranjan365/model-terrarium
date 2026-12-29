@@ -1,6 +1,6 @@
 # Roadmap
 
-modeltrace started on 23 Dec 2026. This page says what it's for, what exists, and what's next. Results, including
+model-terrarium started on 23 Dec 2026. This page says what it's for, what exists, and what's next. Results, including
 negative ones, will go in `RESULTS.md` with dates.
 
 ## Goal
@@ -20,7 +20,7 @@ Make what happens inside a language model as easy to inspect as a request in a d
 - Presets: GPT-2 small (`gpt2-small-res-jb` SAEs) and Gemma 2 2B (Gemma Scope).
 - `links` (28 Dec 2026): a SQLite store of runs, components (heads, neurons, features) and links (pushes toward,
   reads, confirmed by), with queries across prompts. First version; see below for what it lacks.
-- Experts as link-store components (28 Dec 2026), and `modeltrace.moe`: split a GPT-2 style model's MLPs into
+- Experts as link-store components (28 Dec 2026), and `model_terrarium.moe`: split a GPT-2 style model's MLPs into
   experts with a learned router and run only the chosen ones.
 - `links view` (28 Dec 2026): the link store as one self-contained HTML page: components ranked across runs, every
   run where one mattered, and one run's linked objects as a diagram, with the evidence numbers shown.
@@ -70,7 +70,7 @@ experts, a tiny MoE trained from scratch, and Granite 1B-A400M's experts in the 
 
 ## Reproducing frontier-lab results (started 27 Dec 2026)
 
-How models learn, checked at laptop scale with modeltrace's habits (an intervention and a control for every claim).
+How models learn, checked at laptop scale with model-terrarium's habits (an intervention and a control for every claim).
 Each is an experiment in `experiments/`, run on the Mac's queue; results go in `RESULTS.md`.
 
 | Experiment | Paper | What it checks |
@@ -80,7 +80,7 @@ Each is an experiment in `experiments/`, run on the Mac's queue; results go in `
 | `grokking.py` | Grokking (Power et al., OpenAI, 2022); Progress Measures for Grokking (Nanda et al., 2023) | Memorise first, generalise much later; Fourier key frequencies; restricted and excluded loss as progress measures |
 | `weight_sparse.py` | Weight-sparse transformers have interpretable circuits (Gao et al., OpenAI, 2025) | Sparse-weight models need smaller circuits for the same task: 6.6–7.3× here, about 16× in the paper |
 
-Next candidate: the induction-head formation watched through modeltrace's OpenTelemetry export, one trace per
+Next candidate: the induction-head formation watched through model-terrarium's OpenTelemetry export, one trace per
 checkpoint.
 
 ## Principles

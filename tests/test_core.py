@@ -8,7 +8,7 @@ from sae_lens import SAE, SAEConfig
 from transformer_lens import HookedTransformer, HookedTransformerConfig
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from modeltrace import core, export  # noqa: E402
+from model_terrarium import core, export  # noqa: E402
 
 torch.manual_seed(0)
 cfg = HookedTransformerConfig(n_layers=3, d_model=32, d_head=8, n_heads=4, d_mlp=64, n_ctx=16, d_vocab=60,
@@ -78,7 +78,7 @@ tid2 = export.to_otel(t, exporter=mem, model="tiny", parent="00-0af7651916cd43dd
 spans = {s.name: s for s in mem.get_finished_spans()}
 root, layers = spans["forward"], [spans[f"layer {L['layer']}"] for L in t.layers]
 assert tid2 == "0af7651916cd43dd8448eb211c80319c" and root.parent.span_id == 0xb7ad6b7169203331, (tid2, root.parent)
-assert root.attributes["modeltrace.timing"] == "synthetic"
+assert root.attributes["model_terrarium.timing"] == "synthetic"
 assert root.attributes["gen_ai.operation.name"] == "text_completion" and root.attributes["gen_ai.request.model"] == "tiny"
 assert root.attributes["gen_ai.usage.input_tokens"] == len(t.tokens)
 for i, (s, L) in enumerate(zip(layers, t.layers)):
@@ -87,12 +87,12 @@ for i, (s, L) in enumerate(zip(layers, t.layers)):
     ranked = sorted(L["features"], key=lambda f: -abs(f.attribution))
     if ranked:
         a0 = s.attributes
-        assert a0["modeltrace.feature.0.id"] == ranked[0].id and isinstance(a0["modeltrace.feature.0.id"], int)
-        assert isinstance(a0["modeltrace.feature.0.attribution"], float) and isinstance(a0["modeltrace.feature.0.activation"], float)
-        assert a0["modeltrace.top_feature.attribution"] == ranked[0].attribution
-        assert abs(a0["modeltrace.attribution_sum"] - sum(f.attribution for f in L["features"])) < 1e-9
+        assert a0["model_terrarium.feature.0.id"] == ranked[0].id and isinstance(a0["model_terrarium.feature.0.id"], int)
+        assert isinstance(a0["model_terrarium.feature.0.attribution"], float) and isinstance(a0["model_terrarium.feature.0.activation"], float)
+        assert a0["model_terrarium.top_feature.attribution"] == ranked[0].attribution
+        assert abs(a0["model_terrarium.attribution_sum"] - sum(f.attribution for f in L["features"])) < 1e-9
         assert len(s.events) == len(L["features"]) and isinstance(s.events[0].attributes["attribution"], float)
-        assert len(a0["modeltrace.features"]) == len(L["features"])
+        assert len(a0["model_terrarium.features"]) == len(L["features"])
 assert root.end_time == root.start_time + len(t.layers) * export.SPAN_NS
 
 # estimated timing from a benchmark file: each layer span lasts that layer's mean, back to back, root covers them
@@ -103,28 +103,28 @@ mem2 = InMemorySpanExporter()
 export.to_otel(t, exporter=mem2, model="tiny", timings=fake)
 sp2 = {s.name: s for s in mem2.get_finished_spans()}
 root2, lay2 = sp2["forward"], [sp2[f"layer {L['layer']}"] for L in t.layers]
-assert root2.attributes["modeltrace.timing"] == "estimated"
-assert root2.attributes["modeltrace.timing_source"] == "benchmark mean over 3 prompts, tiny, x86_64 CPU"
+assert root2.attributes["model_terrarium.timing"] == "estimated"
+assert root2.attributes["model_terrarium.timing_source"] == "benchmark mean over 3 prompts, tiny, x86_64 CPU"
 cursor = root2.start_time
 for i, s in enumerate(lay2):
-    assert s.attributes["modeltrace.timing"] == "estimated"
+    assert s.attributes["model_terrarium.timing"] == "estimated"
     assert s.start_time == cursor and s.end_time - s.start_time == int((2.0 + i) * 1e6), (i, s.start_time, cursor)
     cursor = s.end_time
 assert root2.end_time == cursor
-# the same timings read from a path, and found through $MODELTRACE_TIMINGS with "auto"
+# the same timings read from a path, and found through $MODEL_TERRARIUM_TIMINGS with "auto"
 with _tf.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
     _json.dump(fake, fh)
 assert export.load_timings(fh.name) == fake
-_os.environ["MODELTRACE_TIMINGS"] = fh.name
+_os.environ["MODEL_TERRARIUM_TIMINGS"] = fh.name
 assert export.load_timings("auto") == fake
-_os.environ["MODELTRACE_TIMINGS"] = fh.name + ".missing"
+_os.environ["MODEL_TERRARIUM_TIMINGS"] = fh.name + ".missing"
 assert export.load_timings("auto") is None and export.load_timings(None) is None
-del _os.environ["MODELTRACE_TIMINGS"]
+del _os.environ["MODEL_TERRARIUM_TIMINGS"]
 # the CLI's tiny preset: the quickstart that needs no download
 import contextlib as _cl
 import io as _io
 
-from modeltrace import cli  # noqa: E402
+from model_terrarium import cli  # noqa: E402
 
 for _cmd, _key in (("trace", "layers"), ("prove", "verdict")):
     _buf = _io.StringIO()
@@ -132,4 +132,4 @@ for _cmd, _key in (("trace", "layers"), ("prove", "verdict")):
         assert cli.main([_cmd, "The Eiffel Tower is in the city of", "--preset", "tiny", "--offline", "--top", "2"]) == 0
     assert _key in json.loads(_buf.getvalue())
 
-print("ALL OK (modeltrace core)")
+print("ALL OK (model-terrarium core)")

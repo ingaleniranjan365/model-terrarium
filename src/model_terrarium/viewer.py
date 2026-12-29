@@ -1,7 +1,7 @@
 """A self-contained HTML viewer for a link store: one static file, data embedded as JSON, no server.
 
 Three views: components ranked across runs (table and bar chart), every run where one component mattered, and one
-run's linked objects as a diagram. Built by `Store.view_html` and `modeltrace links view`.
+run's linked objects as a diagram. Built by `Store.view_html` and `model-terrarium links view`.
 """
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__ · modeltrace</title>
+<title>__TITLE__ · model-terrarium</title>
 <style>
 :root { color-scheme: light dark;
   --bg:#fbfbfa; --fg:#1d1d1b; --muted:#62625d; --line:#d9d8d3; --panel:#f1f0ec; --accent:#2f5fb3;
@@ -239,12 +239,12 @@ const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 
 // theme
 const themes = ["auto", "light", "dark"]; let ti = 0;
-try { const t = localStorage.getItem("modeltrace-theme"); if (themes.includes(t)) ti = themes.indexOf(t); } catch (e) {}
+try { const t = localStorage.getItem("model-terrarium-theme"); if (themes.includes(t)) ti = themes.indexOf(t); } catch (e) {}
 const applyTheme = () => {
   const t = themes[ti];
   if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
   $("theme").textContent = "Theme: " + t;
-  try { localStorage.setItem("modeltrace-theme", t); } catch (e) {}
+  try { localStorage.setItem("model-terrarium-theme", t); } catch (e) {}
 };
 $("theme").addEventListener("click", () => { ti = (ti + 1) % 3; applyTheme(); });
 applyTheme();

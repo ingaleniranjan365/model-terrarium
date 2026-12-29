@@ -132,8 +132,8 @@ def ioi_heads():
 def otel_trace():
     from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-    from modeltrace.core import Feature, Trace
-    from modeltrace.export import to_otel
+    from model_terrarium.core import Feature, Trace
+    from model_terrarium.export import to_otel
     import inspect
     r = json.loads((DATA / "eiffel-trace.json").read_text())["result"]["trace"]
     fields = inspect.signature(Feature).parameters
@@ -156,12 +156,12 @@ def otel_trace():
     ax.set_yticks([]); ax.invert_yaxis(); ax.set_xlim(0, total * 1.12)
     ax.set_xlabel("ms (layer lengths estimated from a 100-prompt CPU benchmark, not measured for this request)")
     fig.text(0.02, 0.93, "The same trace as OpenTelemetry spans, laid out like Jaeger", fontsize=18, weight="bold")
-    fig.text(0.02, 0.895, "service modeltrace \u00b7 one root span \u201cforward\u201d \u00b7 one child span per layer",
+    fig.text(0.02, 0.895, "service model-terrarium \u00b7 one root span \u201cforward\u201d \u00b7 one child span per layer",
              color=GREY)
     s7 = next(s for s in spans if s.name == "layer 7")
-    keys = ["modeltrace.layer", "modeltrace.active_features", "modeltrace.unexplained_variance",
-            "modeltrace.attribution_sum", "modeltrace.top_feature.id", "modeltrace.top_feature.attribution",
-            "modeltrace.top_feature.label", "modeltrace.timing", "modeltrace.timing_source"]
+    keys = ["model_terrarium.layer", "model_terrarium.active_features", "model_terrarium.unexplained_variance",
+            "model_terrarium.attribution_sum", "model_terrarium.top_feature.id", "model_terrarium.top_feature.attribution",
+            "model_terrarium.top_feature.label", "model_terrarium.timing", "model_terrarium.timing_source"]
     fig.text(0.66, 0.84, "layer 7 \u00b7 tags", weight="bold", fontsize=13)
     y = 0.80
     for k in keys:
@@ -171,7 +171,7 @@ def otel_trace():
         if isinstance(v, float):
             v = f"{v:.4g}"
         v = short(str(v), 40)
-        fig.text(0.66, y, k.replace("modeltrace.", ""), color=GREY, fontsize=10.5, family="DejaVu Sans Mono")
+        fig.text(0.66, y, k.replace("model-terrarium.", ""), color=GREY, fontsize=10.5, family="DejaVu Sans Mono")
         fig.text(0.66, y - 0.028, v, fontsize=11)
         y -= 0.068
     fig.text(0.66, y - 0.01, f"+ {len(s7.events)} events, one per feature", color=GREY, fontsize=10.5)

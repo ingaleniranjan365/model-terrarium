@@ -1,7 +1,7 @@
 # Keep every weight, run only some: mixture of experts on a laptop
 
 *28 Dec 2026. Scripts: `experiments/moe_gpt2.py`, `moe_gpt2_finetune.py`, `moe_tiny.py`, `moe_granite.py`; module
-`src/modeltrace/moe.py`; charts from `experiments/plot_moe.py`. All runs on the Intel Mac's CPU (6 threads, torch
+`src/model_terrarium/moe.py`; charts from `experiments/plot_moe.py`. All runs on the Intel Mac's CPU (6 threads, torch
 2.2.2), from the research queue. Run outputs: `results/2026-12-28-moe-*/`.*
 
 ## The question
@@ -17,7 +17,7 @@ Three experiments:
   fine-tune.
 - **B. Train a small MoE from scratch** and compare it with dense models of the same compute and of the same size.
 - **C. Look inside a real MoE**, IBM's Granite 3.0 1B-A400M (32 experts per layer, 8 used per token), run fewer
-  experts at inference, and put its experts in modeltrace's link store.
+  experts at inference, and put its experts in model-terrarium's link store.
 
 ## In short
 
@@ -36,7 +36,7 @@ Three experiments:
   perplexity 139 where removing the same neurons for every token reached 358 (at 50%), and 287 against 937 (at 31%).
 - **Faster only if the code is.** On this CPU, the expert version of GPT-2 was slower than the full model from a
   third of the MLP up. Granite's speed-ups did follow its arithmetic.
-- **modeltrace can see inside an MoE.** With experts as components in the link store, two late-layer experts in
+- **model-terrarium can see inside an MoE.** With experts as components in the link store, two late-layer experts in
   Granite (20.28 and 22.19) turned out to drive capital-city recall across many countries, and switching them off
   confirmed it every time they were tested (29 of 29).
 - **No cloud was needed or used:** everything ran on the Mac, $0 spent. A plan for the next model (OLMoE-1B-7B) on a
@@ -56,14 +56,14 @@ Three experiments:
    - **random:** the blind baseline.
 2. **Route.** A linear router (768 × 32 weights) is trained on 16,384 train tokens, with the model frozen. For each
    token it predicts how far each expert's output is from that expert's average output. The k experts with the
-   biggest predicted distance run; every other expert adds its average output (**mean fill**, modeltrace's
+   biggest predicted distance run; every other expert adds its average output (**mean fill**, model-terrarium's
    mean-ablation idea applied per expert).
-3. **Run for real.** Only the chosen experts' weight slices are multiplied (`modeltrace.moe.Moefied`), so the
+3. **Run for real.** Only the chosen experts' weight slices are multiplied (`model_terrarium.moe.Moefied`), so the
    timings are real, not simulated. With all 32 experts on, the output equals the original model's (tested).
 
 Two reference points: an **oracle** that picks the true top k experts for each token (it needs the full MLP, so it
 shows the best any router could do), and **static removal**: keep the same share of neurons for every token, chosen
-by trace importance, the rest at their mean (`modeltrace.edit.Pruned`, as in the
+by trace importance, the rest at their mean (`model_terrarium.edit.Pruned`, as in the
 [trace-guided edits report](2026-12-28-trace-guided-edits.md)).
 
 **Results** on held-out data (wikitext-2 test, 8,192 tokens; 200 name-swap prompts; 235 capital-city prompts). The

@@ -7,7 +7,7 @@ import numpy as np
 
 W, H, FPS = 1920, 1080, 30
 KOKORO = os.environ.get("KOKORO_DIR", "/home/claude/tts")
-CACHE = os.environ.get("VIDEO_CACHE", "/home/claude/out/modeltrace-video/cache")
+CACHE = os.environ.get("VIDEO_CACHE", "/home/claude/out/model-terrarium-video/cache")
 os.makedirs(CACHE, exist_ok=True)
 
 BG = (0.075, 0.078, 0.09)

@@ -1,4 +1,4 @@
-"""modeltrace explained in about three minutes: one real trace, its proof, the name-swap heads, the head 0.9 lesson,
+"""model-terrarium explained in about three minutes: one real trace, its proof, the name-swap heads, the head 0.9 lesson,
 and where the results go. Every number is from a published run:
 
 - Eiffel Tower trace and proof: experiments/first_traces.py, 23 Dec 2026 (docs/media/data/eiffel-trace.json).
@@ -6,9 +6,9 @@ and where the results go. Every number is from a published run:
   (results/2026-12-28/ioi_head_checks.json; docs/reports/2026-12-28-ioi-head-0-9.md).
 - Layer timings: experiments/time_layers.py on an Intel Mac (docs/media/data/layer_timings_gpt2-small_intel-mac.json).
 
-    python3 docs/media/video/modeltrace_video.py                 # whole video
-    python3 docs/media/video/modeltrace_video.py proof           # render one scene again and reassemble
-    python3 docs/media/video/modeltrace_video.py stills proof@6  # a still to check a frame
+    python3 docs/media/video/model_terrarium_video.py                 # whole video
+    python3 docs/media/video/model_terrarium_video.py proof           # render one scene again and reassemble
+    python3 docs/media/video/model_terrarium_video.py stills proof@6  # a still to check a frame
 Needs cairocffi, numpy, kokoro-onnx (voice files in $KOKORO_DIR) and ffmpeg. Output: $VIDEO_OUT.
 """
 import json
@@ -36,12 +36,12 @@ def layer_push(L):
 
 # ---------------------------------------------------------------- title
 def d_title(c, t, s):
-    title_card(c, s, "modeltrace", "observability for what happens inside a language model", MT)
+    title_card(c, s, "model-terrarium", "observability for what happens inside a language model", MT)
 
 
 title = Scene("title", [
     ("model trace is observability for what happens inside a language model.",
-     "modeltrace: observability for what happens inside a language model."),
+     "model-terrarium: observability for what happens inside a language model."),
 ], d_title, tail=1.0)
 
 
@@ -111,7 +111,7 @@ request = Scene("request", [
     ("The state that flows between them is the residual stream: seven hundred and sixty eight numbers per token.",
      "The state that flows between them is the residual stream: 768 numbers per token."),
     ("model trace hooks every layer, read only, and makes one span per layer.",
-     "modeltrace hooks every layer, read-only, and makes one span per layer."),
+     "model-terrarium hooks every layer, read-only, and makes one span per layer."),
     ("So a forward pass looks like a request going through services.", "A forward pass looks like a request going through services."),
 ], d_request, tail=0.8)
 
@@ -222,7 +222,7 @@ def d_proof(c, t, s):
 
 proof = Scene("proof", [
     ("A push is an estimate. So model trace checks it: switch the top five features off, for real, and run the prompt again.",
-     "A push is an estimate. So modeltrace checks it: switch the top five features off, for real, and run the prompt again."),
+     "A push is an estimate. So model-terrarium checks it: switch the top five features off, for real, and run the prompt again."),
     "London drops from eight percent to under one.",
     "Switch off five random features instead, ten times, and London goes up, not down.",
     "So the explanation is causal. And with the generic city features gone, Paris becomes the top answer.",
@@ -290,7 +290,7 @@ def d_heads(c, t, s):
 heads = Scene("heads", [
     "The same push works on the model's own parts. Take a name swap: John gave a drink to, Mary.",
     ("G P T 2 small has a hundred and forty four attention heads. model trace scores every one.",
-     "GPT-2 small has 144 attention heads. modeltrace scores every one."),
+     "GPT-2 small has 144 attention heads. model-terrarium scores every one."),
     ("Two stand out: nine point nine and nine point six. A twenty twenty two paper found these same heads by hand, and called them name movers.",
      "Two stand out: 9.9 and 9.6. A 2022 paper found these same heads by hand, and called them name movers."),
     ("Head nine point nine looks back from the last word, mostly at Mary, and copies her toward the answer.",
@@ -371,7 +371,7 @@ def d_outputs(c, t, s):
             c.fill()
             text(c, f"{top} runs \u00b7 held {held}/{top}", X + 180 + 11 * top, y, 22, GREY, qq, anchor="l")
         text(c, "\u201cevery run where head 9.9 mattered\u201d", X, 580, 28, YELLOW, s.p(3, 0), anchor="l")
-        text(c, "one static page: modeltrace links view", X, 640, 28, GREY, s.p(3, 0.5), anchor="l")
+        text(c, "one static page: model-terrarium links view", X, 640, 28, GREY, s.p(3, 0.5), anchor="l")
 
 
 outputs = Scene("outputs", [
@@ -391,8 +391,8 @@ def d_end(c, t, s):
         pill(c, 480 + 320 * i, 330, w, TEAL, q, size=40, mono=False)
     e = s.p(1, 0)
     if e > 0:
-        text(c, "modeltrace", W / 2, 560, 96, WHITE, e, bold=True)
-        pill(c, W / 2, 680, "github.com/ingaleniranjan365/modeltrace", TEAL, s.p(1, 0.4), size=36)
+        text(c, "model-terrarium", W / 2, 560, 96, WHITE, e, bold=True)
+        pill(c, W / 2, 680, "github.com/ingaleniranjan365/model-terrarium", TEAL, s.p(1, 0.4), size=36)
         text(c, "GPT-2 small, on a laptop CPU \u00b7 labels are hypotheses until a proof backs them", W / 2, 780, 30, GREY,
              s.p(1, 0.9))
 
@@ -400,13 +400,13 @@ def d_end(c, t, s):
 end = Scene("end", [
     ("Trace, prove, export, and link. Observability for model internals, on a laptop C P U.",
      "Trace, prove, export, and link. Observability for model internals, on a laptop CPU."),
-    ("model trace is on GitHub.", "modeltrace is on GitHub."),
+    ("model trace is on GitHub.", "model-terrarium is on GitHub."),
 ], d_end, tail=2.5)
 
 SCENES = [title, outside, request, features, push, proof, heads, lesson, outputs, end]
 
 if __name__ == "__main__":
-    out = os.environ.get("VIDEO_OUT", "/home/claude/out/modeltrace-video/modeltrace-explainer.mp4")
+    out = os.environ.get("VIDEO_OUT", "/home/claude/out/model-terrarium-video/model-terrarium-explainer.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if len(sys.argv) > 1 and sys.argv[1] == "stills":
         pts = [x.split("@") for x in sys.argv[2:]]

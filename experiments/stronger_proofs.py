@@ -24,7 +24,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import core, export
+from model_terrarium import core, export
 
 FIRST = [
     "The Eiffel Tower is in the city of",
@@ -75,7 +75,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         lens, preset, late = tiny_lens(), "tiny", 1
     else:
         lens, preset, late = core.load("gpt2-small"), "gpt2-small", 6

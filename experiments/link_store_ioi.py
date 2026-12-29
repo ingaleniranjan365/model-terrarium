@@ -3,7 +3,7 @@
 Prompts: the IOI templates from ioi_patching.py with random name pairs, e.g. "When Mary and John went to the store,
 John gave a drink to" (answer " Mary", wrong " John"). Metric: logit(right name) - logit(wrong name) at the last token.
 Each run stores every head's estimated push, the top neurons, what the top heads read, and ablation evidence against
-random controls from the same layer for the top 5 heads and neurons (modeltrace.links). Ablation is the paper's mean
+random controls from the same layer for the top 5 heads and neurons (model_terrarium.links). Ablation is the paper's mean
 ablation by default: each head or neuron is set to its mean over 40 ABC prompts of the same template (three
 different names, so no right answer). --ablation zero gives the first run's zero ablation (28 Dec, r20), which made
 head 0.9 look decisive; docs/reports/2026-12-28-ioi-head-0-9.md explains why.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import links
+from model_terrarium import links
 from ioi_patching import NAMES, ROLE, TEMPLATES
 
 
@@ -37,7 +37,7 @@ def main() -> None:
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model, model_name, pairs = tiny_lens().model, "tiny", 1
     else:
         from transformer_lens import HookedTransformer
@@ -124,8 +124,8 @@ def main() -> None:
           "that backup heads replace, are missed one at a time; path patching would separate direct from indirect effects.",
           "- A head's attention share says where it reads from, not what it copies.",
           f"- {len(prompts)} prompts; the published work used hundreds.", "",
-          "Query the file yourself: `modeltrace links top --db links.sqlite`, `modeltrace links component \"head 9.9\" "
-          "--db links.sqlite`, `modeltrace links run 1 --db links.sqlite`.", ""]
+          "Query the file yourself: `model-terrarium links top --db links.sqlite`, `model-terrarium links component \"head 9.9\" "
+          "--db links.sqlite`, `model-terrarium links run 1 --db links.sqlite`.", ""]
     (out / "RESULTS.md").write_text("\n".join(L))
     print((out / "RESULTS.md").read_text())
 

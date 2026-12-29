@@ -73,7 +73,7 @@ Studied on 24 Dec by clicking through both sites (and reading Bycroft's source, 
 
 ## 3. What's common, and the gap
 
-Both are excellent at how. A number can be traced to its inputs, and the equations sit next to the picture. Neither answers the question an engineer asks next: which parts made this answer, and what happens if I turn one off. That's modeltrace's angle. Our version should keep their depth (every cell real and traceable, math beside the picture, a guided walkthrough) and add explainability on top:
+Both are excellent at how. A number can be traced to its inputs, and the equations sit next to the picture. Neither answers the question an engineer asks next: which parts made this answer, and what happens if I turn one off. That's model-terrarium's angle. Our version should keep their depth (every cell real and traceable, math beside the picture, a guided walkthrough) and add explainability on top:
 - what the model "would say" at each layer (logit lens), so colour means something;
 - turning any head or MLP off and watching the answer change, live;
 - a plain explanation of the mechanism, backed by those experiments.
@@ -102,7 +102,7 @@ So most of the sorting work happens early, and the later layers barely matter on
    - how the output position is tracked;
    - what MLP0 computes.
 
-   Each claim gets an ablation or patching proof, as in modeltrace.
+   Each claim gets an ablation or patching proof, as in model-terrarium.
 2. Build the page, with the model running live in the browser (it's 85k parameters, so no server and no GPU):
    - every tensor as real cells;
    - hover a cell to see its formula with the actual numbers and the cells it came from;

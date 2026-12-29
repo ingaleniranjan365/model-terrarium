@@ -986,7 +986,7 @@ wheels = [
 ]
 
 [[package]]
-name = "modeltrace"
+name = "model-terrarium"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -289,7 +289,7 @@ backward pass on the corrupted run: (clean output − corrupted output) · d(met
   curve bends. The ranking is still right.
 - **Head 9.8 again:** on the abc corruption it is the 5th-largest effect, −0.57 by both methods, and it isn't in the
   published circuit. It pushes the wrong way, as 9.8 did in the earlier ablations.
-- **Use in modeltrace:** attribution patching as the first pass (all components, one backward pass), then activation
+- **Use in model-terrarium:** attribution patching as the first pass (all components, one backward pass), then activation
   patching only on the top few to confirm. That is how the published circuit-discovery work uses it too.
 
 Data: `results.json` from the run (the Mac's research-runs folder, 20261226-1600). Also run the same day:
@@ -427,7 +427,7 @@ GPT-2 small, Intel Mac CPU. Train splits choose what to change, and held-out spl
 - capitals: 19 new countries, and new wordings;
 - wikitext-2 perplexity.
 
-Trace scores are (activation − mean) · gradient (`modeltrace.edit`), checked against real mean ablation for all 144
+Trace scores are (activation − mean) · gradient (`model_terrarium.edit`), checked against real mean ablation for all 144
 heads: Spearman 0.98 on both tasks.
 
 | Change | Chosen by traces | Blind baseline |
@@ -451,7 +451,7 @@ outputs: `results/2026-12-28-trace-guided-*/`.
 ## 28 Dec 2026, evening: mixture of experts
 
 **Setup:** `experiments/moe_gpt2.py` (r29), `moe_tiny.py` (r30), `moe_granite.py` (r31), `moe_gpt2_finetune.py`
-(r32); `modeltrace.moe`. Intel Mac CPU, torch 2.2.2. Question: can a model keep all its weights and use only some per
+(r32); `model_terrarium.moe`. Intel Mac CPU, torch 2.2.2. Question: can a model keep all its weights and use only some per
 token?
 
 | Experiment | Result |

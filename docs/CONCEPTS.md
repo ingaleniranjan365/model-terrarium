@@ -1,9 +1,9 @@
-# What a modeltrace trace shows, for engineers new to interpretability
+# What a model-terrarium trace shows, for engineers new to interpretability
 
 If you read distributed traces at work, you already have most of the intuition. This page maps it across, one term
 at a time. Each term is defined before it's used.
 
-![How modeltrace works](media/architecture.svg)
+![How model-terrarium works](media/architecture.svg)
 
 ## A forward pass is a request
 
@@ -15,7 +15,7 @@ the model's layers in order, like a request going through services.
 - **The residual stream** is the request's state as it moves through the layers: a vector per token, 768 numbers in
   GPT-2 small. Each layer reads it and adds its own contribution back.
 - **A layer** is an attention block, which moves information between tokens, then an MLP block, which transforms it.
-  GPT-2 small has 12. modeltrace makes one span per layer.
+  GPT-2 small has 12. model-terrarium makes one span per layer.
 - **Logit:** the model's raw score for each possible next token. The softmax turns scores into probabilities.
 
 ## Why raw numbers aren't enough: superposition
@@ -39,7 +39,7 @@ rewrites each vector as a sum of a few directions out of many thousands
   many are above zero, usually a few dozen.
 - **Unexplained variance:** the share of the vector the SAE's rebuild misses. If it's high, the features tell only
   part of the story. Every trace reports it per layer.
-- **Labels:** descriptions of what a feature fires on. modeltrace takes them from
+- **Labels:** descriptions of what a feature fires on. model-terrarium takes them from
   [Neuronpedia](https://www.neuronpedia.org), where they are generated automatically from examples. **They are
   hypotheses.**
 
@@ -82,7 +82,7 @@ How you switch a part off matters.
 - **Mean ablation** replaces the part's output with its average over reference prompts. It keeps the model on its
   usual inputs and removes only what's specific to this prompt. The paper that mapped the name-swap circuit used it.
 
-modeltrace learned this the hard way: zeroing made head 0.9 look like the most important head on name-swap prompts;
+model-terrarium learned this the hard way: zeroing made head 0.9 look like the most important head on name-swap prompts;
 mean-ablated, it barely matters ([report](reports/2026-12-28-ioi-head-0-9.md)). The link store's proofs use mean
 ablation when given reference prompts (`--means-from`) and always compare with random parts from the same layer.
 
@@ -95,7 +95,7 @@ The residual stream is a sum of what every part wrote into it, so each part's sh
 - **MLP neuron:** one of the 3,072 units in each layer's MLP.
 - **Reads:** where a head attends from the predicting token. It says where the head reads, not what it copies.
 
-modeltrace gives every head and neuron a push toward the answer, measured on the **logit difference** (right answer
+model-terrarium gives every head and neuron a push toward the answer, measured on the **logit difference** (right answer
 minus a wrong one) when you give a wrong token, so parts that boost every name equally don't score.
 
 **Direct and total effect.** A part's **direct effect** is what it writes straight to the answer. Its **total
@@ -114,7 +114,7 @@ It saves runs as **objects** and **links** in one SQLite file:
 - **links:** `pushes_toward` (a component's push in a run), `reads` (what a head attended to), `confirmed_by` (a
   switch-off proof against controls, with the method named).
 
-`modeltrace links top`, `component` and `run` query it; `links view` writes it as one static HTML page with the data
+`model-terrarium links top`, `component` and `run` query it; `links view` writes it as one static HTML page with the data
 embedded and nothing fetched.
 
 ## OpenTelemetry and Jaeger
@@ -123,13 +123,13 @@ embedded and nothing fetched.
 OpenTelemetry Collector.
 
 - **Spans:** a root span `forward` and one child span per layer.
-- **Tags on each layer span:** `modeltrace.layer`, `.active_features`, `.unexplained_variance`, `.attribution_sum`,
-  `modeltrace.top_feature.id`, `.attribution`, and per feature `modeltrace.feature.<rank>.id`, `.activation`,
+- **Tags on each layer span:** `model_terrarium.layer`, `.active_features`, `.unexplained_variance`, `.attribution_sum`,
+  `model_terrarium.top_feature.id`, `.attribution`, and per feature `model_terrarium.feature.<rank>.id`, `.activation`,
   `.attribution`, `.label`, ranked by push. Each feature is also an event on the span.
 - **Tags on the root:** the prompt, the target, the top predictions.
 - **Timing:** per-layer time isn't measured for the request. With a timings file from
   [experiments/time_layers.py](../experiments/time_layers.py), each layer span lasts that layer's benchmark mean,
-  tagged `modeltrace.timing = "estimated"` with `modeltrace.timing_source`. Without one, every layer gets 1 ms,
+  tagged `model_terrarium.timing = "estimated"` with `model_terrarium.timing_source`. Without one, every layer gets 1 ms,
   tagged `"synthetic"`: the order is real, the lengths are not.
 - **Parent:** pass a W3C `traceparent` to put the model's spans under an application's request span, so a request
   and the model's internals are one trace.

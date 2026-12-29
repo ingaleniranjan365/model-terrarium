@@ -5,8 +5,8 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from modeltrace import core  # noqa: E402
-from modeltrace.testing import tiny_lens  # noqa: E402
+from model_terrarium import core  # noqa: E402
+from model_terrarium.testing import tiny_lens  # noqa: E402
 
 lens = tiny_lens()
 m = lens.model

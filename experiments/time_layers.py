@@ -1,11 +1,11 @@
-"""Benchmark how long each part of a forward pass takes, for estimated span lengths in modeltrace's OpenTelemetry export.
+"""Benchmark how long each part of a forward pass takes, for estimated span lengths in model-terrarium's OpenTelemetry export.
 
 Runs about 100 short, varied prompts through the model on the CPU (after a few warm-up runs) and times each block with
 hooks: block L runs from its hook_resid_pre to block L+1's (the last block to ln_final), plus the embedding and the
 unembedding (final LayerNorm and the vocabulary projection). Writes layer_timings.json and RESULTS.md to --out.
 
 The numbers are averages for this machine and prompt length, not any one request's time. Copy layer_timings.json to
-~/.modeltrace/layer_timings.json (or point $MODELTRACE_TIMINGS at it) and `modeltrace trace --otlp` uses it.
+~/.model-terrarium/layer_timings.json (or point $MODEL_TERRARIUM_TIMINGS at it) and `model-terrarium trace --otlp` uses it.
 """
 import argparse
 import json
@@ -41,7 +41,7 @@ def main() -> None:
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     torch.set_grad_enabled(False)
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         lens = tiny_lens(); model, name = lens.model, "tiny (code check only)"
         to_tokens = lambda p: torch.tensor([[lens.model.tokenizer.id(w) for w in p.split()]])  # noqa: E731
     else:
@@ -88,8 +88,8 @@ def main() -> None:
              f"| embedding | {res['embed']['mean_ms']} | {res['embed']['p50_ms']} | {res['embed']['p95_ms']} |"]
     lines += [f"| layer {L['layer']} | {L['mean_ms']} | {L['p50_ms']} | {L['p95_ms']} |" for L in res["layers"]]
     lines += [f"| unembedding | {res['unembed']['mean_ms']} | {res['unembed']['p50_ms']} | {res['unembed']['p95_ms']} |", "",
-              "These are benchmark averages, used as estimated span lengths (`modeltrace.timing = \"estimated\"`); "
-              "they are not measured per request. To use them: copy layer_timings.json to ~/.modeltrace/.", ""]
+              "These are benchmark averages, used as estimated span lengths (`model_terrarium.timing = \"estimated\"`); "
+              "they are not measured per request. To use them: copy layer_timings.json to ~/.model-terrarium/.", ""]
     (out / "RESULTS.md").write_text("\n".join(lines))
     print((out / "RESULTS.md").read_text())
 

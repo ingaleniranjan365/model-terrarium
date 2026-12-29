@@ -1,6 +1,6 @@
-"""modeltrace trace "The Eiffel Tower is in"      # what fired, layer by layer, and what pushed the prediction
-modeltrace prove "The Eiffel Tower is in" --top 5   # switch the top features off: does the prediction drop?
-modeltrace links --help                             # store what drove answers across many prompts, and query it"""
+"""model-terrarium trace "The Eiffel Tower is in"        # what fired, layer by layer, and what pushed the prediction
+model-terrarium prove "The Eiffel Tower is in" --top 5   # switch the top features off: does the prediction drop?
+model-terrarium links --help                             # store what drove answers across many prompts, and query it"""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     if argv[:1] == ["links"]:
         from . import links
         return links.main(argv[1:])
-    ap = argparse.ArgumentParser(prog="modeltrace", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="model-terrarium", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("trace", "prove"):
         p = sub.add_parser(name, help="what fired at each layer and what pushed the prediction" if name == "trace"
@@ -31,11 +31,11 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--target", help="the next token to explain (default: the model's top prediction)")
         p.add_argument("--top", type=int, default=8, help="features per layer (trace) or in total (prove)")
         p.add_argument("--offline", action="store_true", help="no Neuronpedia labels except cached ones")
-    sub.add_parser("links", help="store what drove answers across many prompts, and query it (modeltrace links --help)")
+    sub.add_parser("links", help="store what drove answers across many prompts, and query it (model-terrarium links --help)")
     sub.choices["trace"].add_argument("--otlp", help="also send the trace to this OTLP endpoint, e.g. http://localhost:4318")
     sub.choices["trace"].add_argument("--timings", default="auto",
                                       help="layer timings JSON from experiments/time_layers.py for estimated span lengths "
-                                           "(default: $MODELTRACE_TIMINGS or ~/.modeltrace/layer_timings.json if present; "
+                                           "(default: $MODEL_TERRARIUM_TIMINGS or ~/.model-terrarium/layer_timings.json if present; "
                                            "'none' for synthetic 1 ms spans)")
     sub.choices["prove"].add_argument("--features", help="L:id,L:id to switch off (default: the trace's top by attribution)")
     a = ap.parse_args(argv)
@@ -60,6 +60,11 @@ def main(argv: list[str] | None = None) -> int:
     json.dump(res, sys.stdout, indent=2)
     print()
     return 0
+
+
+def legacy_main() -> int:
+    print("modeltrace is now model-terrarium; this alias runs the same command.", file=sys.stderr)
+    return main()
 
 
 if __name__ == "__main__":

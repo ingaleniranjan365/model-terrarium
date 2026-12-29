@@ -30,7 +30,7 @@ head 9.9 is layer 9, head 9. Runs r26, r27 and r28 in the experiment queue.*
 
 ## The question
 
-modeltrace measures which parts of a model pushed an answer, and by how much. The question here is whether that
+model-terrarium measures which parts of a model pushed an answer, and by how much. The question here is whether that
 information is useful for changing the model:
 
 1. Can it pick parts to remove, so the model is cheaper and faster, without losing what you need?
@@ -52,8 +52,8 @@ measure the result.
 Only capitals whose name is one GPT-2 token were used (47 of 106 in the list). Countries were split 60/40 at random,
 with a fixed seed.
 
-**Trace scores** (`modeltrace.edit.scores`). For every head, MLP neuron and layer, on every prompt, the score is
-(activation − its average) · gradient of the metric, summed over positions. This is the push `modeltrace links`
+**Trace scores** (`model_terrarium.edit.scores`). For every head, MLP neuron and layer, on every prompt, the score is
+(activation − its average) · gradient of the metric, summed over positions. This is the push `model-terrarium links`
 records, measured against the part's average rather than against zero. It estimates what replacing the part with its
 average would do, so it is a first-order estimate of mean ablation (attribution patching, [Nanda
 2023](https://www.neelnanda.io/mechanistic-interpretability/attribution-patching); [Syed et al.
@@ -66,7 +66,7 @@ average would do, so it is a first-order estimate of mean ablation (attribution 
 A part's importance is its mean absolute score. "Task" scores use the IOI and capitals train prompts, and "general"
 scores use the train text.
 
-**Removing parts for real** (`modeltrace.edit.Pruned`). This is a plain PyTorch forward pass built from the model's
+**Removing parts for real** (`model_terrarium.edit.Pruned`). This is a plain PyTorch forward pass built from the model's
 weights, which leaves the removed parts out of the matrices. A removed head's or neuron's average output is folded
 into a bias, and so is a skipped layer's. That makes the result identical to mean ablation; a test checks this against
 TransformerLens hooks. Because the matrices really shrink, weight counts and CPU time can be measured.

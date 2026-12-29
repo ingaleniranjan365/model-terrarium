@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>modeltrace: a trace for every answer a language model gives</title>
-<meta name="description" content="modeltrace is open-source observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, OpenTelemetry spans, and a store you can query across prompts. Runs on a laptop CPU.">
-<meta property="og:title" content="modeltrace: a trace for every answer a language model gives">
+<title>model-terrarium: a trace for every answer a language model gives</title>
+<meta name="description" content="model-terrarium is open-source observability for what happens inside a language model: which features fired at each layer, how hard each pushed toward the answer, proof by switching them off, OpenTelemetry spans, and a store you can query across prompts. Runs on a laptop CPU.">
+<meta property="og:title" content="model-terrarium: a trace for every answer a language model gives">
 <meta property="og:description" content="Which features fired at each layer, how hard each pushed toward the answer, and proof by switching them off. OpenTelemetry spans for Jaeger or Grafana. GPT-2 small on a laptop CPU.">
 <meta property="og:image" content="media/poster.jpg">
 <meta name="theme-color" content="#0f1b2d">
@@ -18,14 +18,14 @@
 
 <div class="bar">
   <div class="wrap">
-    <a class="mark" href="#top">modeltrace</a>
+    <a class="mark" href="#top">model-terrarium</a>
     <nav aria-label="Sections">
       <a href="#trace">One trace</a>
       <a href="#outputs">What you get</a>
       <a href="#how">How it works</a>
       <a href="#findings">Findings</a>
       <a href="#run">Run it</a>
-      <a href="https://github.com/ingaleniranjan365/modeltrace">GitHub</a>
+      <a href="https://github.com/ingaleniranjan365/model-terrarium">GitHub</a>
     </nav>
   </div>
 </div>
@@ -35,14 +35,14 @@
   <div class="wrap">
     <div>
       <h1>Every answer a language model gives has a trace.</h1>
-      <p class="lede">modeltrace records which readable features fired at each layer of a model, and how hard each one
+      <p class="lede">model-terrarium records which readable features fired at each layer of a model, and how hard each one
         pushed toward the answer. Then it <strong>checks the explanation</strong> by switching those parts off, against
         random controls. Traces go out as <strong>OpenTelemetry spans</strong>, so Jaeger or Grafana can show a forward
         pass like a request, and into a store you can query across many prompts.</p>
-      <pre class="cmd" aria-label="Try it with no download">git clone https://github.com/ingaleniranjan365/modeltrace && cd modeltrace
+      <pre class="cmd" aria-label="Try it with no download">git clone https://github.com/ingaleniranjan365/model-terrarium && cd model-terrarium
 uv sync
-uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --offline</pre>
-      <div class="links"><a href="#run">On a real model</a><a href="https://github.com/ingaleniranjan365/modeltrace">Source on GitHub</a></div>
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --preset tiny --offline</pre>
+      <div class="links"><a href="#run">On a real model</a><a href="https://github.com/ingaleniranjan365/model-terrarium">Source on GitHub</a></div>
     </div>
     <figure class="film">
       <div class="film-frame">
@@ -50,7 +50,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
           aria-describedby="film-desc"></video>
       </div>
       <figcaption>
-        <span id="film-desc">modeltrace in three minutes, with narration and captions: one real trace on GPT-2 small,
+        <span id="film-desc">model-terrarium in three minutes, with narration and captions: one real trace on GPT-2 small,
           its proof, the heads behind a name swap, and a result that turned out to be the method.</span>
       </figcaption>
     </figure>
@@ -68,7 +68,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
     <!--TRACE-->
     <p class="note">Push = a feature's activation × the slope of the answer's logit along its direction, from one
       backward pass. Labels are <a href="https://www.neuronpedia.org">Neuronpedia</a>'s generated descriptions:
-      hypotheses. Data: <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/media/data/eiffel-trace.json">eiffel-trace.json</a>,
+      hypotheses. Data: <a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/media/data/eiffel-trace.json">eiffel-trace.json</a>,
       23 Dec 2026, Intel Mac CPU.</p>
   </div>
 </section>
@@ -77,7 +77,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
   <div class="wrap">
     <header>
       <h2>Then it checks</h2>
-      <p>A push is an estimate. <code>modeltrace prove</code> switches the top features off for real, reruns the
+      <p>A push is an estimate. <code>model-terrarium prove</code> switches the top features off for real, reruns the
         prompt, and does the same with random active features as a control. An explanation counts only when it beats
         the control.</p>
     </header>
@@ -103,15 +103,15 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
     </header>
     <div class="outputs">
       <div><h3>1 · The trace</h3><p>Per layer: the features that fired, their activation and push, and how much of
-        the layer the sparse autoencoder leaves unexplained. JSON, from <code>modeltrace trace</code>.</p></div>
+        the layer the sparse autoencoder leaves unexplained. JSON, from <code>model-terrarium trace</code>.</p></div>
       <div><h3>2 · The proof</h3><p>Switch the top features off and rerun, against random controls. The verdict says
-        causal or not shown. <code>modeltrace prove</code>.</p></div>
+        causal or not shown. <code>model-terrarium prove</code>.</p></div>
       <div><h3>3 · Heads and neurons</h3><p>The same push for the model's own parts: all 144 attention heads and every
         MLP neuron, on the logit difference between a right and a wrong answer.</p></div>
       <div><h3>4 · OpenTelemetry</h3><p>A span per layer with typed, searchable tags. Pass a W3C traceparent and the
         model's spans sit under your application's request span. <code>--otlp</code>.</p></div>
       <div><h3>5 · The link store</h3><p>Many prompts in one SQLite file, as runs, components and the evidence linking
-        them. Query across prompts, and browse it as one static page. <code>modeltrace links</code>.</p></div>
+        them. Query across prompts, and browse it as one static page. <code>model-terrarium links</code>.</p></div>
     </div>
     <figure class="shot wide"><img src="media/ioi-heads.png" width="1800" height="1140" loading="lazy"
       alt="A 12 by 12 grid of GPT-2 small's attention heads, coloured by how much replacing each with its average lowers the right name's lead on 32 name-swap prompts. Heads from the published circuit are outlined; head 0.9, which looked decisive when zeroed, is dashed and barely matters here.">
@@ -146,7 +146,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
       <li><strong>Send it on.</strong> JSON, OpenTelemetry spans, or the link store.</li>
     </ol>
     <p class="note">Every term, for engineers new to interpretability:
-      <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/CONCEPTS.md">CONCEPTS.md</a>.</p>
+      <a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/CONCEPTS.md">CONCEPTS.md</a>.</p>
   </div>
 </section>
 
@@ -160,10 +160,10 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
     <table class="table findings">
       <thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Where</th></tr></thead>
       <tbody>
-        <tr><td>GPT-2 small says London for the Eiffel Tower because a generic city prior wins</td><td>Switching off five “city” features: London 0.081 → 0.007, Paris becomes the top answer; random features: London rises</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#23-dec-2026-first-traces-on-gpt-2-small">23 Dec</a></td></tr>
-        <tr><td>Patching recovers the published name-swap circuit</td><td>10 of the top 12 heads are in Wang et al.'s circuit; name movers 9.9 and 9.6 strongest</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#23-dec-2026-evening-the-indirect-object-circuit-by-patching">23 Dec</a></td></tr>
-        <tr><td>A surprise that was the method: zeroing made head 0.9 look decisive</td><td>Zeroed: drop 3.02 of 3.18, rank 1. Mean-ablated: 0.04, rank 30. With mean ablation and same-layer controls, 14 of the top 15 heads are the paper's circuit</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/reports/2026-12-28-ioi-head-0-9.md">report</a></td></tr>
-        <tr><td>Four results on how models learn, reproduced on a laptop CPU</td><td>Superposition, induction heads forming in a phase change, grokking, and 6.6–7.3× smaller circuits in weight-sparse models</td><td><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/RESULTS.md#27-dec-2026-reproductions-of-how-models-learn">27 Dec</a></td></tr>
+        <tr><td>GPT-2 small says London for the Eiffel Tower because a generic city prior wins</td><td>Switching off five “city” features: London 0.081 → 0.007, Paris becomes the top answer; random features: London rises</td><td><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/RESULTS.md#23-dec-2026-first-traces-on-gpt-2-small">23 Dec</a></td></tr>
+        <tr><td>Patching recovers the published name-swap circuit</td><td>10 of the top 12 heads are in Wang et al.'s circuit; name movers 9.9 and 9.6 strongest</td><td><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/RESULTS.md#23-dec-2026-evening-the-indirect-object-circuit-by-patching">23 Dec</a></td></tr>
+        <tr><td>A surprise that was the method: zeroing made head 0.9 look decisive</td><td>Zeroed: drop 3.02 of 3.18, rank 1. Mean-ablated: 0.04, rank 30. With mean ablation and same-layer controls, 14 of the top 15 heads are the paper's circuit</td><td><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/reports/2026-12-28-ioi-head-0-9.md">report</a></td></tr>
+        <tr><td>Four results on how models learn, reproduced on a laptop CPU</td><td>Superposition, induction heads forming in a phase change, grokking, and 6.6–7.3× smaller circuits in weight-sparse models</td><td><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/RESULTS.md#27-dec-2026-reproductions-of-how-models-learn">27 Dec</a></td></tr>
       </tbody>
     </table>
     </div>
@@ -174,7 +174,7 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
   <div class="wrap">
     <header>
       <h2>Explore GPT-2, layer by layer</h2>
-      <p>Two interactive pages built from modeltrace's exports of real GPT-2 small runs.</p>
+      <p>Two interactive pages built from model_terrarium's exports of real GPT-2 small runs.</p>
     </header>
     <div class="limits">
       <div><h3><a href="https://niranjan-ingale.web.app/explore/gpt2-forward-pass/">The forward pass</a></h3><p>One sentence through all 12 layers: every attention head, every MLP neuron, and what the model would say after each layer.</p></div>
@@ -209,21 +209,21 @@ uv run modeltrace trace "The Eiffel Tower is in the city of" --preset tiny --off
       <div>
         <h3>A real model</h3>
         <p>The first run downloads GPT-2 small and its sparse autoencoders, about 2 GB.</p>
-        <pre class="cmd">uv run modeltrace trace "The Eiffel Tower is in the city of"
-uv run modeltrace prove "The Eiffel Tower is in the city of" --top 5</pre>
+        <pre class="cmd">uv run model-terrarium trace "The Eiffel Tower is in the city of"
+uv run model-terrarium prove "The Eiffel Tower is in the city of" --top 5</pre>
         <h3>In Jaeger</h3>
         <pre class="cmd">docker run --rm -p 16686:16686 -p 4318:4318 jaegertracing/jaeger:latest
-uv run modeltrace trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318</pre>
+uv run model-terrarium trace "The Eiffel Tower is in the city of" --otlp http://localhost:4318</pre>
       </div>
       <div>
         <h3>Many prompts</h3>
         <p>One prompt per line, with the right and a wrong answer after tabs. Reference prompts make the proofs use
           mean ablation.</p>
-        <pre class="cmd">uv run modeltrace links batch prompts.tsv --db runs.sqlite --means-from refs.txt
-uv run modeltrace links top --db runs.sqlite
-uv run modeltrace links view --db runs.sqlite --out viewer.html</pre>
-        <p class="note"><a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/RUNNING.md">Running locally</a>,
-          including Intel Macs, and <a href="https://github.com/ingaleniranjan365/modeltrace/blob/main/docs/CLI.md">every command</a>.</p>
+        <pre class="cmd">uv run model-terrarium links batch prompts.tsv --db runs.sqlite --means-from refs.txt
+uv run model-terrarium links top --db runs.sqlite
+uv run model-terrarium links view --db runs.sqlite --out viewer.html</pre>
+        <p class="note"><a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/RUNNING.md">Running locally</a>,
+          including Intel Macs, and <a href="https://github.com/ingaleniranjan365/model-terrarium/blob/main/docs/CLI.md">every command</a>.</p>
       </div>
     </div>
   </div>
@@ -233,7 +233,7 @@ uv run modeltrace links view --db runs.sqlite --out viewer.html</pre>
   <div class="wrap">
     <header>
       <h2>Research it builds on</h2>
-      <p>modeltrace packages established methods for engineers. The methods are these papers'.</p>
+      <p>model-terrarium packages established methods for engineers. The methods are these papers'.</p>
     </header>
     <ul class="refs">
       <li>Elhage et al., <a href="https://transformer-circuits.pub/2022/toy_model/index.html">Toy Models of Superposition</a>, Anthropic, 2022</li>
@@ -251,10 +251,10 @@ uv run modeltrace links view --db runs.sqlite --out viewer.html</pre>
 
 <footer>
   <div class="wrap">
-    <p>modeltrace is open source under the Apache 2.0 licence. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, with
+    <p>model-terrarium is open source under the Apache 2.0 licence. Built by <a href="https://niranjan-ingale.web.app">Niranjan Ingale</a>, with
       <a href="https://github.com/ingaleniranjan365/prodproxy">prodproxy</a> and
       <a href="https://github.com/ingaleniranjan365/otel-attach">otel-attach</a>.
-      <a href="https://github.com/ingaleniranjan365/modeltrace">GitHub</a>.</p>
+      <a href="https://github.com/ingaleniranjan365/model-terrarium">GitHub</a>.</p>
     <p>The video and pictures were made for this project from its own runs. Type: Archivo, Source Serif 4 and IBM
       Plex Mono, under the <a href="fonts/OFL-archivo.txt">SIL Open Font License</a>.</p>
   </div>

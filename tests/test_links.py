@@ -8,8 +8,8 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from modeltrace import links  # noqa: E402
-from modeltrace.testing import tiny_lens  # noqa: E402
+from model_terrarium import links  # noqa: E402
+from model_terrarium.testing import tiny_lens  # noqa: E402
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter  # noqa: E402
 
 lens = tiny_lens()
@@ -57,15 +57,15 @@ exp = InMemorySpanExporter()
 tid = store.to_otel(1, exporter=exp, top=3)
 spans = exp.get_finished_spans()
 assert len(tid) == 32 and spans[-1].name == "answer" and any(s.name.startswith("head ") for s in spans)
-assert any("modeltrace.ablation.verdict" in s.attributes for s in spans)
+assert any("model_terrarium.ablation.verdict" in s.attributes for s in spans)
 root = spans[-1]
 kids = [s for s in spans if s is not root]
-assert root.attributes["modeltrace.timing"] == "synthetic" and isinstance(root.attributes["modeltrace.metric_value"], float)
+assert root.attributes["model_terrarium.timing"] == "synthetic" and isinstance(root.attributes["model_terrarium.metric_value"], float)
 assert all(s.end_time - s.start_time == 1_000_000 for s in kids)
 assert sorted(s.start_time for s in kids) == [root.start_time + i * 1_000_000 for i in range(len(kids))]
 assert root.end_time == root.start_time + len(kids) * 1_000_000
-assert all(isinstance(s.attributes["modeltrace.pushes_toward"], float) for s in kids)
-assert any(isinstance(s.attributes.get("modeltrace.reads.top_share"), float) for s in kids)
+assert all(isinstance(s.attributes["model_terrarium.pushes_toward"], float) for s in kids)
+assert any(isinstance(s.attributes.get("model_terrarium.reads.top_share"), float) for s in kids)
 
 # the viewer: one self-contained page whose embedded data matches the store
 html = store.view_html(title="tiny <runs>")
@@ -85,18 +85,18 @@ assert {c["kind"] for c in data["components"]} == {"head", "neuron", "feature"}
 store.close()
 
 # the query CLI works on the file
-out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "top", "--db", str(db)], capture_output=True,
+out = subprocess.run([sys.executable, "-m", "model_terrarium.cli", "links", "top", "--db", str(db)], capture_output=True,
                      text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode == 0, out.stderr
 assert json.loads(out.stdout)[0]["name"].startswith("head ")
-out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "run", "2", "--db", str(db)], capture_output=True,
+out = subprocess.run([sys.executable, "-m", "model_terrarium.cli", "links", "run", "2", "--db", str(db)], capture_output=True,
                      text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode == 0 and json.loads(out.stdout)["id"] == 2, out.stderr
 page = db.parent / "out" / "viewer.html"
-out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "view", "--db", str(db), "--out", str(page)],
+out = subprocess.run([sys.executable, "-m", "model_terrarium.cli", "links", "view", "--db", str(db), "--out", str(page)],
                      capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode == 0 and page.exists() and "runs.sqlite" in page.read_text(), out.stderr
-out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "view", "--db", str(db.parent / "missing.sqlite")],
+out = subprocess.run([sys.executable, "-m", "model_terrarium.cli", "links", "view", "--db", str(db.parent / "missing.sqlite")],
                      capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode != 0 and not (db.parent / "missing.sqlite").exists()
 s2 = links.Store()
@@ -127,7 +127,7 @@ tsv.write_text("When Mary and John went to the store, John gave a drink to\t Mar
 refs = db.parent / "refs.txt"
 refs.write_text("When Anna and Tom went to the store, Kim gave a drink to\nWhen Lee and Sam went to the park, Ann gave a ball to\n")
 db4 = db.parent / "cli.sqlite"
-out = subprocess.run([sys.executable, "-m", "modeltrace.cli", "links", "batch", str(tsv), "--db", str(db4), "--preset", "tiny",
+out = subprocess.run([sys.executable, "-m", "model_terrarium.cli", "links", "batch", str(tsv), "--db", str(db4), "--preset", "tiny",
                       "--means-from", str(refs), "--prove-top", "2", "--controls", "2"],
                      capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1] / "src")
 assert out.returncode == 0, out.stderr[-2000:]

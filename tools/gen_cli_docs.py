@@ -6,7 +6,7 @@ import contextlib
 import io
 from pathlib import Path
 
-from modeltrace import cli
+from model_terrarium import cli
 
 COMMANDS = [[], ["trace"], ["prove"], ["links"], ["links", "record"], ["links", "batch"], ["links", "top"],
             ["links", "component"], ["links", "run"], ["links", "view"]]
@@ -24,7 +24,7 @@ out = ["# Command reference", "",
        "`trace`, `prove`, `links record` and `links batch` take `--preset tiny` to run on a small random model with no "
        "download ([running locally](RUNNING.md)).", ""]
 for args in COMMANDS:
-    out += [f"## `modeltrace {' '.join(args)}`".replace("modeltrace `", "modeltrace`") if args else "## `modeltrace`", "",
+    out += [f"## `model-terrarium {' '.join(args)}`".replace("model-terrarium `", "model-terrarium`") if args else "## `model-terrarium`", "",
             "```text", help_text(args), "```", ""]
 Path(__file__).resolve().parents[1].joinpath("docs", "CLI.md").write_text("\n".join(out))
 print("wrote docs/CLI.md")

@@ -149,9 +149,9 @@ def frame(t):
         a = ease((t - T_END) / 0.4)
         text(c, "Observability,", 80, 520, 100, alpha=a)
         text(c, "one level down.", 80, 630, 100, alpha=a)
-        text(c, "modeltrace: trace a model like a request,", 80, 760, 38, REG, alpha=a)
+        text(c, "model-terrarium: trace a model like a request,", 80, 760, 38, REG, alpha=a)
         text(c, "then prove it by switching parts off.", 80, 810, 38, REG, alpha=a)
-        text(c, "github.com/ingaleniranjan365/modeltrace", 80, 1000, 40, BOLD, alpha=a)
+        text(c, "github.com/ingaleniranjan365/model-terrarium", 80, 1000, 40, BOLD, alpha=a)
         text(c, "GPT-2 small. Logit lens; numbers rounded.", 80, 1240, 28, REG, (0.25, 0.25, 0.25), alpha=a)
     return s
 

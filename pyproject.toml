@@ -1,5 +1,5 @@
 [project]
-name = "modeltrace"
+name = "model-terrarium"
 version = "0.1.0"
 description = "Traces of what happens inside a language model, as OpenTelemetry, with causal proof of what mattered"
 readme = "README.md"
@@ -22,7 +22,8 @@ dependencies = [
 ]
 
 [project.scripts]
-modeltrace = "modeltrace.cli:main"
+model-terrarium = "model_terrarium.cli:main"
+modeltrace = "model_terrarium.cli:legacy_main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]

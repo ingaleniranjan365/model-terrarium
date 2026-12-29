@@ -8,14 +8,14 @@ Test suites (each with a train split used to choose what to change, and held-out
 - General text: wikitext-2 (test split) in 128-token chunks; a train set for averages and scores, a separate
   held-out set for perplexity, to show damage to everything the tests don't cover.
 
-Trace scores (modeltrace.edit.scores): per prompt, (activation - its average) . gradient of the metric, summed over
-positions, for every head, MLP neuron and layer. This is the push `modeltrace links` records, measured against the
+Trace scores (model_terrarium.edit.scores): per prompt, (activation - its average) . gradient of the metric, summed over
+positions, for every head, MLP neuron and layer. This is the push `model-terrarium links` records, measured against the
 average instead of zero. "Task" scores use the IOI and capitals train prompts; "general" scores use the text train
 chunks. Importance = mean absolute score. Before using them, the head and layer scores are checked against real
 mean ablation, one part at a time.
 
 Pre-registered comparisons (reported whatever the outcome):
-Cheaper. Parts are removed for real (modeltrace.edit.Pruned folds a removed part's average output into a bias, so
+Cheaper. Parts are removed for real (model_terrarium.edit.Pruned folds a removed part's average output into a bias, so
 the matrices shrink), least important first, at several fractions:
   C1. heads, MLP neurons and whole layers ranked by task trace scores vs random (3 seeds) vs weight magnitude:
       held-out IOI accuracy and logit difference, held-out capitals accuracy.
@@ -46,7 +46,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import edit
+from model_terrarium import edit
 
 IOI_TRAIN = [
     "When{A} and{B} went to the store,{S} gave a drink to",
@@ -124,7 +124,7 @@ def main() -> None:
 
     # ---- model and general text first, so a missing download fails in seconds
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model, model_name = tiny_lens(layers=4, d_model=64).model, "tiny"
         a.ioi, a.text_train, a.text_held, a.steps = 24, 4, 4, 5
         g = torch.Generator().manual_seed(0)

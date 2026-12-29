@@ -28,7 +28,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import edit
+from model_terrarium import edit
 from trace_guided_edit import CAPITALS, FACT_HELD, FACT_TRAIN, IOI_HELD, IOI_TRAIN, NAMES, fmt
 
 LAYERS = [2, 4, 6, 8, 10]
@@ -46,7 +46,7 @@ def main() -> None:
     rng = random.Random(0)
     n_ioi, n_text, CH = 200, 32, 128
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model, model_name = tiny_lens(layers=4, d_model=64).model, "tiny"
         n_ioi, n_text, CH = 24, 4, 64
         text_ids = torch.randint(1, model.cfg.d_vocab, (CH * 80,), generator=torch.Generator().manual_seed(0)).tolist()

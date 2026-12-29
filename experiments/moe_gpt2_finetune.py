@@ -11,7 +11,7 @@ held-out measures as moe_gpt2.py:
              experts run per token (25%), the rest at their mean.
 During training the MLP's neurons that are not run are replaced by their mean with a hook (the same function as the
 sparse forward pass, computed densely so it can be differentiated); afterwards each model is measured with the real
-sparse forward pass (modeltrace.moe.Moefied / modeltrace.edit.Pruned). Pre-registered: held-out perplexity, IOI and
+sparse forward pass (model_terrarium.moe.Moefied / model_terrarium.edit.Pruned). Pre-registered: held-out perplexity, IOI and
 capitals before and after, for all three. Writes results.json and RESULTS.md.
 """
 import argparse
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import edit, moe
+from model_terrarium import edit, moe
 from trace_guided_edit import CAPITALS, FACT_HELD, FACT_TRAIN, IOI_HELD, NAMES
 
 
@@ -49,7 +49,7 @@ def main() -> None:
     rng = random.Random(0)
     E, K = a.experts, a.k
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model, model_name = tiny_lens(layers=3, d_model=64).model, "tiny"
         E, K, a.steps, a.batch = 8, 2, 4, 2
         g = torch.Generator().manual_seed(0)

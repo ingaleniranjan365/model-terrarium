@@ -3,7 +3,7 @@
 Question: can GPT-2 small run each token through a part of its MLPs, chosen per token, and stay as good as the full
 model? And is choosing per token better than removing the same share of neurons for good?
 
-Method (modeltrace.moe):
+Method (model_terrarium.moe):
 - Each layer's 3,072 MLP neurons are split into E = 32 experts of 96, three ways: by co-activation (neurons whose
   activations rise and fall together over wikitext-2 train tokens, balanced k-means, as in MoEfication, Zhang et al.
   2022), by trace scores (the same clustering on each neuron's (activation - mean) x gradient of the next-token
@@ -13,7 +13,7 @@ Method (modeltrace.moe):
   others add their average output (mean fill). Variants: fill="drop" (skipped experts add nothing, as in
   MoEfication), route="oracle" (the true top k, which needs the full MLP: an upper bound for any router).
 - Static baseline: remove the same share of neurons in every layer for every token, least important first by trace
-  score (mean |(activation - mean) x gradient| on train text), with mean fill (modeltrace.edit.Pruned).
+  score (mean |(activation - mean) x gradient| on train text), with mean fill (model_terrarium.edit.Pruned).
 
 Pre-registered comparisons, at k = 3, 6, 10, 16 of 32 experts (9%, 19%, 31%, 50% of MLP neurons per token):
   M1. co-activation vs trace vs random grouping (router, mean fill): held-out perplexity, IOI and capitals accuracy.
@@ -37,7 +37,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import edit, moe
+from model_terrarium import edit, moe
 from trace_guided_edit import CAPITALS, FACT_HELD, FACT_TRAIN, IOI_HELD, NAMES
 
 KS = [3, 6, 10, 16]
@@ -64,7 +64,7 @@ def main() -> None:
     E = a.experts
 
     if a.tiny:
-        from modeltrace.testing import tiny_lens
+        from model_terrarium.testing import tiny_lens
         model, model_name = tiny_lens(layers=3, d_model=64).model, "tiny"
         a.prof_chunks, a.router_chunks, a.held_chunks, a.ioi, E = 4, 8, 4, 16, 8
         g = torch.Generator().manual_seed(0)

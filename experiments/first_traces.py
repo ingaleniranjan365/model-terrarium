@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 
-from modeltrace import core, export
+from model_terrarium import core, export
 
 PROMPTS = [
     ("The Eiffel Tower is in the city of", " Paris"),

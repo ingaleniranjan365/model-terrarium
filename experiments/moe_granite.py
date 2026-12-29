@@ -37,7 +37,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from modeltrace import links
+from model_terrarium import links
 from trace_guided_edit import CAPITALS, FACT_HELD, FACT_TRAIN, IOI_HELD, NAMES
 
 MODEL_ID = "ibm-granite/granite-3.0-1b-a400m-base"
