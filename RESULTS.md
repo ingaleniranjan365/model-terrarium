@@ -474,3 +474,32 @@ token?
 
 Full report: [docs/reports/2026-12-28-mixture-of-experts.md](docs/reports/2026-12-28-mixture-of-experts.md). Run
 outputs: `results/2026-12-28-moe-*/`.
+
+## 31 Dec 2026, night: skipping layers per token
+
+**Setup:** `experiments/skip_layers.py` (r39); `model_terrarium.skip`. Intel Mac CPU, torch 2.2.2, GPT-2 small kept
+frozen, wikitext-2. Question: can each token skip the layers it doesn't need, and can traces decide which?
+
+| Held-out perplexity (full model 69.46) | 83% of the layer work | 75% | 67% |
+|---|---|---|---|
+| whole layers removed for every token | 84.2 | 106.1 | 146.8 |
+| per token, size router (its own budget) | 77.3 | 96.0 | 136.7 |
+| per token, random tokens (their own budget) | 83.6 | 104.2 | 150.1 |
+| the size router's budget, random tokens | 84.0 | 108.9 | 152.9 |
+| the size router's budget, push router (attribution trace) | 79.9 | 95.6 | 136.7 |
+| the size router's budget, true sizes (ceiling) | 78.1 | 95.4 | 140.7 |
+
+- At equal compute (the router ran 0.5 to 1.4 points over its target on held-out text), its lead over whole layers is
+  about 5 to 7 points between 83% and 67%, and none at 92% or 58%.
+- The size router predicts how much a layer changes a token with rank correlation 0.69 to 0.99, and knowing the true
+  size did no better. The push router predicts poorly (0.15 to 0.34) and never beat it.
+- At 75%: skipped tokens hidden from the others 107.6 (visible 96.0); random tokens with nothing added 169.1 (with
+  the layer's average 108.9).
+- Capitals at 83%: 23.0% with the router, 18.3% with whole layers removed (full model 24.3%); name swaps 98.0% and
+  98.5%.
+- Cost at 75%: 14% fewer multiply-adds per token with the router and 17% with whole layers; CPU time −7% and −12% on
+  8 × 128 tokens, +9% and −9% on one text of 64 tokens. The run's cost table counted keys and values for removed
+  layers too; corrected here and in the script.
+
+Full report: [docs/reports/2026-12-31-skip-layers.md](docs/reports/2026-12-31-skip-layers.md). Run outputs:
+`results/2026-12-31-skip-layers/`.

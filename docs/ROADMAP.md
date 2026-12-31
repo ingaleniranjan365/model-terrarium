@@ -47,16 +47,21 @@ Make what happens inside a language model as easy to inspect as a request in a d
    - always-on experts kept as shared experts, the rest routed, in the GPT-2 split;
    - a ReLU version of GPT-2 small (fine-tuned) before splitting, to test whether sparse activations are what made
      MoEfication work in the papers.
-5. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
+5. **Follow-ups to the layer-skipping report** ([report](reports/2026-12-31-skip-layers.md)):
+   - a short fine-tune with skipping on, to see how much of the lost quality comes back;
+   - a router trained on the measured cost of skipping, in place of the size or the push;
+   - skipping while generating text, with a key-value cache.
+6. **OpenTelemetry conventions for model internals:** a written proposal for attribute names, like the GenAI
    conventions for model calls.
-6. **Release 0.1 on PyPI.**
+7. **Release 0.1 on PyPI.**
 
 Done from the earlier list: first results on known cases (factual recall, the name-swap circuit, checked against
 the literature), patching across prompts (clean vs corrupted, and attribution patching for every head in one
 backward pass), and the link store's viewer, and using traces to change a model against blind baselines (pruning, fine-tuning and
 steering on GPT-2 small, [report](reports/2026-12-28-trace-guided-edits.md)), and mixture of experts (GPT-2 split into
 experts, a tiny MoE trained from scratch, and Granite 1B-A400M's experts in the link store,
-[report](reports/2026-12-28-mixture-of-experts.md)).
+[report](reports/2026-12-28-mixture-of-experts.md)), and skipping layers per token on GPT-2 small
+([report](reports/2026-12-31-skip-layers.md)).
 
 ## Then: two research directions
 

@@ -117,6 +117,9 @@ and the rest for engineers who already read distributed traces.
   experts after training, GPT-2 small loses a lot, though choosing per token still beats removing for good. In the
   link store, two Granite experts drive capital-city recall across countries
   ([report](docs/reports/2026-12-28-mixture-of-experts.md)).
+- **Skipping layers per token.** A linear router fitted on GPT-2 small's own traces picks well which tokens skip a
+  layer: at three quarters of the layer work, perplexity 96 against 106 for removing whole layers. Without training
+  the savings are small, and the attribution trace didn't help choose ([report](docs/reports/2026-12-31-skip-layers.md)).
 - **Four results on how models learn, reproduced on a laptop CPU:** superposition, induction heads forming in a
   phase change, grokking, and smaller circuits in weight-sparse models
   ([results, 27 Dec](RESULTS.md#27-dec-2026-reproductions-of-how-models-learn)).

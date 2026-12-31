@@ -433,7 +433,7 @@ def main() -> None:
         if spec is None:
             continue
         sh = sum(spec[0] if isinstance(spec, tuple) else spec) / nL
-        cost[p] = cost_per_token(cfg, sh, ctx=CH, visible=True)
+        cost[p] = cost_per_token(cfg, sh, ctx=CH, visible=not p.startswith("static"))
     log("S5 timing (ms):", timing)
 
     # ---- which tokens skip most, and one passage
